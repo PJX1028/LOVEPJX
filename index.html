@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>lovely PJX · 开心抽抽抽乐</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--cream:#FFFDF9;--sakura:#F06E99;--sakura-deep:#D94B7E;--sakura-light:#FFB6CE;--polka:#F7B5C8;--text:#A44A6E;--gold:#FFD166;--page-bg:#FADCE5;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;}
+body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;color:var(--text);transition:background .25s;}
+.phone-shell{width:100%;max-width:414px;height:100vh;max-height:896px;background-color:var(--cream);background-image:radial-gradient(var(--polka) 18%,transparent 20%),radial-gradient(var(--sakura-light) 12%,transparent 14%);background-size:46px 46px,92px 92px;background-position:0 0,23px 23px;position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 50px rgba(0,0,0,.18);border-radius:28px;}
+.sparkle-layer{position:absolute;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(circle at 12% 18%,#fff 2px,transparent 3px),radial-gradient(circle at 86% 12%,#FFE082 2.5px,transparent 4px),radial-gradient(circle at 78% 42%,#fff 2px,transparent 3px),radial-gradient(circle at 18% 65%,#FFD1E0 2px,transparent 4px);opacity:.85;animation:twinkle 3.5s infinite alternate ease-in-out;}
+@keyframes twinkle{from{opacity:.45;}to{opacity:1;}}
+.header{position:relative;z-index:2;padding:10px 18px 4px;text-align:center;flex-shrink:0;}
+.top-meta{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:var(--sakura);letter-spacing:1px;padding:0 6px;}
+.top-meta span{background:rgba(255,255,255,.88);padding:2px 9px;border-radius:20px;border:1.5px dotted var(--polka);}
+.brand-title{margin:3px 0 2px;font-family:"Comic Sans MS","Snell Roundhand","Brush Script MT",cursive,sans-serif;font-size:40px;line-height:1.05;font-weight:900;color:var(--sakura);text-shadow:0 2px 0 #fff,2px 4px 0 var(--sakura-light),0 6px 14px rgba(0,0,0,.12);letter-spacing:1px;position:relative;display:inline-block;}
+.brand-title::before{content:"♥";font-size:18px;position:absolute;top:-4px;right:-18px;color:var(--sakura);}
+.sub-title{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:var(--sakura-deep);background:rgba(255,255,255,.8);padding:3px 16px;border-radius:20px;border:1.5px dashed var(--sakura-light);box-shadow:0 3px 8px rgba(0,0,0,.08);margin-top:2px;}
+.main-scroll{flex:1;overflow-y:auto;position:relative;z-index:2;padding:6px 14px 88px;scrollbar-width:none;}
+.main-scroll::-webkit-scrollbar{display:none;}
+.auth-card{background:rgba(255,255,255,.92);border:2px dashed var(--sakura-light);border-radius:22px;padding:12px 13px;margin-bottom:10px;box-shadow:0 6px 16px rgba(0,0,0,.06);}
+.auth-title{font-size:13px;font-weight:900;color:var(--sakura-deep);margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;}
+.auth-input-row{display:flex;gap:6px;margin-top:6px;}
+.auth-input-row input{flex:1;border:1.5px solid var(--sakura-light);border-radius:14px;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--text);background:#FFF8FB;outline:none;}
+.auth-status-box{background:#FFF4F8;border-radius:14px;padding:8px 10px;font-size:12px;font-weight:700;border:1px solid var(--sakura-light);display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.avatar-circle{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);background:#FFE3EE;cursor:pointer;}
+.machine-card{background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border-radius:28px;border:2px dotted var(--sakura-light);padding:14px 14px 16px;text-align:center;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.08),inset 0 0 0 4px #FFF7FA;margin-bottom:10px;}
+.ribbon-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--sakura);color:#fff;font-size:11px;font-weight:800;padding:3px 16px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.18);white-space:nowrap;border:1.5px solid #fff;}
+.bear-stage{position:relative;height:160px;display:flex;align-items:center;justify-content:center;margin-top:8px;}
+.card-deck{position:absolute;width:96px;height:128px;border-radius:16px;background:linear-gradient(160deg,var(--sakura-light),#FFF0F5);border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.12);transition:transform .25s;}
+.card-deck.d1{transform:translate(-36px,4px) rotate(-14deg);}
+.card-deck.d2{transform:translate(36px,4px) rotate(14deg);}
+.card-deck.d3{transform:translate(0,-4px) rotate(0deg);background:linear-gradient(160deg,var(--sakura-light),#FFE3EE);border:2.5px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;}
+.mascot-svg{position:relative;z-index:3;width:150px;height:150px;filter:drop-shadow(0 6px 12px rgba(217,75,126,.18));transition:transform .2s;}
+.mascot-svg.shake{animation:bearShake .35s infinite;}
+@keyframes bearShake{0%,100%{transform:rotate(0deg) scale(1);}25%{transform:rotate(-7deg) scale(1.04);}75%{transform:rotate(7deg) scale(1.04);}}
+.quota-bar{display:flex;justify-content:space-between;align-items:center;background:#FFF4F8;border:1.5px dashed var(--polka);border-radius:18px;padding:8px 12px;margin:6px 0 10px;font-size:12px;font-weight:700;}
+.quota-pill b{color:var(--sakura-deep);font-size:15px;}
+.draw-btn{width:100%;border:none;border-radius:26px;padding:12px 18px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(135deg,var(--sakura) 0%,var(--sakura-deep) 100%);box-shadow:0 6px 0 rgba(0,0,0,.18),0 10px 20px rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.45);cursor:pointer;letter-spacing:1.2px;position:relative;overflow:hidden;transition:transform .1s;}
+.draw-btn:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.18);}
+.draw-btn:disabled{background:#E8C6D3;box-shadow:0 4px 0 #CFA3B5;cursor:not-allowed;}
+.draw-btn .btn-sub{display:block;font-size:10px;font-weight:600;opacity:.92;letter-spacing:0;}
+.multi-row{display:flex;gap:6px;margin:6px 0 8px;}
+.multi-btn{flex:1;border:1.5px dashed var(--sakura-light);border-radius:16px;padding:8px 6px;font-size:12px;font-weight:800;color:var(--sakura-deep);background:#FFF7FA;cursor:pointer;}
+.multi-btn.active{background:var(--sakura);color:#fff;border-style:solid;border-color:var(--sakura-deep);}
+.price-tag{font-size:10px;color:#B87B96;margin-bottom:4px;}
+.bottom-nav-wrap{position:absolute;bottom:0;left:0;right:0;z-index:10;background:var(--sakura);padding-top:13px;border-radius:0 0 28px 28px;box-shadow:0 -4px 16px rgba(0,0,0,.15);}
+.bottom-nav-wrap::before{content:"";position:absolute;top:-10px;left:0;right:0;height:14px;background:radial-gradient(circle at 14px -2px,var(--sakura) 13px,transparent 14px);background-size:28px 16px;background-repeat:repeat-x;}
+.bow-strip{display:flex;justify-content:space-around;padding:0 10px 3px;font-size:11px;color:#FFF0F5;}
+.nav-tabs{display:flex;background:rgba(255,255,255,.18);margin:0 10px 8px;border-radius:20px;padding:4px;border:1px solid rgba(255,255,255,.35);}
+.nav-tab{flex:1;text-align:center;padding:7px 2px;border-radius:16px;font-size:11px;font-weight:800;color:#fff;cursor:pointer;}
+.nav-tab.active{background:#FFFDF9;color:var(--sakura-deep);box-shadow:0 2px 8px rgba(0,0,0,.12);}
+.panel{background:rgba(255,255,255,.92);border:2px dotted var(--sakura-light);border-radius:22px;padding:12px;margin-bottom:10px;box-shadow:0 6px 18px rgba(0,0,0,.06);}
+.panel-title{font-size:14px;font-weight:900;color:var(--sakura-deep);margin:0 0 8px;display:flex;align-items:center;justify-content:space-between;}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.gallery-item{border-radius:14px;overflow:hidden;background:#FFF0F5;border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.1);position:relative;aspect-ratio:3/4;cursor:pointer;}
+.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;}
+.gallery-item.locked img{filter:brightness(0.22) grayscale(1) blur(1.5px);}
+.rarity-tag{position:absolute;top:4px;left:4px;font-size:9px;font-weight:900;padding:1px 5px;border-radius:8px;color:#fff;background:var(--sakura);}
+.rarity-tag.SR{background:#FF9F43;}.rarity-tag.R{background:#8E9BFF;}
+.count-tag{position:absolute;bottom:20px;right:4px;background:rgba(255,255,255,.92);color:var(--sakura-deep);font-size:9px;font-weight:900;padding:1px 4px;border-radius:8px;}
+.name-bar{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(120,40,70,.88));color:#fff;font-size:9.5px;font-weight:700;padding:10px 3px 2px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.history-list{display:flex;flex-direction:column;gap:7px;max-height:360px;overflow-y:auto;}
+.history-row{display:flex;align-items:center;justify-content:space-between;background:#FFF6FA;border:1px solid var(--sakura-light);border-radius:14px;padding:6px 9px;font-size:12px;}
+.history-left{display:flex;align-items:center;gap:8px;}
+.history-thumb{width:34px;height:42px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;}
+.badge-ssr{background:linear-gradient(135deg,#FF5C93,#FFB800);color:#fff;font-size:10px;font-weight:900;padding:1px 6px;border-radius:8px;}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px;background:#FFF7FA;padding:7px 8px;border-radius:14px;border:1px solid var(--sakura-light);font-size:11.5px;}
+.admin-row input[type="number"],.admin-row input[type="text"],.admin-row select,.admin-row textarea{border:1.5px solid var(--sakura-light);border-radius:9px;padding:4px 6px;font-size:11.5px;color:var(--text);background:#fff;outline:none;}
+.admin-thumb{width:38px;height:48px;border-radius:8px;object-fit:cover;flex-shrink:0;border:1.5px solid var(--sakura-light);cursor:pointer;}
+.status-pill{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:8px;white-space:nowrap;}
+.status-pill.approved{background:#D4F7E2;color:#1D8A4E;}
+.status-pill.pending{background:#FFF0CC;color:#B87A00;}
+.status-pill.soldout{background:#FFE0E6;color:#C93B63;}
+.mini-btn{border:none;border-radius:9px;padding:4px 8px;font-size:11px;font-weight:800;color:#fff;background:var(--sakura);cursor:pointer;white-space:nowrap;}
+.mini-btn.danger{background:#FF6B6B;}.mini-btn.gray{background:#B59BB5;}.mini-btn.green{background:#36B96C;}.mini-btn.outline{background:#fff;color:var(--sakura-deep);border:1.5px solid var(--sakura-light);}
+.plaza-chat-list{display:flex;flex-direction:column;gap:9px;max-height:380px;overflow-y:auto;padding:4px 2px;margin-bottom:10px;}
+.chat-bubble-row{display:flex;gap:7px;align-items:flex-start;}
+.chat-bubble-row.mine{flex-direction:row-reverse;}
+.chat-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.15);background:#FFE3EE;}
+.chat-body{max-width:82%;display:flex;flex-direction:column;}
+.chat-bubble-row.mine .chat-body{align-items:flex-end;}
+.chat-meta{font-size:10px;color:#B87B96;margin-bottom:2px;}
+.chat-bubble{background:#FFF2F7;border:1.5px solid var(--sakura-light);border-radius:16px;padding:7px 11px;font-size:12.5px;font-weight:700;color:var(--text);line-height:1.45;word-break:break-word;}
+.chat-bubble-row.mine .chat-bubble{background:var(--sakura);color:#fff;border-color:var(--sakura-deep);}
+.chat-bubble.danmaku{background:linear-gradient(135deg,#FFF5CC,#FFE0EC);border:2px solid #FFB800;color:#B84700;font-weight:900;box-shadow:0 3px 10px rgba(255,184,0,.35);width:100%;}
+.chat-img{max-width:150px;max-height:160px;border-radius:10px;display:block;margin-top:4px;border:2px solid #fff;cursor:pointer;}
+.plaza-input-bar{display:flex;gap:5px;align-items:center;background:#FFF4F8;border:1.5px dashed var(--sakura-light);border-radius:16px;padding:6px 7px;}
+.plaza-input-bar input[type="text"]{flex:1;border:1.5px solid var(--sakura-light);border-radius:12px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text);background:#fff;outline:none;}
+.modal-overlay{position:absolute;inset:0;z-index:50;background:rgba(90,30,55,.56);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.show{display:flex;}
+.ssr-stage{position:relative;width:100%;text-align:center;}
+.ssr-rays{position:absolute;top:50%;left:50%;width:420px;height:420px;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(255,230,150,.58) 0deg 15deg,transparent 15deg 30deg);border-radius:50%;animation:spinRays 8s linear infinite;pointer-events:none;}
+@keyframes spinRays{to{transform:translate(-50%,-50%) rotate(360deg);}}
+.result-card{position:relative;z-index:2;background:#FFFDF9;border-radius:26px;padding:12px 12px 16px;border:3px solid var(--gold);box-shadow:0 0 36px rgba(255,209,102,.85),0 12px 30px rgba(0,0,0,.3);animation:popIn .45s cubic-bezier(.2,1.4,.5,1);}
+@keyframes popIn{0%{transform:scale(.4) rotate(-8deg);opacity:0;}100%{transform:scale(1) rotate(0);opacity:1;}}
+.result-card.ssr{border-color:var(--gold);box-shadow:0 0 50px var(--gold),0 0 90px var(--sakura);}
+.result-rarity{position:absolute;top:8px;right:8px;font-size:13px;font-weight:900;color:#fff;padding:2px 10px;border-radius:12px;background:linear-gradient(135deg,#FF5C93,#FFB800);}
+.result-name{font-size:17px;font-weight:900;color:var(--sakura-deep);margin:4px 0 2px;}
+.result-quote{font-size:11.5px;color:#8C5A72;margin-bottom:10px;}
+.flip-scene{perspective:900px;width:224px;height:298px;margin:0 auto 8px;}
+.flip-card{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 5s cubic-bezier(.2,.8,.3,1);transform:rotateY(180deg);}
+.flip-card.flipped{transform:rotateY(0deg);}
+.flip-face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;border:3px solid var(--sakura-light);}
+.flip-face.front{background:#FFF0F5;display:flex;align-items:center;justify-content:center;}
+.flip-face.front img{width:100%;height:100%;object-fit:cover;}
+.flip-face.back{background:linear-gradient(160deg,#FFB6CE,#FF7FA8);display:flex;align-items:center;justify-content:center;transform:rotateY(180deg);color:#fff;font-weight:900;font-size:22px;background-size:cover;background-position:center;}
+.pwd-modal{position:absolute;inset:0;z-index:70;background:rgba(90,30,55,.58);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px;}
+.pwd-modal.show{display:flex;}
+.pwd-card{width:100%;max-width:320px;background:#FFFDF9;border-radius:26px;border:3px solid var(--sakura-light);padding:20px 18px;text-align:center;box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 0 0 4px #FFF4F8;animation:popIn .32s cubic-bezier(.2,1.3,.5,1);}
+.pwd-card.shake{animation:pwdShake .38s;}
+@keyframes pwdShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}50%{transform:translateX(8px);}75%{transform:translateX(-5px);}}
+.pwd-icon{font-size:38px;margin-bottom:4px;}
+.pwd-title{font-size:17px;font-weight:900;color:var(--sakura-deep);margin-bottom:4px;}
+.pwd-tip{font-size:11px;color:#B87B96;margin-bottom:12px;}
+.pwd-input{width:100%;border:2px solid var(--sakura-light);border-radius:16px;padding:11px 14px;font-size:15px;font-weight:800;color:var(--text);text-align:center;letter-spacing:2px;outline:none;background:#FFF8FB;margin-bottom:12px;}
+.pwd-btn-row{display:flex;gap:8px;}
+.pwd-btn-row button{flex:1;border:none;border-radius:16px;padding:10px 12px;font-size:13px;font-weight:900;cursor:pointer;}
+.pwd-btn-ok{background:var(--sakura);color:#fff;box-shadow:0 4px 0 var(--sakura-deep);}
+.pwd-btn-cancel{background:#F5E0E9;color:var(--text);}
+.admin-bar{display:flex;justify-content:space-between;align-items:center;background:#FFF0F5;border:1.5px dashed var(--sakura-light);border-radius:14px;padding:7px 10px;margin-bottom:10px;font-size:11.5px;font-weight:800;}
+.fx-particles{position:absolute;inset:0;pointer-events:none;z-index:60;overflow:hidden;}
+.fx-item{position:absolute;font-size:20px;animation:floatUp 1.8s ease-out forwards;}
+@keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:1;}100%{transform:translateY(-130px) scale(1.3) rotate(25deg);opacity:0;}}
+.toast{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);background:rgba(90,30,55,.94);color:#fff;font-size:12px;font-weight:700;padding:8px 16px;border-radius:20px;z-index:80;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;}
+.toast.show{opacity:1;}
+.mine-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18);background:#FFE3EE;cursor:pointer;}
+.mine-name-input{flex:1;border:1.5px solid var(--sakura-light);border-radius:12px;padding:7px 10px;font-size:13px;font-weight:800;color:var(--text);background:#fff;outline:none;}
+.gift-row{display:flex;gap:6px;align-items:center;margin-top:6px;}
+.gift-row input,.gift-row select{flex:1;border:1.5px solid var(--sakura-light);border-radius:12px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text);background:#fff;outline:none;}
+.pool-chip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:14px;border:1.5px solid var(--sakura-light);background:#FFF7FA;font-size:11px;font-weight:800;color:var(--sakura-deep);cursor:pointer;margin:0 6px 6px 0;}
+.pool-chip.active{background:var(--sakura);color:#fff;border-color:var(--sakura-deep);}
+.qr-wrap{background:#fff;border-radius:16px;padding:10px;display:inline-block;margin:8px 0;border:2px dashed var(--sakura-light);}
+.qr-wrap img{display:block;border-radius:8px;}
+.loading{position:absolute;inset:0;background:rgba(255,253,249,.92);z-index:99;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;font-weight:900;color:var(--sakura-deep);}
+.loading.hide{display:none;}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 8px;}
+.theme-box{border-radius:14px;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.12);padding:8px 4px;text-align:center;cursor:pointer;font-size:10.5px;font-weight:800;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.2);}
+.gift-pending-row{background:#FFF8E1;border:1.5px dashed #FFD166;border-radius:14px;padding:8px 10px;margin-bottom:7px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:space-between;}
+.color-picker-row{display:flex;align-items:center;justify-content:space-between;margin:5px 0;font-size:11.5px;font-weight:800;}
+.big-color-input{width:56px;height:32px;border:2px solid var(--sakura-light);border-radius:10px;padding:0;background:#fff;cursor:pointer;}
+
+/* ===== 横屏适配 ===== */
+@media screen and (orientation: landscape){
+  body{align-items:center;padding:0 12px;}
+  .phone-shell{max-width:100vw;height:100vh;max-height:100vh;border-radius:18px;}
+  .header{padding:6px 14px 2px;}
+  .brand-title{font-size:28px;}
+  .sub-title{font-size:11.5px;padding:2px 12px;}
+  .top-meta{font-size:10px;}
+  .bear-stage{height:110px;}
+  .mascot-svg{width:110px;height:110px;}
+  .card-deck{width:68px;height:92px;}
+  .card-deck.d1{transform:translate(-26px,3px) rotate(-14deg);}
+  .card-deck.d2{transform:translate(26px,3px) rotate(14deg);}
+  .main-scroll{padding:4px 10px 76px;}
+  .bottom-nav-wrap{padding-top:8px;}
+  .nav-tab{padding:5px 2px;font-size:10px;}
+  .bow-strip{display:none;}
+  .modal-overlay{padding:10px;}
+  .result-card{transform:scale(.9);transform-origin:center;}
+  .flip-scene{width:170px;height:226px;}
+  .gallery-grid{grid-template-columns:repeat(4,1fr);}
+}
+@media screen and (orientation: landscape){
+  .bear-stage{
+    height:150px !important;
+    overflow:hidden !important;
+  }
+  .mascot-svg{
+    width:90px !important;
+    height:90px !important;
+  }
+  .mascot-svg svg{
+    width:100% !important;
+    height:100% !important;
+  }
+  /* 把卡池标签顶到小熊前面并往下挪 */
+  #poolSelector{
+    position:relative !important;
+    z-index:99 !important;
+    margin-top:8px !important;
+    padding-top:4px !important;
+    background:var(--cream) !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="phone-shell" id="phoneShell">
+<div class="loading" id="loadingEl">🎀 正在连接云端数据…</div>
+<div class="sparkle-layer"></div>
+<div class="danmaku-banner" id="danmakuBanner" style="position:absolute;top:72px;left:0;right:0;z-index:40;pointer-events:none;display:none;justify-content:center;padding:0 12px;"><div class="danmaku-pill" id="danmakuText" style="background:linear-gradient(135deg,#FFE680,#FF9EBB);color:#8A2B00;font-size:12px;font-weight:900;padding:7px 15px;border-radius:20px;border:2px solid #fff;">🎉 恭喜抽中 SSR！</div></div>
+<header class="header">
+  <div class="top-meta"><span id="topNicknameTag">2027 · PJX</span><span>已抽 <b id="topDrawCount">0</b> 次</span></div>
+  <div class="brand-title" id="brandTitleEl">lovely PJX</div><br>
+  <div class="sub-title" id="subTitleEl">✨ 开心抽抽抽乐 ✨</div>
+</header>
+<main class="main-scroll" id="mainScroll">
+  <section id="view-draw">
+    <div class="auth-card" id="nicknameAuthCard"></div>
+    <div class="machine-card">
+      <div class="ribbon-badge" id="ribbonBadgeEl">🎀 欣有灵犀 · 抽卡机 🎀</div>
+      <div class="bear-stage">
+        <div class="card-deck d1"></div><div class="card-deck d2"></div>
+        <div class="card-deck d3" id="miniPreviewCard"></div>
+        <div id="mascotHost" class="mascot-svg"></div>
+      </div>
+      <div id="poolSelector" style="margin-bottom:6px;"></div>
+      <div class="quota-bar">
+        <div class="quota-pill">剩余次数：<b id="remainCount">0</b> / <span id="maxCountLabel">0</span></div>
+        <div class="quota-pill">保底：<b id="pityLabel">2抽必出SSR</b></div>
+      </div>
+      <div class="multi-row" id="multiRow"></div>
+      <div class="price-tag" id="priceTag"></div>
+      <button class="draw-btn" id="drawBtn">🎀 立即抽卡 ♥ 抽抽抽乐<span class="btn-sub">消耗 1 次机会 · 含 SSR 特效</span></button>
+    </div>
+  </section>
+  <section id="view-plaza" style="display:none;">
+    <div class="panel">
+      <div class="panel-title"><span>💬 欣有灵犀 · 抽卡广场（云端实时）</span><button class="mini-btn gray" id="clearPlazaBtn" style="padding:4px 9px;">清空聊天</button></div>
+      <div class="plaza-chat-list" id="plazaChatList"></div>
+      <div class="plaza-input-bar">
+        <label class="mini-btn outline" style="cursor:pointer;padding:6px 8px;">📷<input type="file" id="plazaImgInput" accept="image/*" style="display:none;"></label>
+        <input type="text" id="plazaInput" placeholder="说点什么吧~（支持带图）" maxlength="100">
+        <button class="mini-btn" id="plazaSendBtn" style="padding:7px 10px;">发送</button>
+      </div>
+    </div>
+  </section>
+  <section id="view-gallery" style="display:none;">
+    <div class="panel">
+      <div class="panel-title"><span id="galleryTitle">📖 我的独立图鉴</span><span id="galleryProgress" style="font-size:12px;color:var(--sakura-deep);">0 / 0</span></div>
+      <div id="galleryOwnerHint" style="font-size:11px;color:#B87B96;margin-bottom:8px;"></div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+  <section id="view-history" style="display:none;">
+    <div class="panel">
+      <div class="panel-title"><span id="historyTitle">📜 我的抽卡记录</span><button class="mini-btn gray" id="clearHistoryBtn">清空我的记录</button></div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </section>
+  <section id="view-mine" style="display:none;"><div class="panel" id="minePanel"></div></section>
+  <section id="view-admin" style="display:none;">
+    <div class="admin-bar"><span>🔐 管理员已解锁</span><div style="display:flex;gap:6px;"><button class="mini-btn outline" id="changePwdBtn">改密码</button><button class="mini-btn gray" id="lockAdminBtn">退出锁定</button></div></div>
+    <div class="panel">
+      <div class="panel-title"><span>📢 发布重要公告到广场</span></div>
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:5px;">
+        <input type="text" id="adminNoticeText" placeholder="输入公告内容" style="width:100%;">
+        <button class="mini-btn green" id="publishNoticeBtn">发布公告</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>📦 发货订单管理</span><button class="mini-btn green" id="exportShipBtn">导出CSV</button></div>
+      <div id="shipOrderList" style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🚚 填写快递单号（支持批量）</span></div>
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:5px;">
+        <div style="font-size:11px;color:#B87B96;">每行一条，格式：<b>昵称,快递单号</b> 或 <b>昵称 快递单号</b></div>
+        <textarea id="expressBatchInput" placeholder="例如：&#10;小欣,SF1234567890&#10;佩佩 YT9876543210" style="width:100%;min-height:90px;"></textarea>
+        <div style="display:flex;gap:6px;">
+          <button class="mini-btn green" id="expressBatchSaveBtn" style="flex:1;padding:8px;">📤 批量保存单号</button>
+          <button class="mini-btn outline" id="expressSingleLoadBtn" style="flex:1;padding:8px;">🔍 载入待填订单</button>
+        </div>
+        <div id="expressOrderPickList" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🎨 主题大色盘、文案与主页萌宠</span><button class="mini-btn danger" id="resetThemeBtn" style="padding:4px 9px;">🔄 一键重置</button></div>
+      <div class="admin-row"><span>主题艺术字</span><input type="text" id="cfgBrandTitle" style="width:150px;"></div>
+      <div class="admin-row"><span>副标题文案</span><input type="text" id="cfgSubTitle" style="width:150px;"></div>
+      <div class="admin-row"><span>抽卡机丝带字</span><input type="text" id="cfgRibbon" style="width:150px;"></div>
+      <div class="mascot-picker" id="mascotPicker" style="display:flex;gap:8px;margin:6px 0 8px;">
+        <div class="mascot-opt" data-mascot="bear" style="flex:1;text-align:center;padding:6px 4px;border-radius:14px;border:2px solid #fff;background:#FFF0F5;cursor:pointer;font-size:11px;font-weight:800;">🐻 小熊</div>
+        <div class="mascot-opt" data-mascot="puppy" style="flex:1;text-align:center;padding:6px 4px;border-radius:14px;border:2px solid #fff;background:#FFF0F5;cursor:pointer;font-size:11px;font-weight:800;">🐶 小狗</div>
+        <div class="mascot-opt" data-mascot="cat" style="flex:1;text-align:center;padding:6px 4px;border-radius:14px;border:2px solid #fff;background:#FFF0F5;cursor:pointer;font-size:11px;font-weight:800;">🐱 小猫</div>
+        <div class="mascot-opt" data-mascot="bunny" style="flex:1;text-align:center;padding:6px 4px;border-radius:14px;border:2px solid #fff;background:#FFF0F5;cursor:pointer;font-size:11px;font-weight:800;">🐰 小兔</div>
+      </div>
+      <div style="font-size:11.5px;font-weight:800;margin:6px 0 2px;">一键主题色系（6套）：</div>
+      <div class="theme-grid" id="themeGrid"></div>
+      <div class="color-picker-row"><span>主色调</span><input type="color" id="cfgSakuraColor" class="big-color-input"></div>
+      <div class="color-picker-row"><span>深色强调</span><input type="color" id="cfgDeepColor" class="big-color-input"></div>
+      <div class="color-picker-row"><span>浅色点缀</span><input type="color" id="cfgLightColor" class="big-color-input"></div>
+      <div class="color-picker-row"><span>波点图案色</span><input type="color" id="cfgPolkaColor" class="big-color-input"></div>
+      <div class="color-picker-row"><span>内页奶白底色</span><input type="color" id="cfgCreamColor" class="big-color-input"></div>
+      <div class="color-picker-row"><span>页面外部背景色</span><input type="color" id="cfgPageBgColor" class="big-color-input"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;"><button class="mini-btn" id="saveThemeBtn" style="flex:1;padding:8px;">💾 保存主题</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>📣 广场中奖弹幕设置</span></div>
+      <div class="admin-row"><span>开启中奖自动弹幕公示</span><input type="checkbox" id="cfgDanmakuEnabled" style="width:20px;height:20px;"></div>
+      <div class="admin-row"><span>公示前缀文案</span><input type="text" id="cfgDanmakuPrefix" style="width:155px;"></div>
+      <div style="text-align:right;"><button class="mini-btn" id="saveDanmakuBtn">保存公示设置</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🏷️ 级别、概率与保底</span><button class="mini-btn danger" id="resetAllBtn">重置全部次数</button></div>
+      <div class="admin-row"><span>几抽必中</span><input type="number" id="cfgPitySsr" min="1" max="99" value="2" style="width:68px;text-align:center;font-weight:900;"></div>
+      <div class="admin-row"><span>必中级别及以上</span><select id="cfgPityRarity" style="width:90px;text-align:center;font-weight:900;"></select></div>
+      <div id="rarityManageList"></div>
+      <div class="admin-row" style="gap:5px;">
+        <input type="text" id="newRarityName" placeholder="新级别名" style="width:78px;">
+        <input type="number" id="newRarityRate" placeholder="概率%" min="0" max="100" value="1" style="width:58px;text-align:center;">
+        <button class="mini-btn green" id="addRarityBtn">➕ 添加</button>
+      </div>
+      <div style="text-align:right;margin-top:6px;"><button class="mini-btn" id="saveRatesBtn">保存级别与概率</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>💳 连抽、付费与收款</span></div>
+      <div class="admin-row"><span>开启付费抽卡（关闭审核时生效）</span><input type="checkbox" id="cfgPayEnabled" style="width:20px;height:20px;"></div>
+      <div class="admin-row"><span>每一抽价格（元）</span><input type="number" id="cfgPricePerDraw" min="0" step="0.01" value="1.00" style="width:78px;text-align:center;font-weight:900;"></div>
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+        <span>收款二维码（可多张）</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label class="mini-btn outline" style="cursor:pointer;">🖼️ 上传<input type="file" id="cfgQrFile" accept="image/*" multiple style="display:none;"></label>
+          <button class="mini-btn gray" id="clearQrBtn">清除全部</button>
+        </div>
+        <div id="cfgQrPreviewWrap" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+        <span>发货邮费二维码（可多张）</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <label class="mini-btn outline" style="cursor:pointer;">🖼️ 上传<input type="file" id="cfgShipQrFile" accept="image/*" multiple style="display:none;"></label>
+          <button class="mini-btn gray" id="clearShipQrBtn">清除全部</button>
+        </div>
+        <div id="cfgShipQrPreviewWrap" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      </div>
+      <div id="multiManageList"></div>
+      <div class="admin-row" style="gap:5px;"><input type="number" id="newMultiCount" min="2" max="50" value="5" style="width:64px;text-align:center;"><button class="mini-btn green" id="addMultiBtn">➕ 添加连抽</button></div>
+      <div style="text-align:right;margin-top:6px;"><button class="mini-btn" id="saveMultiBtn">保存连抽与付费</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>📋 用户注册与审核</span><span id="nickPendingBadge" style="font-size:11px;color:#B87A00;">0 待审</span></div>
+      <div class="admin-row" style="background:#FFF0CC;border-color:#FFD166;"><span style="font-weight:900;">🔐 开启抽卡审核</span><label style="display:flex;align-items:center;gap:5px;font-weight:900;cursor:pointer;"><input type="checkbox" id="cfgRequireAudit" style="width:20px;height:20px;"><span id="auditSwitchLabel">开启审核</span></label></div>
+      <div id="nicknameAuditList"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🗂️ 卡池管理（可下架/上架）</span></div>
+      <div class="admin-row" style="gap:5px;flex-wrap:wrap;"><input type="text" id="newPoolName" placeholder="新卡池系列名称" style="flex:1;min-width:130px;"><button class="mini-btn green" id="addPoolBtn">➕ 新建卡池</button></div>
+      <div id="poolManageList" style="margin-top:6px;"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🎁 赠送卡片给用户</span></div>
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+        <select id="adminGiftPool" style="width:100%;margin-bottom:4px;"></select>
+        <select id="adminGiftCard" style="width:100%;margin-bottom:4px;"></select>
+        <div style="display:flex;gap:4px;margin-bottom:4px;">
+          <input type="number" id="adminGiftCount" min="1" value="1" placeholder="数量" style="width:72px;text-align:center;">
+          <input type="text" id="adminGiftTarget" placeholder="对方微博昵称" style="flex:1;">
+        </div>
+        <button class="mini-btn green" id="adminGiftSendBtn" style="width:100%;padding:7px;">🎁 发送赠送</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>📤 批量上传 / 单张添加卡片</span></div>
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+        <select id="batchCardPool" style="width:100%;margin-bottom:4px;"></select>
+        <input type="file" id="batchCardFiles" accept="image/*" multiple style="width:100%;margin-bottom:4px;font-size:11px;">
+        <div style="display:flex;gap:4px;margin-bottom:4px;">
+          <select id="batchCardRarity" style="flex:1;"></select>
+          <input type="number" id="batchCardStock" min="1" max="99" value="3" style="width:64px;">
+          <input type="number" id="batchCardWeight" min="1" max="99" value="3" style="width:64px;">
+        </div>
+        <button class="mini-btn green" id="batchUploadBtn" style="width:100%;padding:7px;">📤 批量上传并上架</button>
+      </div>
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;margin-top:8px;">
+        <select id="newCardPool" style="width:100%;margin-bottom:4px;"></select>
+        <input type="text" id="newCardName" placeholder="卡片名称" style="width:100%;margin-bottom:4px;">
+        <div style="display:flex;gap:4px;margin-bottom:4px;">
+          <select id="newCardRarity" style="flex:1;"></select>
+          <input type="number" id="newCardStock" min="1" max="99" value="3" style="width:64px;">
+          <input type="number" id="newCardWeight" min="1" max="99" value="3" style="width:64px;">
+        </div>
+        <div style="display:flex;gap:4px;margin-bottom:4px;">
+          <label class="mini-btn outline" style="flex:1;text-align:center;cursor:pointer;">🖼️ 正面<input type="file" id="newCardFile" accept="image/*" style="display:none;"></label>
+          <label class="mini-btn outline" style="flex:1;text-align:center;cursor:pointer;">🎴 卡背<input type="file" id="newCardBackFile" accept="image/*" style="display:none;"></label>
+        </div>
+        <input type="text" id="newCardQuote" placeholder="卡片寄语(可选)" style="width:100%;margin-bottom:4px;">
+        <button class="mini-btn green" id="submitNewCardBtn" style="width:100%;padding:7px;">✨ 添加并上架</button>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🖼️ 卡池卡片管理</span></div>
+      <div id="adminCardList"></div>
+      <div style="display:flex;gap:6px;margin-top:8px;"><button class="mini-btn" id="saveCardsBtn" style="flex:1;padding:7px;">保存卡片修改</button></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🔍 搜索用户图鉴</span></div>
+      <div class="admin-row" style="gap:5px;">
+        <input type="text" id="searchUserNick" placeholder="输入微博昵称" style="flex:1;">
+        <button class="mini-btn green" id="searchUserBtn">搜索</button>
+      </div>
+      <div id="searchUserResult" style="margin-top:8px;"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title"><span>🏆 全员中奖记录</span><span id="allWinCount" style="font-size:11px;color:var(--sakura-deep);">0 条</span></div>
+      <div id="allWinList" style="max-height:300px;overflow-y:auto;display:flex;flex-direction:column;gap:7px;"></div>
+    </div>
+  </section>
+</main>
+<div class="bottom-nav-wrap">
+  <div class="bow-strip"><span>🎀</span><span>🎀</span><span>🎀</span><span>🎀</span><span>🎀</span></div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" data-tab="draw">🎰 抽卡</div>
+    <div class="nav-tab" data-tab="plaza">💬 广场</div>
+    <div class="nav-tab" data-tab="gallery">📖 图鉴</div>
+    <div class="nav-tab" data-tab="history">📜 记录</div>
+    <div class="nav-tab" data-tab="mine">👤 我的</div>
+    <div class="nav-tab" data-tab="admin">🔐 后台</div>
+  </div>
+</div>
+<div class="modal-overlay" id="resultModal">
+  <div class="ssr-stage">
+    <div class="ssr-rays" id="ssrRays" style="display:none;"></div>
+    <div class="result-card" id="resultCard">
+      <div class="flip-scene"><div class="flip-card" id="flipCard">
+        <div class="flip-face front"><img id="resultImg" src="" alt="卡片"></div>
+        <div class="flip-face back" id="resultBack">🎀</div>
+      </div></div>
+      <span class="result-rarity" id="resultRarity" style="position:static;display:inline-block;margin-bottom:4px;">SSR</span>
+      <div class="result-name" id="resultName">裴佳欣 · 初始卡</div>
+      <div class="result-quote" id="resultQuote">欣有灵犀</div>
+      <button class="draw-btn" id="closeResultBtn" style="padding:10px 18px;font-size:15px;">✨ 收入图鉴 · 继续抽卡 ✨</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="imagePreviewModal">
+  <div style="background:#FFFDF9;padding:12px;border-radius:22px;max-width:92%;text-align:center;border:3px solid var(--sakura-light);">
+    <img id="imagePreviewEl" src="" style="max-width:280px;max-height:420px;border-radius:14px;display:block;margin:0 auto 10px;">
+    <button class="mini-btn" id="closeImgPreviewBtn" style="padding:7px 18px;">关闭预览</button>
+  </div>
+</div>
+<div class="modal-overlay" id="payModal">
+  <div style="background:#FFFDF9;padding:16px;border-radius:24px;max-width:320px;width:100%;text-align:center;border:3px solid var(--sakura-light);">
+    <div style="font-size:16px;font-weight:900;color:var(--sakura-deep);margin-bottom:4px;">💳 扫码支付</div>
+    <div style="font-size:12px;color:#B87B96;margin-bottom:6px;" id="payDesc"></div>
+    <div class="qr-wrap" id="payQrWrap"></div>
+    <div style="display:flex;gap:8px;margin-top:10px;"><button class="mini-btn gray" id="payCancelBtn" style="flex:1;padding:9px;">取消</button><button class="mini-btn green" id="payDoneBtn" style="flex:1;padding:9px;">我已完成支付</button></div>
+  </div>
+</div>
+<div class="modal-overlay" id="shipModal">
+  <div style="background:#FFFDF9;padding:14px;border-radius:24px;max-width:340px;width:100%;max-height:85vh;overflow-y:auto;border:3px solid var(--sakura-light);">
+    <div style="font-size:16px;font-weight:900;color:var(--sakura-deep);text-align:center;margin-bottom:8px;">📦 我要发货</div>
+    <div style="font-size:11px;color:#B87B96;margin-bottom:6px;">勾选要发货的卡片（默认按当前持有数量全部发出）：</div>
+    <div id="shipCardPickList" style="max-height:220px;overflow-y:auto;margin-bottom:8px;"></div>
+    <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;">
+      <input type="text" id="shipName" placeholder="收货人姓名" style="width:100%;">
+      <input type="text" id="shipPhone" placeholder="联系电话" style="width:100%;">
+      <input type="text" id="shipAddress" placeholder="收货地址" style="width:100%;">
+    </div>
+    <div style="text-align:center;font-size:12px;font-weight:800;color:var(--sakura-deep);margin:8px 0 4px;">💳 扫码支付邮费</div>
+    <div class="qr-wrap" id="shipQrWrap" style="margin:4px auto;"></div>
+    <div style="font-size:11px;color:#B87B96;margin-bottom:4px;">支付后必须上传支付截图：</div>
+    <label class="mini-btn outline" style="display:block;text-align:center;cursor:pointer;padding:7px;">🖼️ 上传支付图片<input type="file" id="shipPayFile" accept="image/*" style="display:none;"></label>
+    <img id="shipPayPreview" src="" style="max-width:100%;max-height:140px;border-radius:10px;margin:6px auto 0;display:none;">
+    <div style="display:flex;gap:8px;margin-top:10px;">
+      <button class="mini-btn gray" id="shipCancelBtn" style="flex:1;padding:8px;">取消</button>
+      <button class="mini-btn green" id="shipSubmitBtn" style="flex:1;padding:8px;">提交发货</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="noticeModal">
+  <div style="background:#FFFDF9;padding:18px;border-radius:24px;max-width:330px;width:100%;text-align:center;border:3px solid var(--gold);box-shadow:0 0 30px var(--gold);">
+    <div style="font-size:20px;margin-bottom:6px;">📢</div>
+    <div style="font-size:15px;font-weight:900;color:var(--sakura-deep);margin-bottom:8px;">重要公告</div>
+    <div id="noticeModalText" style="font-size:13px;font-weight:700;line-height:1.6;"></div>
+    <button class="mini-btn" id="closeNoticeModalBtn" style="margin-top:12px;padding:7px 20px;">知道了</button>
+  </div>
+</div>
+<div class="pwd-modal" id="pwdModal">
+  <div class="pwd-card" id="pwdCard">
+    <div class="pwd-icon">🔐🎀</div><div class="pwd-title">管理员身份验证</div>
+    <div class="pwd-tip" id="pwdTip">请输入管理员密码（默认：PJX2027）</div>
+    <input type="password" class="pwd-input" id="pwdInput" placeholder="输入密码" maxlength="20">
+    <div class="pwd-btn-row"><button class="pwd-btn-cancel" id="pwdCancelBtn">取消</button><button class="pwd-btn-ok" id="pwdConfirmBtn">解锁进入</button></div>
+  </div>
+</div>
+<div class="fx-particles" id="fxParticles"></div>
+<div class="toast" id="toast">提示</div>
+</div>
+<script>
+const SUPABASE_URL = 'https://acxkerbfotombzjqizlz.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjeGtlcmJmb3RvbWJ6anFpemx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MTQ0NTcsImV4cCI6MjExMzk5MDQ1N30.zue9WkJnd1dgOmv7YiDJN46oOfviVuFnm0q2duZED-0';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="%23FFD6E5"/><circle cx="50" cy="38" r="18" fill="%23FFFDF9"/><ellipse cx="50" cy="82" rx="28" ry="20" fill="%23FFFDF9"/></svg>';
+const DEFAULT_THEME = {brandTitle:'lovely PJX',subTitle:'✨ 开心抽抽抽乐 ✨',ribbon:'🎀 欣有灵犀 · 抽卡机 🎀',mascot:'bear',sakura:'#F06E99',deep:'#D94B7E',light:'#FFB6CE',polka:'#F7B5C8',cream:'#FFFDF9',pageBg:'#FADCE5'};
+const MASCOT_SVGS = {bear:'<svg viewBox="0 0 200 200" width="150" height="150"><circle cx="58" cy="56" r="24" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><circle cx="58" cy="56" r="13" fill="#FFD4E3"/><circle cx="142" cy="56" r="24" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><circle cx="142" cy="56" r="13" fill="#FFD4E3"/><ellipse cx="100" cy="146" rx="44" ry="34" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="90" rx="52" ry="44" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="86" r="5" fill="#4A383C"/><circle cx="120" cy="86" r="5" fill="#4A383C"/><ellipse cx="100" cy="93" rx="4.5" ry="3.2" fill="#5A4A4E"/><path d="M93 100 Q100 107 107 100" fill="none" stroke="#5A4A4E" stroke-width="2.8" stroke-linecap="round"/></svg>',puppy:'<svg viewBox="0 0 200 200" width="150" height="150"><ellipse cx="100" cy="148" rx="42" ry="32" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="90" rx="50" ry="44" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="84" r="5" fill="#4A383C"/><circle cx="120" cy="84" r="5" fill="#4A383C"/></svg>',cat:'<svg viewBox="0 0 200 200" width="150" height="150"><path d="M52 72 L44 26 L82 52 Z" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><path d="M148 72 L156 26 L118 52 Z" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="148" rx="42" ry="32" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="94" rx="50" ry="42" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="88" r="5" fill="#4A383C"/><circle cx="120" cy="88" r="5" fill="#4A383C"/></svg>',bunny:'<svg viewBox="0 0 200 200" width="150" height="150"><ellipse cx="74" cy="38" rx="14" ry="38" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="126" cy="38" rx="14" ry="38" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="148" rx="42" ry="32" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="96" rx="50" ry="42" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="90" r="5" fill="#4A383C"/><circle cx="120" cy="90" r="5" fill="#4A383C"/></svg>'};
+
+const THEMES = [
+ {name:'樱粉', sakura:'#F06E99', deep:'#D94B7E', light:'#FFB6CE', polka:'#F7B5C8', cream:'#FFFDF9', pageBg:'#FADCE5'},
+ {name:'蜜桃', sakura:'#FF8A65', deep:'#E55B3C', light:'#FFC4B0', polka:'#FFD0BF', cream:'#FFFBF7', pageBg:'#FFE6DC'},
+ {name:'薄荷', sakura:'#4DB6AC', deep:'#2E8B82', light:'#A7E3DC', polka:'#B9ECE6', cream:'#F8FFFD', pageBg:'#DDF6F2'},
+ {name:'紫梦', sakura:'#9B7EDE', deep:'#7250C2', light:'#CBB9F5', polka:'#D5C6FA', cream:'#FCFAFF', pageBg:'#EBE2FF'},
+ {name:'奶油黄', sakura:'#F4B942', deep:'#D4941A', light:'#FFE09E', polka:'#FFE6B3', cream:'#FFFDF5', pageBg:'#FFF3D6'},
+ {name:'海盐蓝', sakura:'#5AA9E6', deep:'#357ABD', light:'#B5DCFA', polka:'#C4E3FC', cream:'#F8FCFF', pageBg:'#DCEFFF'}
+];
+
+let state = {
+ theme: JSON.parse(JSON.stringify(DEFAULT_THEME)),
+ rarities: [{name:'SSR',rate:2},{name:'SR',rate:28},{name:'R',rate:70}],
+ pitySsr: 2,
+ pityRarity: 'SSR',
+ requireAudit: true,
+ payEnabled: false,
+ pricePerDraw: 1,
+ qrImages: [],
+ shipQrImages: [],
+ multiOptions: [1,5,10],
+ enabledMulti: [1,5],
+ adminPwd: 'PJX2027',
+ danmaku: {enabled:true,prefix:'🎉 恭喜抽中 SSR：',cardIds:[]},
+ pools: [],
+ cards: [],
+ users: [],
+ plazaMessages: [],
+ allWinRecords: [],
+ owned: {},
+ history: [],
+ pendingGifts: [],
+ currentWeiboName: '',
+ selectedPoolId: '',
+ selectedMultiCount: 1
+};
+let adminUnlocked = false;
+let currentUser = null;
+let pendingPlazaImg = '';
+let pendingPayAction = null;
+
+function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1900); }
+function getNickKey(n){ return (n||'').trim().toLowerCase(); }
+function getCurrentPoolId(){
+ const activePools = state.pools.filter(p=>p.is_active!==false);
+ if(state.selectedPoolId && activePools.some(p=>p.id===state.selectedPoolId)) return state.selectedPoolId;
+ return activePools[0]?.id || state.pools[0]?.id || '';
+}
+function getPoolName(id){ const p=state.pools.find(x=>x.id===id); return p?p.name:'未命名卡池'; }
+function getCardsInPool(pid){ return state.cards.filter(c=>c.pool_id===pid); }
+function getHighestRarity(){ return state.rarities[0]?.name||'SSR'; }
+function getPityTargetRarity(){
+ const set = state.pityRarity || getHighestRarity();
+ return state.rarities.some(r=>r.name===set) ? set : getHighestRarity();
+}
+function getRarityIndex(name){
+ const idx = state.rarities.findIndex(r=>r.name===name);
+ return idx < 0 ? 0 : idx;
+}
+function getRarityColor(r){ if(r===getHighestRarity()) return 'linear-gradient(135deg,#FF5C93,#FFB800)'; if(r==='SR') return '#FF9F43'; if(r==='R') return '#8E9BFF'; return 'var(--sakura)'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function openImagePreview(src){ if(!src) return; document.getElementById('imagePreviewEl').src=src; document.getElementById('imagePreviewModal').classList.add('show'); }
+document.getElementById('closeImgPreviewBtn').onclick=()=>document.getElementById('imagePreviewModal').classList.remove('show');
+function toLocalInput(iso){ const d=new Date(iso); const pad=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+
+async function loadSettings(){
+ const { data } = await sb.from('settings').select('*');
+ if(!data) return;
+ const map = {}; data.forEach(r=>map[r.key]=r.value);
+ if(map.theme) state.theme = Object.assign({},DEFAULT_THEME,map.theme);
+ if(map.rarities) state.rarities = map.rarities;
+ if(map.pitySsr) state.pitySsr = Number(map.pitySsr);
+ if(map.pityRarity) state.pityRarity = map.pityRarity;
+ if(map.requireAudit!==undefined) state.requireAudit = !!map.requireAudit;
+ if(map.payEnabled!==undefined) state.payEnabled = !!map.payEnabled;
+ if(map.pricePerDraw!==undefined) state.pricePerDraw = Number(map.pricePerDraw);
+ if(map.qrImages) state.qrImages = map.qrImages;
+ else if(map.qrImage) state.qrImages = [map.qrImage];
+ if(map.shipQrImages) state.shipQrImages = map.shipQrImages;
+ else if(map.shipQrImage) state.shipQrImages = [map.shipQrImage];
+ if(map.multiOptions) state.multiOptions = map.multiOptions;
+ if(map.enabledMulti) state.enabledMulti = map.enabledMulti;
+ if(map.adminPwd) state.adminPwd = map.adminPwd;
+ if(map.danmaku) state.danmaku = Object.assign({enabled:true,prefix:'🎉 恭喜抽中 SSR：',cardIds:[]},map.danmaku);
+}
+async function saveSetting(key,value){ await sb.from('settings').upsert({key,value}); }
+async function loadPools(){
+ const { data } = await sb.from('pools').select('*').order('id');
+ state.pools = data || [];
+ if(!state.pools.length){
+   const { data:ins } = await sb.from('pools').insert({name:'初始 · 欣有灵犀', is_active:true}).select();
+   state.pools = ins || [];
+ }
+ const activePools = state.pools.filter(p=>p.is_active!==false);
+ if(!state.selectedPoolId || !activePools.some(p=>p.id===state.selectedPoolId)){
+   state.selectedPoolId = activePools[0]?.id || state.pools[0]?.id || '';
+ }
+}
+async function loadCards(){ const { data } = await sb.from('cards').select('*').order('id'); state.cards = data || []; }
+async function loadUsers(){ const { data } = await sb.from('users').select('*').order('id',{ascending:false}); state.users = data || []; }
+async function loadOwned(){
+ if(!state.currentWeiboName){ state.owned={}; return; }
+ const { data } = await sb.from('owned_cards').select('*').eq('weibo_name',state.currentWeiboName);
+ state.owned = {}; (data||[]).forEach(r=>state.owned[r.card_id]=r.count);
+}
+async function loadHistory(){
+ if(!state.currentWeiboName){ state.history=[]; return; }
+ const { data } = await sb.from('draw_records').select('*').eq('weibo_name',state.currentWeiboName).order('created_at',{ascending:false}).limit(80);
+ state.history = data || [];
+}
+async function loadAllWinRecords(){ const { data } = await sb.from('draw_records').select('*').order('created_at',{ascending:false}).limit(100); state.allWinRecords = data || []; }
+async function loadMessages(){ const { data } = await sb.from('messages').select('*').order('created_at',{ascending:true}).limit(120); state.plazaMessages = data || []; }
+async function loadPendingGifts(){
+ if(!state.currentWeiboName){ state.pendingGifts=[]; return; }
+ const { data } = await sb.from('gift_records').select('*').eq('to_user',state.currentWeiboName).eq('status','pending').order('created_at',{ascending:false});
+ state.pendingGifts = data || [];
+}
+async function uploadImage(file,bucket){
+ if(!file) return '';
+ const ext = file.name.split('.').pop()||'jpg';
+ const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+ const arrayBuffer = await file.arrayBuffer();
+ const { error } = await sb.storage.from(bucket).upload(path, arrayBuffer, {
+   contentType: file.type || 'image/jpeg',
+   upsert: false
+ });
+ if(error){ console.error('upload error:', error); toast('图片上传失败: ' + error.message); return ''; }
+ const { data } = sb.storage.from(bucket).getPublicUrl(path);
+ return data.publicUrl;
+}
+
+let realtimeChannel = null;
+function subscribeRealtime(){
+ if(realtimeChannel) sb.removeChannel(realtimeChannel);
+ realtimeChannel = sb.channel('plaza-live')
+   .on('postgres_changes',{event:'INSERT',schema:'public',table:'messages'},payload=>{
+     const m = payload.new;
+     if(!state.plazaMessages.some(x=>x.id===m.id)) state.plazaMessages.push(m);
+     renderPlaza();
+     if(m.is_danmaku) showDanmaku(m.text);
+   })
+   .subscribe();
+}
+function showDanmaku(text){
+ const banner=document.getElementById('danmakuBanner'), txt=document.getElementById('danmakuText');
+ txt.textContent=text;
+ banner.style.display='flex';
+ clearTimeout(banner._t); banner._t=setTimeout(()=>{banner.style.display='none';},3300);
+}
+
+function applyTheme(){
+ const t=state.theme, root=document.documentElement;
+ root.style.setProperty('--sakura',t.sakura); root.style.setProperty('--sakura-deep',t.deep);
+ root.style.setProperty('--sakura-light',t.light); root.style.setProperty('--polka',t.polka);
+ root.style.setProperty('--cream',t.cream); root.style.setProperty('--page-bg',t.pageBg);
+ document.getElementById('brandTitleEl').textContent=t.brandTitle||'lovely PJX';
+ document.getElementById('subTitleEl').textContent=t.subTitle||'✨ 开心抽抽抽乐 ✨';
+ document.getElementById('ribbonBadgeEl').textContent=t.ribbon||'🎀 欣有灵犀 · 抽卡机 🎀';
+ document.getElementById('mascotHost').innerHTML=MASCOT_SVGS[t.mascot]||MASCOT_SVGS.bear;
+}
+
+function renderAuth(){
+ const box=document.getElementById('nicknameAuthCard'), tag=document.getElementById('topNicknameTag');
+ const name=state.currentWeiboName.trim();
+ if(!name){
+   tag.textContent='未登录/未注册';
+   box.innerHTML=`<div class="auth-title"><span>📱 注册 / 登录（云端同步）</span><span class="status-pill pending">未登录</span></div>
+     <div class="auth-input-row"><input type="text" id="regWeiboName" placeholder="微博昵称（首次注册）" maxlength="24"></div>
+     <div class="auth-input-row"><input type="password" id="regPwd" placeholder="登录密码（至少4位）" maxlength="20"></div>
+     <div style="display:flex;gap:6px;margin-top:8px;">
+       <button class="mini-btn green" id="registerBtn" style="flex:1;padding:8px;">✨ 注册</button>
+       <button class="mini-btn" id="loginBtn" style="flex:1;padding:8px;">🔑 登录</button>
+     </div>`;
+   document.getElementById('registerBtn').onclick=async()=>{
+     const val=(document.getElementById('regWeiboName').value||'').trim();
+     const pwd=(document.getElementById('regPwd').value||'').trim();
+     if(val.length<2||val.length>24||/^\d+$/.test(val)){ toast('请输入正确的微博昵称'); return; }
+     if(pwd.length<4){ toast('密码至少4位'); return; }
+     const { data:exist } = await sb.from('users').select('*').eq('weibo_name',val).maybeSingle();
+     if(exist){ toast('该昵称已注册，请直接登录'); return; }
+     const { data:ins, error } = await sb.from('users').insert({weibo_name:val,pwd,avatar_url:DEFAULT_AVATAR,status:state.requireAudit?'pending':'approved',max_draws:state.pitySsr||2,used_draws:0,pity_counter:0}).select().single();
+     if(error||!ins){ console.error(error); toast('注册失败，请重试'); return; }
+     currentUser=ins; state.currentWeiboName=ins.weibo_name;
+     await afterLogin();
+     toast(state.requireAudit?'注册成功！等待管理员审核~':'注册成功！已自动解锁~');
+   };
+   document.getElementById('loginBtn').onclick=async()=>{
+     const pwd=(document.getElementById('regPwd').value||'').trim();
+     const typed=(document.getElementById('regWeiboName').value||'').trim();
+     if(!pwd){ toast('请输入密码'); return; }
+     let q=sb.from('users').select('*').eq('pwd',pwd);
+     if(typed) q=q.eq('weibo_name',typed);
+     const { data:list } = await q.limit(1);
+     const user=list&&list[0];
+     if(!user){ toast('账号或密码错误'); return; }
+     currentUser=user; state.currentWeiboName=user.weibo_name;
+     await afterLogin();
+     toast(`欢迎回来，@${user.weibo_name}！`);
+   };
+ }else{
+   const u=currentUser;
+   if(!u){ state.currentWeiboName=''; currentUser=null; renderAll(); return; }
+   const approved=u.status==='approved';
+   const remain=Math.max(0,(u.max_draws||0)-(u.used_draws||0));
+   tag.textContent=`@${u.weibo_name} · ${approved?'已通过':'待审核'}`;
+   box.innerHTML=`<div class="auth-status-box" style="background:${approved?'#EBFBF2':'#FFF8E1'};border-color:${approved?'#B7EBCE':'#FFE082'};color:${approved?'#1D8A4E':'#9A6700'};">
+     <div style="display:flex;align-items:center;gap:8px;">
+       <img src="${u.avatar_url||DEFAULT_AVATAR}" class="avatar-circle">
+       <div><div style="font-weight:900;">@${u.weibo_name} ${approved?'（抽卡已解锁）':'（等待审核）'}</div>
+       <div style="font-size:10.5px;">专属次数：${u.used_draws||0}/${u.max_draws||0}（剩${remain}次）</div></div>
+     </div>
+     <button class="mini-btn gray" id="logoutBtn" style="padding:3px 7px;font-size:10px;">退出</button></div>`;
+   document.getElementById('logoutBtn').onclick=()=>{ state.currentWeiboName=''; currentUser=null; state.owned={}; state.history=[]; state.pendingGifts=[]; renderAll(); toast('已退出登录'); };
+ }
+}
+async function afterLogin(){ await loadOwned(); await loadHistory(); await loadAllWinRecords(); await loadPendingGifts(); subscribeRealtime(); renderAll(); }
+
+function renderPlaza(){
+ const list=document.getElementById('plazaChatList');
+ if(!state.plazaMessages.length){ list.innerHTML=`<div style="text-align:center;padding:24px;color:#C58AA4;font-size:12px;">广场还很安静，来说第一句话吧~</div>`; return; }
+ const curKey=getNickKey(state.currentWeiboName);
+ list.innerHTML=state.plazaMessages.map((m,idx)=>{
+   if(m.is_danmaku){
+     return `<div class="chat-bubble-row"><div class="chat-avatar" style="display:flex;align-items:center;justify-content:center;font-size:16px;">📣</div>
+       <div class="chat-body" style="max-width:88%;"><div class="chat-meta">广场公示 · ${new Date(m.created_at).toLocaleString()}</div>
+       <div class="chat-bubble danmaku">${escapeHtml(m.text)}</div></div></div>`;
+   }
+   const mine=getNickKey(m.weibo_name)===curKey&&curKey!=='';
+   return `<div class="chat-bubble-row ${mine?'mine':''}">
+     <img class="chat-avatar" src="${m.avatar_url||DEFAULT_AVATAR}">
+     <div class="chat-body"><div class="chat-meta">@${escapeHtml(m.weibo_name)} · ${new Date(m.created_at).toLocaleString()}</div>
+     <div class="chat-bubble">${m.text?escapeHtml(m.text):''}${m.img_url?`<img class="chat-img" src="${m.img_url}" data-chat-img="${idx}">`:''}</div></div></div>`;
+ }).join('');
+ list.querySelectorAll('[data-chat-img]').forEach(img=>{ img.onclick=()=>{ const m=state.plazaMessages[Number(img.dataset.chatImg)]; if(m&&m.img_url) openImagePreview(m.img_url); }; });
+ list.scrollTop=list.scrollHeight;
+}
+async function sendPlazaMessage(){
+ if(!state.currentWeiboName){ toast('请先登录后再发言'); return; }
+ const inp=document.getElementById('plazaInput');
+ const text=(inp.value||'').trim();
+ const imgFile=document.getElementById('plazaImgInput').files?.[0];
+ if(!text&&!imgFile){ toast('请输入文字或选择图片'); return; }
+ let imgUrl='';
+ if(imgFile) imgUrl=await uploadImage(imgFile,'avatars');
+ const { error }=await sb.from('messages').insert({weibo_name:state.currentWeiboName,avatar_url:currentUser?.avatar_url||DEFAULT_AVATAR,text,img_url:imgUrl,is_danmaku:false});
+ if(error){ console.error(error); toast('发送失败: ' + error.message); return; }
+ inp.value=''; document.getElementById('plazaImgInput').value='';
+ toast('已发送到广场！');
+}
+const plazaSendBtn=document.getElementById('plazaSendBtn'); if(plazaSendBtn) plazaSendBtn.onclick=sendPlazaMessage;
+const plazaInput=document.getElementById('plazaInput'); if(plazaInput) plazaInput.addEventListener('keydown',e=>{ if(e.key==='Enter') sendPlazaMessage(); });
+const clearPlazaBtn=document.getElementById('clearPlazaBtn'); if(clearPlazaBtn) clearPlazaBtn.onclick=async()=>{
+ if(!adminUnlocked){ toast('仅管理员可清空'); return; }
+ if(!confirm('确定清空云端广场消息吗？')) return;
+ await sb.from('messages').delete().neq('id',0);
+ state.plazaMessages=[]; renderPlaza(); toast('已清空广场');
+};
+
+function renderAll(){
+ applyTheme(); renderAuth();
+ const u=currentUser;
+ const isLogged=!!u;
+ const canDraw=isLogged&&(state.requireAudit?u.status==='approved':true);
+ const maxD=isLogged?(u.max_draws||0):0, usedD=isLogged?(u.used_draws||0):0;
+ const remain=Math.max(0,maxD-usedD);
+ document.getElementById('remainCount').textContent=remain;
+ document.getElementById('maxCountLabel').textContent=maxD;
+ document.getElementById('topDrawCount').textContent=usedD;
+ document.getElementById('pityLabel').textContent=`${state.pitySsr||2}抽必出${getPityTargetRarity()}及以上`;
+
+ const activePools = state.pools.filter(p=>p.is_active!==false);
+ const curPoolId=getCurrentPoolId();
+ const poolSel=document.getElementById('poolSelector');
+ poolSel.innerHTML=activePools.map(p=>`<span class="pool-chip ${p.id===curPoolId?'active':''}" data-pool-id="${p.id}">${escapeHtml(p.name)}</span>`).join('');
+ poolSel.querySelectorAll('[data-pool-id]').forEach(el=>{ el.onclick=()=>{ state.selectedPoolId=el.dataset.poolId; renderAll(); }; });
+
+ const poolCards=getCardsInPool(curPoolId).filter(c=>c.stock>0);
+ const poolStock=poolCards.reduce((s,c)=>s+c.stock,0);
+
+ const multiRow=document.getElementById('multiRow');
+ const enabled=(state.enabledMulti||[1]).slice().sort((a,b)=>a-b);
+ if(!enabled.includes(1)) enabled.unshift(1);
+ multiRow.innerHTML=enabled.map(n=>`<div class="multi-btn ${Number(state.selectedMultiCount)===Number(n)?'active':''}" data-multi="${n}">${n}连抽</div>`).join('');
+ multiRow.querySelectorAll('[data-multi]').forEach(el=>{ el.onclick=()=>{ state.selectedMultiCount=Number(el.dataset.multi); renderAll(); }; });
+
+ const payMode=!state.requireAudit&&state.payEnabled;
+ const freeMode=!state.requireAudit&&!state.payEnabled;
+ const count=Number(state.selectedMultiCount)||1;
+ document.getElementById('priceTag').textContent=payMode?`💳 付费抽卡：${count}连抽需支付 ¥${(Number(state.pricePerDraw)||0)*count}`:(freeMode?`🎁 免审无限抽模式，不扣次数`:`🎫 当前为次数抽卡，消耗 ${count} 次`);
+
+ const btn=document.getElementById('drawBtn');
+ if(!isLogged){ btn.disabled=true; btn.innerHTML='🔒 请先注册/登录<small class="btn-sub">云端同步账号</small>'; }
+ else if(!canDraw){ btn.disabled=true; btn.innerHTML='⏳ 等待管理员审核<small class="btn-sub">审核通过后可抽卡</small>'; }
+ else if(!payMode&&!freeMode&&remain<count){ btn.disabled=true; btn.innerHTML=`🥺 次数不足<small class="btn-sub">剩 ${remain} 次，需要 ${count} 次</small>`; }
+ else if(poolStock<=0){ btn.disabled=true; btn.innerHTML='🈳 当前卡池库存已空<small class="btn-sub">请切换卡池</small>'; }
+ else { btn.disabled=false; btn.innerHTML=`🎀 立即抽卡 ♥ ${count}连抽<span class="btn-sub">${payMode?'支付后抽卡':(freeMode?`无限抽·不扣次数`:`剩余 ${remain} 次`)}</span>`; }
+
+ renderGallery(); renderHistory(); renderMine();
+ if(adminUnlocked) renderAdmin();
+}
+
+function renderGallery(){
+ const grid=document.getElementById('galleryGrid'), pid=getCurrentPoolId();
+ const poolCards=getCardsInPool(pid);
+ const owned=state.owned||{};
+ const curName=state.currentWeiboName.trim();
+ document.getElementById('galleryTitle').textContent=curName?`📖 @${curName} · ${getPoolName(pid)} 图鉴`:`📖 ${getPoolName(pid)} 图鉴`;
+ const ownedTypes=poolCards.filter(c=>(owned[c.id]||0)>0).length;
+ document.getElementById('galleryProgress').textContent=`${ownedTypes} / ${poolCards.length}`;
+ grid.innerHTML='';
+ poolCards.forEach(card=>{
+   const cnt=owned[card.id]||0, locked=cnt===0;
+   const div=document.createElement('div');
+   div.className='gallery-item'+(locked?' locked':'');
+   const backImg = card.back_img_url || '';
+   if(locked){
+     div.innerHTML = backImg
+       ? `<img src="${backImg}" style="object-position:center 18%;filter:grayscale(1) brightness(0.75) blur(1px);">`
+       : `<div style="width:100%;height:100%;background:linear-gradient(160deg,#CFCFCF,#9E9E9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;filter:blur(.6px);">🎀</div>`;
+     div.innerHTML += `<span class="rarity-tag ${card.rarity==='SR'?'SR':card.rarity==='R'?'R':''}">${card.rarity}</span><div class="name-bar">???</div>`;
+   }else{
+     div.innerHTML = `<img src="${card.img_url}" style="object-position:center 18%;">`+
+       `<span class="rarity-tag ${card.rarity==='SR'?'SR':card.rarity==='R'?'R':''}">${card.rarity}</span>`+
+       `<span class="count-tag">已抽 ×${cnt}</span>`+
+       `<div class="name-bar">${card.name}</div>`;
+   }
+   div.onclick=()=>{ if(locked) toast('图鉴里还没有这张卡~'); else showResultModal(card,false); };
+   grid.appendChild(div);
+ });
+}
+function renderHistory(){
+ const list=document.getElementById('historyList');
+ document.getElementById('historyTitle').textContent=state.currentWeiboName?`📜 @${state.currentWeiboName} 的抽卡记录`:'📜 我的抽卡记录';
+ if(!state.history.length){ list.innerHTML=`<div style="text-align:center;padding:24px;color:#C58AA4;font-size:12px;">还没有抽卡记录哦~</div>`; return; }
+ list.innerHTML=state.history.map(item=>{
+   const title = item.card_name || '';
+   return `<div class="history-row"><div class="history-left"><img class="history-thumb" src="${item.img_url}"><div><div style="font-weight:800;">${escapeHtml(title)}</div><div style="font-size:10px;color:#B87B96;">${new Date(item.created_at).toLocaleString()}</div></div></div><span class="badge-ssr" style="background:${getRarityColor(item.rarity)}">${item.rarity}</span></div>`;
+ }).join('');
+}
+
+async function renderMine(){
+ const panel=document.getElementById('minePanel');
+ if(!currentUser){ panel.innerHTML=`<div class="panel-title"><span>👤 我的</span></div><div style="text-align:center;padding:24px;color:#C58AA4;font-size:12px;">请先登录账号</div>`; return; }
+ const u=currentUser;
+ const ownedList = Object.entries(state.owned||{})
+   .filter(([id,cnt])=>cnt>0)
+   .map(([id,cnt])=>({card:state.cards.find(c=>String(c.id)===String(id)), cnt}))
+   .filter(x=>x.card);
+
+ const giftsHtml = (state.pendingGifts||[]).length ? `
+   <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;border-color:#FFD166;background:#FFF8E1;">
+     <span style="font-weight:900;color:#B87A00;">📬 待接收赠送（${state.pendingGifts.length}）</span>
+     ${state.pendingGifts.map(g=>`
+       <div class="gift-pending-row">
+         <div style="display:flex;align-items:center;gap:8px;">
+           <img src="${g.img_url||''}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
+           <div>
+             <div style="font-weight:900;">@${escapeHtml(g.from_user)} 送了你 ${g.count} 张</div>
+             <div style="font-size:10.5px;color:#9A6700;">「${escapeHtml(g.card_name)}」[${g.rarity}]</div>
+           </div>
+         </div>
+         <button class="mini-btn green" data-accept-gift="${g.id}">接收</button>
+       </div>
+     `).join('')}
+   </div>` : '';
+
+ const { data: myShips }=await sb.from('ship_orders')
+   .select('*').eq('weibo_name', state.currentWeiboName)
+   .order('created_at',{ascending:false}).limit(50);
+ const shipHtml=(myShips||[]).length?`
+   <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;border-color:#B7EBCE;background:#EBFBF2;">
+     <span style="font-weight:900;color:#1D8A4E;">📦 我的发货单号（${myShips.length}）</span>
+     ${myShips.map(r=>`
+       <div class="gift-pending-row" style="background:#fff;border-color:#B7EBCE;">
+         <div style="min-width:0;">
+           <div style="font-weight:900;font-size:11.5px;">${escapeHtml(r.cards_detail||r.card_name||'')} ×${r.count||1}</div>
+           <div style="font-size:10.5px;color:#1D8A4E;">单号：${r.express_no?escapeHtml(r.express_no):'<span style="color:#B87A00;">待管理员填写</span>'}</div>
+           <div style="font-size:10px;color:#B87B96;">${new Date(r.created_at).toLocaleString()}</div>
+         </div>
+         <span class="status-pill ${r.status==='shipped'?'approved':'pending'}">${r.status==='shipped'?'已发货':'待处理'}</span>
+       </div>`).join('')}
+   </div>`:'';
+
+ panel.innerHTML=`<div class="panel-title"><span>👤 我的</span><span class="status-pill ${u.status==='approved'?'approved':'pending'}">${u.status==='approved'?'已通过':'待审核'}</span></div>
+   <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+     <img src="${u.avatar_url||DEFAULT_AVATAR}" class="mine-avatar">
+     <div style="flex:1;"><div style="font-size:12px;font-weight:900;">修改昵称</div>
+     <div style="display:flex;gap:6px;"><input class="mine-name-input" id="mineNameInput" value="${escapeHtml(u.weibo_name)}"><button class="mini-btn" id="mineSaveNameBtn">保存</button></div></div>
+   </div>
+   <label class="mini-btn outline" style="display:block;text-align:center;cursor:pointer;padding:8px;margin-bottom:8px;">🖼️ 更换头像<input type="file" id="mineAvatarFile" accept="image/*" style="display:none;"></label>
+   <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;"><span style="font-weight:900;">🔑 修改密码</span>
+     <div style="display:flex;gap:6px;"><input type="password" id="mineOldPwd" placeholder="当前密码" style="flex:1;"><input type="password" id="mineNewPwd" placeholder="新密码" style="flex:1;"><button class="mini-btn" id="mineSavePwdBtn">修改</button></div></div>
+   <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;"><span style="font-weight:900;">🎁 赠送卡片</span>
+     <div style="font-size:10.5px;color:#B87B96;">选择卡片与张数赠送；对方在「我的」接收后才会进入图鉴。</div>
+     <div class="gift-row"><select id="giftCardSelect">${ownedList.length?ownedList.map(x=>`<option value="${x.card.id}" data-max="${x.cnt}">${escapeHtml(x.card.name)} [${x.card.rarity}] ×${x.cnt}</option>`).join(''):'<option value="">暂无已抽中的卡</option>'}</select></div>
+     <div class="gift-row"><input type="number" id="giftCountInput" min="1" value="1" placeholder="赠送张数" style="width:86px;flex:none;"><input type="text" id="giftTargetName" placeholder="对方微博昵称"><button class="mini-btn green" id="giftSendBtn">赠送</button></div>
+   </div>
+   <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;">
+     <span style="font-weight:900;">📦 我要发货</span>
+     <div style="font-size:10.5px;color:#B87B96;">点下面按钮，弹窗里勾选要发货的卡（默认按当前持有数量全部发出），再填收货信息并支付邮费。</div>
+     <button class="draw-btn" id="openShipBtn" style="padding:9px;font-size:14px;">📦 我要发货</button>
+   </div>
+   ${giftsHtml}${shipHtml}`;
+
+ const mineAvatarFile=document.getElementById('mineAvatarFile');
+ if(mineAvatarFile) mineAvatarFile.onchange=async e=>{
+   const file=e.target.files?.[0]; if(!file) return;
+   const url=await uploadImage(file,'avatars'); if(!url) return;
+   const { error }=await sb.from('users').update({avatar_url:url}).eq('id',u.id);
+   if(!error){ u.avatar_url=url; renderAll(); toast('头像已更新'); }
+ };
+ const mineSaveNameBtn=document.getElementById('mineSaveNameBtn');
+ if(mineSaveNameBtn) mineSaveNameBtn.onclick=async()=>{
+   const newName=(document.getElementById('mineNameInput').value||'').trim();
+   if(newName.length<2||newName.length>24){ toast('昵称长度2~24位'); return; }
+   const { data:exist }=await sb.from('users').select('id').eq('weibo_name',newName).maybeSingle();
+   if(exist&&exist.id!==u.id){ toast('昵称已被占用'); return; }
+   const oldName=u.weibo_name;
+   const { error }=await sb.from('users').update({weibo_name:newName}).eq('id',u.id);
+   if(error){ toast('修改失败'); return; }
+   await sb.from('owned_cards').update({weibo_name:newName}).eq('weibo_name',oldName);
+   await sb.from('draw_records').update({weibo_name:newName}).eq('weibo_name',oldName);
+   u.weibo_name=newName; state.currentWeiboName=newName; renderAll(); toast('昵称已修改');
+ };
+ const mineSavePwdBtn=document.getElementById('mineSavePwdBtn');
+ if(mineSavePwdBtn) mineSavePwdBtn.onclick=async()=>{
+   const oldPwd=(document.getElementById('mineOldPwd').value||'').trim();
+   const newPwd=(document.getElementById('mineNewPwd').value||'').trim();
+   if(oldPwd!==u.pwd){ toast('当前密码不正确'); return; }
+   if(newPwd.length<4){ toast('新密码至少4位'); return; }
+   await sb.from('users').update({pwd:newPwd}).eq('id',u.id);
+   u.pwd=newPwd; toast('密码已修改');
+ };
+ const giftSendBtn=document.getElementById('giftSendBtn');
+ if(giftSendBtn) giftSendBtn.onclick=async()=>{
+   const sel=document.getElementById('giftCardSelect');
+   const cardId=sel.value;
+   const maxCount=Number(sel.selectedOptions[0]?.dataset.max||0);
+   const giftCount=Math.max(1,parseInt(document.getElementById('giftCountInput').value,10)||1);
+   const targetName=(document.getElementById('giftTargetName').value||'').trim();
+   if(!cardId){ toast('你没有可赠送的卡片'); return; }
+   if(!targetName){ toast('请填写对方昵称'); return; }
+   if(giftCount>maxCount){ toast(`最多只能赠送 ${maxCount} 张`); return; }
+   const { data:target }=await sb.from('users').select('*').eq('weibo_name',targetName).maybeSingle();
+   if(!target){ toast('未找到对方昵称'); return; }
+   if(target.weibo_name===u.weibo_name){ toast('不能赠送给自己'); return; }
+   const myCount = state.owned[cardId]||0;
+   if(myCount<giftCount){ toast('你的卡片数量不足'); return; }
+   const card=state.cards.find(c=>String(c.id)===String(cardId));
+   if(!card){ toast('卡片不存在'); return; }
+
+   await sb.from('owned_cards').update({count:myCount-giftCount}).eq('weibo_name',u.weibo_name).eq('card_id',cardId);
+   const { error }=await sb.from('gift_records').insert({
+     from_user: u.weibo_name,
+     to_user: target.weibo_name,
+     card_id: card.id,
+     card_name: card.name,
+     rarity: card.rarity,
+     img_url: card.img_url,
+     count: giftCount,
+     status: 'pending'
+   });
+   if(error){ console.error(error); toast('赠送失败: '+error.message); return; }
+
+   await loadOwned(); renderAll();
+   toast(`已发送 ${giftCount} 张「${card.name}」给 @${target.weibo_name}，等待对方接收`);
+ };
+
+ const openShipBtn=document.getElementById('openShipBtn');
+ if(openShipBtn) openShipBtn.onclick=()=>{
+   const ownedList2 = Object.entries(state.owned||{})
+     .filter(([id,cnt])=>cnt>0)
+     .map(([id,cnt])=>({card:state.cards.find(c=>String(c.id)===String(id)), cnt:Number(cnt)||0}))
+     .filter(x=>x.card);
+   if(!ownedList2.length){ toast('你还没有可发货的卡片'); return; }
+
+   document.getElementById('shipCardPickList').innerHTML = ownedList2.map(x=>`
+     <div class="admin-row" style="padding:5px 7px;gap:6px;">
+       <input type="checkbox" class="ship-pick-chk" data-card-id="${x.card.id}" data-cnt="${x.cnt}" style="width:16px;height:16px;">
+       <img src="${x.card.img_url}" style="width:32px;height:40px;border-radius:6px;object-fit:cover;">
+       <div style="flex:1;min-width:0;">
+         <div style="font-weight:900;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(x.card.name)}</div>
+         <div style="font-size:10px;color:#B87B96;">${x.card.rarity} · 持有 ×${x.cnt}</div>
+       </div>
+     </div>
+   `).join('');
+
+   const wrap=document.getElementById('shipQrWrap');
+   const list=(state.shipQrImages&&state.shipQrImages.length)?state.shipQrImages:(state.qrImages||[]);
+   wrap.innerHTML=list.length
+     ? `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">${list.map((u,i)=>`<div style="text-align:center;"><img src="${u}" style="width:150px;height:150px;border-radius:10px;"><div style="font-size:10px;color:#B87B96;margin-top:2px;">二维码${i+1}</div></div>`).join('')}</div>`
+     : `<div style="width:180px;height:180px;display:flex;align-items:center;justify-content:center;color:#B87B96;font-size:12px;">管理员未上传发货二维码</div>`;
+   document.getElementById('shipModal').classList.add('show');
+ };
+
+ panel.querySelectorAll('[data-accept-gift]').forEach(btn=>{
+   btn.onclick=async()=>{
+     if(btn.disabled) return;
+     const gid = Number(btn.dataset.acceptGift);
+     panel.querySelectorAll(`[data-accept-gift="${gid}"]`).forEach(b=>{
+       b.disabled = true;
+       b.textContent = '接收中…';
+     });
+
+     const { data, error } = await sb.rpc('accept_gift', {
+       p_gift_id: gid,
+       p_user: u.weibo_name
+     });
+
+     if(error){
+       console.error(error);
+       toast('接收失败: ' + error.message);
+       panel.querySelectorAll(`[data-accept-gift="${gid}"]`).forEach(b=>{
+         b.disabled = false; b.textContent = '接收';
+       });
+       return;
+     }
+
+     const res = data || {};
+     if(!res.ok){
+       toast(res.msg === 'already_accepted' ? '这张赠送已经接收过了' : '接收失败');
+       await loadPendingGifts();
+       renderAll();
+       return;
+     }
+
+     await loadOwned();
+     await loadHistory();
+     await loadPendingGifts();
+     renderAll();
+     toast('已接收，卡片已进入图鉴！');
+   };
+ });
+}
+
+async function drawCard(){
+ if(!state.currentWeiboName){ toast('请先登录'); return; }
+
+ const { data: freshUser } = await sb.from('users')
+   .select('*')
+   .eq('weibo_name', state.currentWeiboName)
+   .maybeSingle();
+ if(freshUser) currentUser = freshUser;
+ else { toast('账号状态异常，请重新登录'); return; }
+
+ const u=currentUser;
+ const freeUnlimited = !state.requireAudit && !state.payEnabled;
+ if(state.requireAudit && u.status!=='approved'){ renderAll(); toast('等待管理员审核'); return; }
+
+ const pidNow = getCurrentPoolId();
+ const poolNow = state.pools.find(p=>p.id===pidNow);
+ if(poolNow){
+   const now = Date.now();
+   if(poolNow.start_at && now < new Date(poolNow.start_at).getTime()){ toast('该卡池尚未开始'); return; }
+   if(poolNow.end_at && now > new Date(poolNow.end_at).getTime()){ toast('该卡池已结束'); return; }
+   if(poolNow.is_closed){ toast('该卡池已关闭'); return; }
+   if(poolNow.max_draws_total && (poolNow.current_draws_total||0) >= poolNow.max_draws_total){ toast('该卡池已达总抽数上限，已关闭'); return; }
+ }
+
+ const payMode = !state.requireAudit && state.payEnabled;
+ const count = Number(state.selectedMultiCount) || 1;
+ const pid = getCurrentPoolId();
+ const poolCards = getCardsInPool(pid).filter(c => c.stock > 0);
+ if(!poolCards.length){ toast('当前卡池无库存'); return; }
+
+ if(payMode){
+   openPayModal((Number(state.pricePerDraw)||0)*count, () => executeDraw(count, true));
+ }else if(freeUnlimited){
+   executeDraw(count, true);
+ }else{
+   const remain = Math.max(0, (u.max_draws||0) - (u.used_draws||0));
+   if(remain < count){ toast(`次数不足，需要 ${count} 次`); return; }
+   executeDraw(count, false);
+ }
+}
+function openPayModal(total,onSuccess){
+ document.getElementById('payDesc').textContent=`请扫码支付 ¥${total.toFixed(2)}（微信/支付宝）`;
+ const wrap=document.getElementById('payQrWrap');
+ const list=state.qrImages||[];
+ wrap.innerHTML=list.length
+   ? `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">${list.map((u,i)=>`<div style="text-align:center;"><img src="${u}" style="width:160px;height:160px;border-radius:10px;"><div style="font-size:10px;color:#B87B96;margin-top:2px;">二维码${i+1}</div></div>`).join('')}</div>`
+   : `<div style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;color:#B87B96;font-size:12px;">管理员未上传二维码</div>`;
+ document.getElementById('payModal').classList.add('show');
+ pendingPayAction=onSuccess;
+}
+document.getElementById('payCancelBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); pendingPayAction=null; };
+document.getElementById('payDoneBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); const act=pendingPayAction; pendingPayAction=null; if(act) act(); };
+
+async function executeDraw(count,isPaid){
+ const mascot=document.getElementById('mascotHost');
+ mascot.classList.remove('shake'); void mascot.offsetWidth; mascot.classList.add('shake');
+
+ const u=currentUser;
+ const pid=getCurrentPoolId();
+ const poolNow=state.pools.find(p=>p.id===pid);
+
+ const { data: poolCardsRaw } = await sb.from('cards').select('*').eq('pool_id',pid).gt('stock',0);
+ const poolAll = (poolCardsRaw || []).map(c => ({...c}));
+ if(!poolAll.length){ mascot.classList.remove('shake'); toast('当前卡池无库存'); return; }
+
+ await new Promise(r=>setTimeout(r,350));
+ mascot.classList.remove('shake');
+
+ const pityNeed=Math.max(1,Number(state.pitySsr)||2);
+ const pityTarget=getPityTargetRarity();
+ const pityTargetIdx=getRarityIndex(pityTarget);
+ const results=[];
+ let pity=u.pity_counter||0;
+
+ for(let i=0;i<count;i++){
+   pity++;
+   let rarity=state.rarities[state.rarities.length-1].name;
+   if(pity>=pityNeed){
+     const candidates = state.rarities.slice(0, pityTargetIdx+1).map(r=>r.name);
+     const chosenRarity = candidates.find(rn => poolAll.some(c=>c.rarity===rn && c.stock>0));
+     rarity = chosenRarity || pityTarget;
+     pity=0;
+   }else{
+     const rand=Math.random()*100; let acc=0, chosen=null;
+     for(const r of state.rarities){ acc+=Number(r.rate)||0; if(rand<acc){ chosen=r.name; break; } }
+     rarity=chosen||state.rarities[state.rarities.length-1].name;
+     if(getRarityIndex(rarity) <= pityTargetIdx) pity=0;
+   }
+
+   let pool = poolAll.filter(c => c.rarity===rarity && c.stock>0);
+   if(!pool.length) pool = poolAll.filter(c => c.stock>0);
+   if(!pool.length) break;
+
+   const totalWeight=pool.reduce((s,c)=>s+Math.max(1,Number(c.weight)||1),0);
+   let r=Math.random()*totalWeight, picked=pool[0];
+   for(const c of pool){ r-=Math.max(1,Number(c.weight)||1); if(r<=0){ picked=c; break; } }
+
+   picked.stock = Math.max(0, picked.stock - 1);
+   results.push(picked);
+ }
+ if(!results.length){ toast('库存不足'); renderAll(); return; }
+
+ const writeList = results.slice();
+ showResultModal(results[0], true, results.slice());
+
+ (async()=>{
+   await Promise.all(writeList.map(picked =>
+     sb.from('cards').update({stock:picked.stock}).eq('id',picked.id)
+   ));
+
+   const records = writeList.map(picked => ({
+     weibo_name: u.weibo_name,
+     card_id: picked.id,
+     card_name: picked.name,
+     rarity: picked.rarity,
+     img_url: picked.img_url
+   }));
+   await sb.from('draw_records').insert(records);
+
+   const { data: ownedRows } = await sb.from('owned_cards')
+     .select('*')
+     .eq('weibo_name', u.weibo_name);
+
+   const ownedMap = {};
+   (ownedRows || []).forEach(r => { ownedMap[String(r.card_id)] = r; });
+
+   const addCount = {};
+   writeList.forEach(picked => {
+     const k = String(picked.id);
+     addCount[k] = (addCount[k] || 0) + 1;
+   });
+
+   const toUpdate = [];
+   const toInsert = [];
+   Object.keys(addCount).forEach(cardIdStr => {
+     const add = addCount[cardIdStr];
+     const row = ownedMap[cardIdStr];
+     if(row){
+       toUpdate.push({ card_id: row.card_id, count: (Number(row.count) || 0) + add });
+     }else{
+       toInsert.push({ weibo_name: u.weibo_name, card_id: Number(cardIdStr), count: add });
+     }
+   });
+
+   await Promise.all([
+     ...toUpdate.map(r =>
+       sb.from('owned_cards')
+         .update({ count: r.count })
+         .eq('weibo_name', u.weibo_name)
+         .eq('card_id', r.card_id)
+     ),
+     toInsert.length ? sb.from('owned_cards').insert(toInsert) : Promise.resolve()
+   ]);
+
+   const newUsed=(u.used_draws||0)+(isPaid?0:writeList.length);
+   const { data:updatedUser }=await sb.from('users')
+     .update({used_draws:newUsed,pity_counter:pity})
+     .eq('id',u.id)
+     .select()
+     .single();
+   if(updatedUser) currentUser=updatedUser;
+
+   if(poolNow){
+     const newTotal = (poolNow.current_draws_total||0) + writeList.length;
+     const closed = poolNow.max_draws_total && newTotal >= poolNow.max_draws_total;
+     await sb.from('pools').update({
+       current_draws_total: newTotal,
+       is_closed: closed ? true : (poolNow.is_closed || false)
+     }).eq('id', poolNow.id);
+   }
+
+   const dm=state.danmaku||{enabled:true,prefix:'🎉 恭喜抽中 SSR：'};
+   const danmakuMsgs = writeList
+     .filter(picked => dm.enabled && (picked.rarity === getHighestRarity() || (dm.cardIds||[]).includes(picked.id)))
+     .map(picked => ({
+       weibo_name:'系统公示',
+       avatar_url:DEFAULT_AVATAR,
+       text:`${dm.prefix||'🎉 恭喜抽中 SSR：'}「${picked.name}」[${picked.rarity}]！中奖人：@${u.weibo_name}`,
+       is_danmaku:true
+     }));
+   if(danmakuMsgs.length) await sb.from('messages').insert(danmakuMsgs);
+
+   await loadCards();
+   await loadPools();
+   await loadOwned();
+   await loadHistory();
+   await loadAllWinRecords();
+   renderAll();
+ })();
+}
+
+let flipTimer=null;
+let nextResultTimer=null;
+
+function showResultModal(card,isNew,allResults){
+ const modal=document.getElementById('resultModal');
+ const flip=document.getElementById('flipCard');
+ const cur=card;
+
+ if(flipTimer){ clearTimeout(flipTimer); flipTimer=null; }
+ if(nextResultTimer){ clearTimeout(nextResultTimer); nextResultTimer=null; }
+
+ document.getElementById('resultImg').src=cur.img_url;
+ const backEl=document.getElementById('resultBack');
+ if(cur.back_img_url){ backEl.style.backgroundImage=`url(${cur.back_img_url})`; backEl.style.backgroundSize='cover'; backEl.style.backgroundPosition='center'; backEl.textContent=''; }
+ else{ backEl.style.backgroundImage=''; backEl.textContent='🎀'; }
+ const rarityEl=document.getElementById('resultRarity'); rarityEl.textContent=cur.rarity; rarityEl.style.background=getRarityColor(cur.rarity);
+ document.getElementById('resultName').textContent=cur.name;
+ document.getElementById('resultQuote').textContent=cur.quote||'欣有灵犀';
+
+ flip.style.transition='none';
+ flip.classList.remove('flipped');
+ void flip.offsetWidth;
+
+ modal.classList.add('show');
+
+ requestAnimationFrame(()=>{
+   requestAnimationFrame(()=>{
+     flip.style.transition='';
+     flipTimer=setTimeout(()=>{
+       flip.classList.add('flipped');
+       flipTimer=null;
+     },1000);
+   });
+ });
+
+ const rays=document.getElementById('ssrRays'), box=document.getElementById('resultCard');
+ const isTop = cur.rarity === getHighestRarity();
+ if(isTop){ rays.style.display='block'; box.classList.add('ssr'); if(isNew) spawnFX(); }
+ else{ rays.style.display='none'; box.classList.remove('ssr'); }
+
+ document.getElementById('closeResultBtn').onclick=()=>{
+   if(allResults&&allResults.length>1){
+     allResults.shift();
+     showResultModal(allResults[0],false,allResults);
+   }else{
+     modal.classList.remove('show');
+   }
+ };
+
+ if(allResults&&allResults.length>1){
+   nextResultTimer=setTimeout(()=>{
+     allResults.shift();
+     showResultModal(allResults[0],false,allResults);
+   },6000);
+ }
+}
+function spawnFX(){
+ const c=document.getElementById('fxParticles'), icons=['💖','✨','🍬','⭐','🎀'];
+ for(let i=0;i<24;i++){ const s=document.createElement('span'); s.className='fx-item'; s.textContent=icons[Math.floor(Math.random()*icons.length)]; s.style.left=(8+Math.random()*84)+'%'; s.style.top=(35+Math.random()*45)+'%'; s.style.animationDelay=(Math.random()*0.5)+'s'; s.style.fontSize=(16+Math.random()*18)+'px'; c.appendChild(s); setTimeout(()=>s.remove(),2400); }
+}
+
+async function renderAdmin(){
+ if(!state.users.length) await loadUsers();
+
+ document.getElementById('cfgBrandTitle').value=state.theme.brandTitle||'lovely PJX';
+ document.getElementById('cfgSubTitle').value=state.theme.subTitle||'✨ 开心抽抽抽乐 ✨';
+ document.getElementById('cfgRibbon').value=state.theme.ribbon||'🎀 欣有灵犀 · 抽卡机 🎀';
+ document.getElementById('cfgSakuraColor').value=state.theme.sakura;
+ document.getElementById('cfgDeepColor').value=state.theme.deep;
+ document.getElementById('cfgLightColor').value=state.theme.light;
+ document.getElementById('cfgPolkaColor').value=state.theme.polka;
+ document.getElementById('cfgCreamColor').value=state.theme.cream;
+ document.getElementById('cfgPageBgColor').value=state.theme.pageBg;
+ document.querySelectorAll('.mascot-opt').forEach(el=>el.classList.toggle('active',el.dataset.mascot===(state.theme.mascot||'bear')));
+
+ const tg=document.getElementById('themeGrid');
+ tg.innerHTML=THEMES.map((t,i)=>`<div class="theme-box" data-theme="${i}" style="background:linear-gradient(135deg,${t.sakura},${t.deep});">${t.name}</div>`).join('');
+ tg.querySelectorAll('[data-theme]').forEach(el=>el.onclick=()=>{
+   const t=THEMES[Number(el.dataset.theme)];
+   state.theme=Object.assign({},state.theme,{sakura:t.sakura,deep:t.deep,light:t.light,polka:t.polka,cream:t.cream,pageBg:t.pageBg});
+   saveSetting('theme',state.theme).then(()=>{ renderAll(); toast('已切换主题：'+t.name); });
+ });
+
+ document.getElementById('cfgDanmakuEnabled').checked=state.danmaku.enabled!==false;
+ document.getElementById('cfgDanmakuPrefix').value=state.danmaku.prefix||'🎉 恭喜抽中 SSR：';
+ document.getElementById('cfgPitySsr').value=state.pitySsr||2;
+ document.getElementById('cfgPityRarity').innerHTML=state.rarities.map(r=>`<option value="${r.name}" ${r.name===getPityTargetRarity()?'selected':''}>${r.name}及以上</option>`).join('');
+ document.getElementById('cfgRequireAudit').checked=!!state.requireAudit;
+ document.getElementById('auditSwitchLabel').textContent=state.requireAudit?'开启审核':'不开启审核';
+ document.getElementById('cfgPayEnabled').checked=!!state.payEnabled;
+ document.getElementById('cfgPricePerDraw').value=Number(state.pricePerDraw)||1;
+
+ // 多图收款二维码预览
+ const qpWrap=document.getElementById('cfgQrPreviewWrap');
+ if(qpWrap){
+   qpWrap.innerHTML=(state.qrImages||[]).map((u,i)=>`
+     <div style="position:relative;">
+       <img src="${u}" style="width:64px;height:64px;border-radius:10px;border:1.5px solid var(--sakura-light);object-fit:cover;">
+       <button class="mini-btn danger" data-del-qr="${i}" style="position:absolute;top:-6px;right:-6px;padding:1px 5px;font-size:10px;">×</button>
+     </div>`).join('');
+   qpWrap.querySelectorAll('[data-del-qr]').forEach(btn=>btn.onclick=async()=>{
+     const i=Number(btn.dataset.delQr);
+     state.qrImages.splice(i,1);
+     await saveSetting('qrImages',state.qrImages);
+     renderAdmin(); toast('已删除二维码');
+   });
+ }
+ // 多图发货二维码预览
+ const sqpWrap=document.getElementById('cfgShipQrPreviewWrap');
+ if(sqpWrap){
+   sqpWrap.innerHTML=(state.shipQrImages||[]).map((u,i)=>`
+     <div style="position:relative;">
+       <img src="${u}" style="width:64px;height:64px;border-radius:10px;border:1.5px solid var(--sakura-light);object-fit:cover;">
+       <button class="mini-btn danger" data-del-shipqr="${i}" style="position:absolute;top:-6px;right:-6px;padding:1px 5px;font-size:10px;">×</button>
+     </div>`).join('');
+   sqpWrap.querySelectorAll('[data-del-shipqr]').forEach(btn=>btn.onclick=async()=>{
+     const i=Number(btn.dataset.delShipqr);
+     state.shipQrImages.splice(i,1);
+     await saveSetting('shipQrImages',state.shipQrImages);
+     renderAdmin(); toast('已删除发货二维码');
+   });
+ }
+
+ const rl=document.getElementById('rarityManageList'); rl.innerHTML='';
+ state.rarities.forEach((r,idx)=>{
+   const row=document.createElement('div'); row.className='rarity-manage-row';
+   row.innerHTML=`<span style="font-size:11px;font-weight:900;">#${idx+1}</span><input type="text" class="rar-name-inp" data-idx="${idx}" value="${r.name}" style="width:64px;border:1.5px solid var(--sakura-light);border-radius:8px;padding:3px 6px;font-size:11.5px;font-weight:800;"><span style="font-size:11px;">概率%</span><input type="number" class="rar-rate-inp" data-idx="${idx}" value="${r.rate}" style="width:58px;border:1.5px solid var(--sakura-light);border-radius:8px;padding:3px 6px;font-size:11.5px;font-weight:800;">${state.rarities.length>1?`<button class="mini-btn danger" data-del-rar="${idx}" style="margin-left:auto;padding:3px 7px;">删除</button>`:''}`;
+   rl.appendChild(row);
+ });
+ rl.querySelectorAll('[data-del-rar]').forEach(btn=>btn.onclick=async()=>{ const i=Number(btn.dataset.delRar); if(state.rarities.length<=1){toast('至少保留一个级别');return;} state.rarities.splice(i,1); await saveSetting('rarities',state.rarities); renderAdmin(); });
+ document.getElementById('newCardRarity').innerHTML=state.rarities.map(r=>`<option value="${r.name}">${r.name}</option>`).join('');
+ document.getElementById('batchCardRarity').innerHTML=state.rarities.map(r=>`<option value="${r.name}">${r.name}</option>`).join('');
+
+ const ml=document.getElementById('multiManageList'); ml.innerHTML='';
+ (state.multiOptions||[1,5,10]).forEach(n=>{
+   const isOne=Number(n)===1, en=(state.enabledMulti||[1]).includes(Number(n));
+   const row=document.createElement('div'); row.className='admin-row';
+   row.innerHTML=`<span>${n}连抽 ${isOne?'（固定）':''}</span><label style="display:flex;align-items:center;gap:5px;font-weight:800;"><input type="checkbox" class="multi-enable-chk" data-count="${n}" ${en?'checked':''} ${isOne?'disabled':''} style="width:18px;height:18px;"><span>开启</span></label>${isOne?'':`<button class="mini-btn danger" data-del-multi="${n}" style="padding:3px 7px;">删除</button>`}`;
+   ml.appendChild(row);
+ });
+ ml.querySelectorAll('[data-del-multi]').forEach(btn=>btn.onclick=async()=>{ const n=Number(btn.dataset.delMulti); state.multiOptions=state.multiOptions.filter(x=>Number(x)!==n); state.enabledMulti=state.enabledMulti.filter(x=>Number(x)!==n); await saveSetting('multiOptions',state.multiOptions); await saveSetting('enabledMulti',state.enabledMulti); renderAdmin(); });
+
+ const pl=document.getElementById('poolManageList'); pl.innerHTML='';
+ state.pools.forEach(p=>{
+   const cnt=getCardsInPool(p.id).length;
+   const active = p.is_active !== false;
+   const row=document.createElement('div'); row.className='admin-row'; row.style.flexWrap='wrap';
+   row.innerHTML=`<span style="font-weight:900;">${escapeHtml(p.name)}</span>
+     <span class="status-pill ${active?'approved':'soldout'}">${active?'已上架':'已下架'}</span>
+     <span style="font-size:10.5px;color:#B87B96;">${cnt} 张</span>
+     <div style="display:flex;gap:4px;margin-left:auto;">
+       <button class="mini-btn ${active?'gray':'green'}" data-toggle-pool="${p.id}" style="padding:3px 7px;">${active?'下架':'上架'}</button>
+       <button class="mini-btn outline" data-rename-pool="${p.id}" style="padding:3px 7px;">改名</button>
+     </div>
+     <div style="width:100%;display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
+       <input type="datetime-local" class="pool-start-inp" data-id="${p.id}" value="${p.start_at?toLocalInput(p.start_at):''}" style="font-size:10px;">
+       <input type="datetime-local" class="pool-end-inp" data-id="${p.id}" value="${p.end_at?toLocalInput(p.end_at):''}" style="font-size:10px;">
+       <input type="number" class="pool-max-inp" data-id="${p.id}" value="${p.max_draws_total||''}" placeholder="总抽数上限" style="width:90px;font-size:10px;">
+       <button class="mini-btn" data-save-pool-time="${p.id}" style="padding:3px 7px;">保存时间/上限</button>
+     </div>`;
+   pl.appendChild(row);
+ });
+ pl.querySelectorAll('[data-toggle-pool]').forEach(btn=>btn.onclick=async()=>{
+   const id=Number(btn.dataset.togglePool);
+   const p=state.pools.find(x=>x.id===id);
+   if(!p) return;
+   const nextActive = p.is_active === false ? true : false;
+   await sb.from('pools').update({is_active:nextActive}).eq('id',id);
+   await loadPools(); renderAll(); renderAdmin();
+   toast(nextActive?'已上架卡池':'已下架卡池，图鉴与记录保留');
+ });
+ pl.querySelectorAll('[data-rename-pool]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.renamePool); const p=state.pools.find(x=>x.id===id); const n=prompt('新卡池名称：',p.name); if(n&&n.trim()){ await sb.from('pools').update({name:n.trim()}).eq('id',id); await loadPools(); renderAll(); toast('已改名'); } });
+ pl.querySelectorAll('[data-save-pool-time]').forEach(btn=>btn.onclick=async()=>{
+   const id=Number(btn.dataset.savePoolTime);
+   const s=pl.querySelector(`.pool-start-inp[data-id="${id}"]`).value;
+   const e=pl.querySelector(`.pool-end-inp[data-id="${id}"]`).value;
+   const m=Number(pl.querySelector(`.pool-max-inp[data-id="${id}"]`).value)||null;
+   await sb.from('pools').update({
+     start_at: s?new Date(s).toISOString():null,
+     end_at: e?new Date(e).toISOString():null,
+     max_draws_total: m,
+     is_closed: false
+   }).eq('id', id);
+   await loadPools(); renderAll(); renderAdmin(); toast('已保存卡池时间/上限');
+ });
+
+ document.getElementById('newCardPool').innerHTML=state.pools.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}${p.is_active===false?'（已下架）':''}</option>`).join('');
+ document.getElementById('batchCardPool').innerHTML=state.pools.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}${p.is_active===false?'（已下架）':''}</option>`).join('');
+
+ const agPool=document.getElementById('adminGiftPool');
+ const agCard=document.getElementById('adminGiftCard');
+ if(agPool){
+   agPool.innerHTML=state.pools.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}${p.is_active===false?'（已下架）':''}</option>`).join('');
+   const fillGiftCards=()=>{
+     const pid=Number(agPool.value);
+     const cards=getCardsInPool(pid);
+     agCard.innerHTML=cards.length?cards.map(c=>`<option value="${c.id}">${escapeHtml(c.name)} [${c.rarity}]</option>`).join(''):'<option value="">该卡池暂无卡片</option>';
+   };
+   agPool.onchange=fillGiftCards;
+   fillGiftCards();
+ }
+
+ const nl=document.getElementById('nicknameAuditList');
+ const pending=state.users.filter(u=>u.status==='pending');
+ document.getElementById('nickPendingBadge').textContent=`${pending.length} 待审`;
+ nl.innerHTML=state.users.length ? state.users.map((u,idx)=>{
+   const remain=Math.max(0,(u.max_draws||0)-(u.used_draws||0));
+   return `<div class="admin-row" style="flex-wrap:wrap;">
+     <img src="${u.avatar_url||DEFAULT_AVATAR}" style="width:36px;height:36px;border-radius:50%;">
+     <div style="flex:1;min-width:100px;"><div style="font-weight:900;">@${escapeHtml(u.weibo_name)}</div><div style="font-size:10px;color:#B87B96;">已抽 ${u.used_draws||0} 次</div></div>
+     <input type="number" class="nick-maxdraws-inp" data-id="${u.id}" value="${u.max_draws||2}" style="width:48px;text-align:center;font-weight:900;">
+     <span class="status-pill ${u.status==='approved'?'approved':u.status==='pending'?'pending':'soldout'}">${u.status==='approved'?`已通过·剩${remain}`:u.status==='pending'?'待审核':'已驳回'}</span>
+     <div style="display:flex;gap:4px;width:100%;justify-content:flex-end;">
+       <button class="mini-btn" data-save-user="${u.id}">保存次数</button>
+       ${u.status!=='approved'?`<button class="mini-btn green" data-approve-user="${u.id}">✅ 通过</button>`:''}
+       ${u.status!=='rejected'?`<button class="mini-btn danger" data-reject-user="${u.id}">✕ 驳回</button>`:''}
+     </div></div>`;
+ }).join('') : `<div style="text-align:center;font-size:11.5px;color:#C58AA4;padding:8px;">暂无注册用户</div>`;
+ nl.querySelectorAll('[data-save-user]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.saveUser); const inp=nl.querySelector(`.nick-maxdraws-inp[data-id="${id}"]`); await sb.from('users').update({max_draws:Math.max(1,parseInt(inp.value,10)||1)}).eq('id',id); await loadUsers(); renderAdmin(); toast('已保存次数'); });
+ nl.querySelectorAll('[data-approve-user]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.approveUser); const inp=nl.querySelector(`.nick-maxdraws-inp[data-id="${id}"]`); await sb.from('users').update({status:'approved',max_draws:Math.max(1,parseInt(inp.value,10)||2)}).eq('id',id); await loadUsers(); renderAll(); toast('已通过审核'); });
+ nl.querySelectorAll('[data-reject-user]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.rejectUser); await sb.from('users').update({status:'rejected'}).eq('id',id); await loadUsers(); renderAdmin(); toast('已驳回'); });
+
+ const cl=document.getElementById('adminCardList'); cl.innerHTML='';
+ state.cards.forEach((card,idx)=>{
+   const isDanmaku = (state.danmaku.cardIds||[]).includes(card.id);
+   const row=document.createElement('div'); row.className='admin-row'; row.style.flexWrap='wrap';
+   row.innerHTML=`<img class="admin-thumb" src="${card.img_url}">
+     <div style="flex:1;min-width:100px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;font-weight:900;">#${idx+1}</span><select class="card-rarity-sel" data-idx="${idx}" style="padding:2px 4px;font-weight:800;">${state.rarities.map(r=>`<option value="${r.name}" ${r.name===card.rarity?'selected':''}>${r.name}</option>`).join('')}</select><span class="status-pill ${card.stock<=0?'soldout':'approved'}">${card.stock<=0?'已抽完':'已上架'}</span>
+       <label style="display:flex;align-items:center;gap:3px;font-size:10px;font-weight:800;margin-left:auto;">
+         <input type="checkbox" class="card-danmaku-chk" data-id="${card.id}" ${isDanmaku?'checked':''} style="width:15px;height:15px;">广场公示
+       </label>
+     </div>
+     <input type="text" class="card-name-inp" data-idx="${idx}" value="${escapeHtml(card.name)}" style="width:100%;"><div style="font-size:10px;color:#B87B96;">卡池：${escapeHtml(getPoolName(card.pool_id))}</div></div>
+     <div style="display:flex;align-items:center;gap:4px;width:100%;justify-content:flex-end;flex-wrap:wrap;">
+       <span style="font-size:11px;">剩余</span><input type="number" class="card-stock-inp" data-idx="${idx}" value="${card.stock}" style="width:50px;text-align:center;font-weight:800;">
+       <span style="font-size:11px;">权重</span><input type="number" class="card-weight-inp" data-idx="${idx}" value="${card.weight}" style="width:44px;text-align:center;">
+       <label class="mini-btn outline" style="cursor:pointer;">🖼️ 正面<input type="file" accept="image/*" class="card-img-change" data-idx="${idx}" style="display:none;"></label>
+       <label class="mini-btn outline" style="cursor:pointer;">🎴 卡背<input type="file" accept="image/*" class="card-back-change" data-idx="${idx}" style="display:none;"></label>
+       <button class="mini-btn danger" data-del-card="${idx}" style="padding:3px 6px;font-size:10px;">删除</button>
+     </div>`;
+   cl.appendChild(row);
+ });
+ cl.querySelectorAll('.card-img-change').forEach(inp=>inp.onchange=async e=>{ const idx=Number(inp.dataset.idx); const file=e.target.files?.[0]; if(!file) return; const url=await uploadImage(file,'card-images'); if(!url) return; await sb.from('cards').update({img_url:url}).eq('id',state.cards[idx].id); await loadCards(); renderAll(); toast('正面已更换'); });
+ cl.querySelectorAll('.card-back-change').forEach(inp=>inp.onchange=async e=>{ const idx=Number(inp.dataset.idx); const file=e.target.files?.[0]; if(!file) return; const url=await uploadImage(file,'card-images'); if(!url) return; await sb.from('cards').update({back_img_url:url}).eq('id',state.cards[idx].id); await loadCards(); renderAll(); toast('卡背已更换'); });
+ cl.querySelectorAll('[data-del-card]').forEach(btn=>btn.onclick=async()=>{ const i=Number(btn.dataset.delCard); if(!confirm(`删除「${state.cards[i].name}」？`)) return; await sb.from('cards').delete().eq('id',state.cards[i].id); await loadCards(); renderAll(); toast('已删除'); });
+
+ const searchBtn=document.getElementById('searchUserBtn');
+ if(searchBtn){
+   searchBtn.onclick=async()=>{
+     const nick=(document.getElementById('searchUserNick').value||'').trim();
+     const box=document.getElementById('searchUserResult');
+     if(!nick){ toast('请输入昵称'); return; }
+     box.innerHTML='<div style="text-align:center;font-size:11.5px;color:#B87B96;padding:8px;">搜索中…</div>';
+
+     const { data:ownedRows, error }=await sb.from('owned_cards').select('*').eq('weibo_name',nick);
+     if(error){ box.innerHTML='<div style="text-align:center;color:#C93B63;font-size:12px;padding:8px;">查询失败</div>'; return; }
+
+     const ownedMap={};
+     (ownedRows||[]).forEach(r=>{ ownedMap[r.card_id]=Number(r.count)||0; });
+     const list=(state.cards||[]).filter(c=>(ownedMap[c.id]||0)>0);
+
+     if(!list.length){ box.innerHTML=`<div style="text-align:center;font-size:12px;color:#C58AA4;padding:8px;">@${escapeHtml(nick)} 暂无持卡</div>`; return; }
+
+     box.innerHTML=`<div style="font-size:11px;color:#B87B96;margin-bottom:6px;">@${escapeHtml(nick)} 当前持卡（已含赠送增减）：</div>`+
+       list.map(c=>`
+         <div class="admin-row" style="padding:5px 7px;">
+           <img class="admin-thumb" src="${c.img_url}" style="width:32px;height:40px;">
+           <div style="flex:1;min-width:0;">
+             <div style="font-weight:900;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
+             <div style="font-size:10px;color:#B87B96;">${c.rarity} · ${escapeHtml(getPoolName(c.pool_id))}</div>
+           </div>
+           <span class="status-pill approved">×${ownedMap[c.id]}</span>
+         </div>
+       `).join('');
+   };
+ }
+
+ const { data:shipRows }=await sb.from('ship_orders').select('*').order('created_at',{ascending:false}).limit(200);
+ const shipBox=document.getElementById('shipOrderList');
+ if(shipBox){
+   shipBox.innerHTML=(shipRows||[]).length?shipRows.map(r=>`
+     <div class="admin-row" style="flex-wrap:wrap;">
+       <div style="width:100%;font-weight:900;">@${escapeHtml(r.weibo_name)} · ${escapeHtml(r.cards_detail||r.card_name||'')} ×${r.count||1}</div>
+       <div style="font-size:10.5px;color:#B87B96;width:100%;">${escapeHtml(r.receiver_name)} / ${escapeHtml(r.phone)} / ${escapeHtml(r.address)}</div>
+       <div style="font-size:10.5px;width:100%;">快递单号：${r.express_no?escapeHtml(r.express_no):'<span style="color:#B87A00;">未填写</span>'}</div>
+       <a href="${r.pay_image}" target="_blank" style="font-size:10px;">查看支付图</a>
+       <span class="status-pill pending">${escapeHtml(r.status||'pending')}</span>
+     </div>
+   `).join(''):'<div style="text-align:center;font-size:11.5px;color:#C58AA4;">暂无发货订单</div>';
+ }
+
+ // 快递单号批量管理
+ const expressBatchSaveBtn=document.getElementById('expressBatchSaveBtn');
+ if(expressBatchSaveBtn){
+   expressBatchSaveBtn.onclick=async()=>{
+     const raw=(document.getElementById('expressBatchInput').value||'').trim();
+     if(!raw){ toast('请粘贴昵称和单号'); return; }
+     const lines=raw.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+     let ok=0, fail=0;
+     for(const line of lines){
+       const m=line.match(/^(.+?)[,，\s]+([A-Za-z0-9\-]+)$/);
+       if(!m){ fail++; continue; }
+       const nick=m[1].trim(), no=m[2].trim();
+       const { error }=await sb.from('ship_orders')
+         .update({express_no:no, status:'shipped'})
+         .eq('weibo_name',nick)
+         .eq('status','pending');
+       if(error) fail++; else ok++;
+     }
+     toast(`成功 ${ok} 条，失败 ${fail} 条`);
+     if(ok>0) renderAdmin();
+   };
+ }
+ const expressSingleLoadBtn=document.getElementById('expressSingleLoadBtn');
+ if(expressSingleLoadBtn){
+   expressSingleLoadBtn.onclick=async()=>{
+     const { data }=await sb.from('ship_orders')
+       .select('*').eq('status','pending')
+       .order('created_at',{ascending:false}).limit(100);
+     const box=document.getElementById('expressOrderPickList');
+     box.innerHTML=(data||[]).length?data.map(r=>`
+       <div class="admin-row" style="flex-wrap:wrap;">
+         <div style="font-weight:900;">@${escapeHtml(r.weibo_name)} · ${escapeHtml(r.cards_detail||r.card_name||'')} ×${r.count||1}</div>
+         <div style="font-size:10.5px;color:#B87B96;width:100%;">${escapeHtml(r.receiver_name||'')} / ${escapeHtml(r.phone||'')} / ${escapeHtml(r.address||'')}</div>
+         <div style="display:flex;gap:4px;width:100%;">
+           <input type="text" class="express-no-inp" data-id="${r.id}" placeholder="输入快递单号" style="flex:1;">
+           <button class="mini-btn green" data-save-express="${r.id}">保存</button>
+         </div>
+       </div>`).join(''):'<div style="text-align:center;font-size:11.5px;color:#C58AA4;">暂无待填订单</div>';
+
+     box.querySelectorAll('[data-save-express]').forEach(btn=>btn.onclick=async()=>{
+       const id=Number(btn.dataset.saveExpress);
+       const inp=box.querySelector(`.express-no-inp[data-id="${id}"]`);
+       const no=(inp.value||'').trim();
+       if(!no){ toast('请输入单号'); return; }
+       const { error }=await sb.from('ship_orders')
+         .update({express_no:no, status:'shipped'}).eq('id',id);
+       if(error){ toast('保存失败'); return; }
+       toast('单号已保存'); renderAdmin();
+     });
+   };
+ }
+
+ document.getElementById('allWinCount').textContent=`${state.allWinRecords.length} 条`;
+ const wl=document.getElementById('allWinList');
+ wl.innerHTML=state.allWinRecords.length?state.allWinRecords.map(r=>`<div class="history-row"><div class="history-left"><img class="history-thumb" src="${r.img_url}"><div><div style="font-weight:900;">@${escapeHtml(r.weibo_name)} 抽中「${escapeHtml(r.card_name)}」</div><div style="font-size:10px;color:#B87B96;">${new Date(r.created_at).toLocaleString()}</div></div></div><span class="badge-ssr" style="background:${getRarityColor(r.rarity)}">${r.rarity}</span></div>`).join(''):`<div style="text-align:center;font-size:11.5px;color:#C58AA4;padding:8px;">还没有中奖记录</div>`;
+}
+
+document.getElementById('exportShipBtn').onclick=async()=>{
+ const { data:rows }=await sb.from('ship_orders').select('*').order('created_at',{ascending:false});
+ const header=['id','用户','卡片明细','数量','收货人','电话','地址','支付图','快递单号','状态','时间'];
+ const csv=[header.join(',')];
+ (rows||[]).forEach(r=>{
+   csv.push([
+     r.id,
+     `"${(r.weibo_name||'').replace(/"/g,'""')}"`,
+     `"${((r.cards_detail||r.card_name||'')).replace(/"/g,'""')}"`,
+     r.count||1,
+     `"${(r.receiver_name||'').replace(/"/g,'""')}"`,
+     `"${(r.phone||'').replace(/"/g,'""')}"`,
+     `"${(r.address||'').replace(/"/g,'""')}"`,
+     r.pay_image||'',
+     `"${(r.express_no||'').replace(/"/g,'""')}"`,
+     r.status||'',
+     r.created_at||''
+   ].join(','));
+ });
+ const csvText="\uFEFF"+csv.join("\n");
+ const blob=new Blob([csvText],{type:'text/csv;charset=utf-8;'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='ship_orders.csv';
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+};
+
+document.getElementById('publishNoticeBtn').onclick=async()=>{
+ const text=(document.getElementById('adminNoticeText').value||'').trim();
+ if(!text){ toast('请输入公告内容'); return; }
+ const { error }=await sb.from('messages').insert({
+   weibo_name:'重要公告',
+   avatar_url:DEFAULT_AVATAR,
+   text:`📢 ${text}`,
+   is_danmaku:true
+ });
+ if(error){ console.error(error); toast('发布失败: '+error.message); return; }
+ document.getElementById('adminNoticeText').value='';
+ showDanmaku(`📢 ${text}`);
+ if(state.currentWeiboName) loadMessages().then(renderPlaza);
+ toast('公告已发布到广场');
+};
+
+document.getElementById('changePwdBtn').onclick=async()=>{
+ const oldPwd=prompt('当前管理员密码：'); if(oldPwd===null) return;
+ if(oldPwd!==state.adminPwd){ toast('密码不正确'); return; }
+ const np=prompt('新密码（3~20位）：'); if(!np||np.trim().length<3){ toast('至少3位'); return; }
+ state.adminPwd=np.trim(); await saveSetting('adminPwd',state.adminPwd); toast('管理员密码已更新');
+};
+document.getElementById('lockAdminBtn').onclick=()=>{ adminUnlocked=false; switchTab('draw'); toast('已退出后台'); };
+document.getElementById('resetThemeBtn').onclick=async()=>{ if(!confirm('重置主题为默认？')) return; state.theme=JSON.parse(JSON.stringify(DEFAULT_THEME)); await saveSetting('theme',state.theme); renderAll(); toast('已重置'); };
+document.getElementById('saveThemeBtn').onclick=async()=>{
+ state.theme.brandTitle=document.getElementById('cfgBrandTitle').value.trim()||'lovely PJX';
+ state.theme.subTitle=document.getElementById('cfgSubTitle').value.trim()||'✨ 开心抽抽抽乐 ✨';
+ state.theme.ribbon=document.getElementById('cfgRibbon').value.trim()||'🎀 欣有灵犀 · 抽卡机 🎀';
+ state.theme.sakura=document.getElementById('cfgSakuraColor').value;
+ state.theme.deep=document.getElementById('cfgDeepColor').value;
+ state.theme.light=document.getElementById('cfgLightColor').value;
+ state.theme.polka=document.getElementById('cfgPolkaColor').value;
+ state.theme.cream=document.getElementById('cfgCreamColor').value;
+ state.theme.pageBg=document.getElementById('cfgPageBgColor').value;
+ await saveSetting('theme',state.theme); renderAll(); toast('主题已保存');
+};
+document.querySelectorAll('.mascot-opt').forEach(el=>el.onclick=async()=>{ state.theme.mascot=el.dataset.mascot; await saveSetting('theme',state.theme); renderAll(); toast('萌宠已切换'); });
+document.getElementById('saveDanmakuBtn').onclick=async()=>{
+ state.danmaku.enabled=document.getElementById('cfgDanmakuEnabled').checked;
+ state.danmaku.prefix=document.getElementById('cfgDanmakuPrefix').value.trim()||'🎉 恭喜抽中 SSR：';
+ const checkedIds=[];
+ document.querySelectorAll('.card-danmaku-chk').forEach(chk=>{ if(chk.checked) checkedIds.push(Number(chk.dataset.id)); });
+ state.danmaku.cardIds = checkedIds;
+ await saveSetting('danmaku',state.danmaku); toast('公示设置已保存');
+};
+document.getElementById('cfgRequireAudit').onchange=async e=>{ state.requireAudit=e.target.checked; await saveSetting('requireAudit',state.requireAudit); document.getElementById('auditSwitchLabel').textContent=state.requireAudit?'开启审核':'不开启审核'; renderAll(); toast(state.requireAudit?'已开启审核':'已关闭审核'); };
+
+const cfgQrFile=document.getElementById('cfgQrFile');
+if(cfgQrFile) cfgQrFile.onchange=async e=>{
+ const files=[...e.target.files||[]];
+ if(!files.length) return;
+ toast('正在上传二维码…');
+ for(const f of files){
+   const url=await uploadImage(f,'card-images');
+   if(url) state.qrImages.push(url);
+ }
+ await saveSetting('qrImages',state.qrImages);
+ e.target.value='';
+ renderAdmin(); toast('收款二维码已上传');
+};
+const clearQrBtn=document.getElementById('clearQrBtn');
+if(clearQrBtn) clearQrBtn.onclick=async()=>{
+ state.qrImages=[]; await saveSetting('qrImages',[]);
+ renderAdmin(); toast('收款二维码已清除');
+};
+const cfgShipQrFile=document.getElementById('cfgShipQrFile');
+if(cfgShipQrFile) cfgShipQrFile.onchange=async e=>{
+ const files=[...e.target.files||[]];
+ if(!files.length) return;
+ toast('正在上传二维码…');
+ for(const f of files){
+   const url=await uploadImage(f,'card-images');
+   if(url) state.shipQrImages.push(url);
+ }
+ await saveSetting('shipQrImages',state.shipQrImages);
+ e.target.value='';
+ renderAdmin(); toast('发货二维码已上传');
+};
+const clearShipQrBtn=document.getElementById('clearShipQrBtn');
+if(clearShipQrBtn) clearShipQrBtn.onclick=async()=>{
+ state.shipQrImages=[]; await saveSetting('shipQrImages',[]);
+ renderAdmin(); toast('发货二维码已清除');
+};
+
+document.getElementById('addMultiBtn').onclick=async()=>{ const n=Math.max(2,Math.min(50,parseInt(document.getElementById('newMultiCount').value,10)||2)); if((state.multiOptions||[]).includes(n)){ toast('已存在'); return; } state.multiOptions.push(n); if(!state.enabledMulti.includes(n)) state.enabledMulti.push(n); await saveSetting('multiOptions',state.multiOptions); await saveSetting('enabledMulti',state.enabledMulti); renderAdmin(); toast(`已添加 ${n}连抽`); };
+document.getElementById('saveMultiBtn').onclick=async()=>{
+ state.payEnabled=document.getElementById('cfgPayEnabled').checked;
+ state.pricePerDraw=Math.max(0,parseFloat(document.getElementById('cfgPricePerDraw').value)||0);
+ const enabled=[1]; document.querySelectorAll('.multi-enable-chk').forEach(chk=>{ if(chk.checked) enabled.push(Number(chk.dataset.count)); });
+ state.enabledMulti=Array.from(new Set(enabled)).sort((a,b)=>a-b);
+ await saveSetting('payEnabled',state.payEnabled); await saveSetting('pricePerDraw',state.pricePerDraw); await saveSetting('enabledMulti',state.enabledMulti);
+ renderAll(); toast('连抽与付费已保存');
+};
+document.getElementById('addRarityBtn').onclick=async()=>{ const name=document.getElementById('newRarityName').value.trim().toUpperCase(); const rate=Math.max(0,Math.min(100,parseFloat(document.getElementById('newRarityRate').value)||0)); if(!name){toast('请输入级别名');return;} if(state.rarities.some(r=>r.name.toUpperCase()===name)){toast('已存在');return;} state.rarities.push({name,rate}); await saveSetting('rarities',state.rarities); renderAdmin(); toast('已添加'); };
+document.getElementById('saveRatesBtn').onclick=async()=>{
+ const newR=[]; document.querySelectorAll('.rar-name-inp').forEach(inp=>{ const i=Number(inp.dataset.idx); const rInp=document.querySelector(`.rar-rate-inp[data-idx="${i}"]`); newR.push({name:inp.value.trim().toUpperCase()||state.rarities[i].name,rate:Math.max(0,parseFloat(rInp.value)||0)}); });
+ state.rarities=newR;
+ state.pitySsr=Math.max(1,parseInt(document.getElementById('cfgPitySsr').value,10)||2);
+ state.pityRarity=document.getElementById('cfgPityRarity').value||newR[0].name;
+ await saveSetting('rarities',state.rarities);
+ await saveSetting('pitySsr',state.pitySsr);
+ await saveSetting('pityRarity',state.pityRarity);
+ renderAll(); toast('级别、概率与保底已保存');
+};
+document.getElementById('addPoolBtn').onclick=async()=>{ const name=document.getElementById('newPoolName').value.trim(); if(!name){toast('请输入名称');return;} const { data }=await sb.from('pools').insert({name,is_active:true}).select().single(); state.selectedPoolId=data.id; document.getElementById('newPoolName').value=''; await loadPools(); renderAll(); toast('卡池已新建'); };
+
+const adminGiftSendBtn=document.getElementById('adminGiftSendBtn');
+if(adminGiftSendBtn){
+ adminGiftSendBtn.onclick=async()=>{
+   const cardId=Number(document.getElementById('adminGiftCard').value);
+   const count=Math.max(1,parseInt(document.getElementById('adminGiftCount').value,10)||1);
+   const targetName=(document.getElementById('adminGiftTarget').value||'').trim();
+   if(!cardId){ toast('请选择卡片'); return; }
+   if(!targetName){ toast('请填写对方昵称'); return; }
+   const { data:target }=await sb.from('users').select('*').eq('weibo_name',targetName).maybeSingle();
+   if(!target){ toast('未找到该用户'); return; }
+   const card=state.cards.find(c=>Number(c.id)===cardId);
+   if(!card){ toast('卡片不存在'); return; }
+   const { error }=await sb.from('gift_records').insert({
+     from_user:'管理员',
+     to_user:target.weibo_name,
+     card_id:card.id,
+     card_name:card.name,
+     rarity:card.rarity,
+     img_url:card.img_url,
+     count,
+     status:'pending'
+   });
+   if(error){ console.error(error); toast('发送失败: '+error.message); return; }
+   document.getElementById('adminGiftTarget').value='';
+   toast(`已发送 ${count} 张「${card.name}」给 @${target.weibo_name}，等待接收`);
+ };
+}
+
+document.getElementById('batchUploadBtn').onclick=async()=>{
+ const pid=Number(document.getElementById('batchCardPool').value)||getCurrentPoolId();
+ const files=document.getElementById('batchCardFiles').files;
+ if(!files||!files.length){ toast('请选择图片'); return; }
+ const rarity=document.getElementById('batchCardRarity').value||state.rarities[0].name;
+ const stock=Math.max(1,parseInt(document.getElementById('batchCardStock').value,10)||3);
+ const weight=Math.max(1,parseInt(document.getElementById('batchCardWeight').value,10)||3);
+
+ toast('正在批量上传，请稍候…');
+ for(let i=0;i<files.length;i++){
+   const f=files[i];
+   const url=await uploadImage(f,'card-images');
+   if(!url) continue;
+   const baseName=(f.name||'小卡').replace(/\.[^.]+$/,'');
+   await sb.from('cards').insert({
+     pool_id:pid,
+     name:baseName,
+     rarity,
+     stock,
+     total_stock:stock,
+     weight,
+     img_url:url,
+     back_img_url:'',
+     quote:'批量上传小卡'
+   });
+ }
+ document.getElementById('batchCardFiles').value='';
+ await loadCards(); renderAll();
+ toast(`批量上传完成，共 ${files.length} 张`);
+};
+
+document.getElementById('submitNewCardBtn').onclick=async()=>{
+ const pid=Number(document.getElementById('newCardPool').value)||getCurrentPoolId();
+ const name=document.getElementById('newCardName').value.trim(); if(!name){toast('填写卡片名称');return;}
+ const rarity=document.getElementById('newCardRarity').value||state.rarities[0].name;
+ const stock=Math.max(1,parseInt(document.getElementById('newCardStock').value,10)||1);
+ const weight=Math.max(1,parseInt(document.getElementById('newCardWeight').value,10)||1);
+ const quote=document.getElementById('newCardQuote').value.trim()||'欣有灵犀';
+ const fFront=document.getElementById('newCardFile').files?.[0];
+ const fBack=document.getElementById('newCardBackFile').files?.[0];
+ let imgUrl='', backUrl='';
+ if(fFront) imgUrl=await uploadImage(fFront,'card-images');
+ if(fBack) backUrl=await uploadImage(fBack,'card-images');
+ if(!imgUrl) imgUrl='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80';
+ await sb.from('cards').insert({pool_id:pid,name,rarity,stock,total_stock:stock,weight,img_url:imgUrl,back_img_url:backUrl,quote});
+ document.getElementById('newCardName').value=''; document.getElementById('newCardQuote').value='';
+ document.getElementById('newCardFile').value=''; document.getElementById('newCardBackFile').value='';
+ await loadCards(); renderAll(); toast(`新卡「${name}」已上架`);
+};
+document.getElementById('saveCardsBtn').onclick=async()=>{
+ for(const inp of document.querySelectorAll('.card-name-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({name:inp.value.trim()||state.cards[i].name}).eq('id',state.cards[i].id); }
+ for(const inp of document.querySelectorAll('.card-stock-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({stock:Math.max(0,parseInt(inp.value,10)||0)}).eq('id',state.cards[i].id); }
+ for(const inp of document.querySelectorAll('.card-weight-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({weight:Math.max(1,parseInt(inp.value,10)||1)}).eq('id',state.cards[i].id); }
+ for(const sel of document.querySelectorAll('.card-rarity-sel')){ const i=Number(sel.dataset.idx); await sb.from('cards').update({rarity:sel.value}).eq('id',state.cards[i].id); }
+ await loadCards(); renderAll(); toast('卡片修改已保存');
+};
+document.getElementById('resetAllBtn').onclick=async()=>{ if(!confirm('重置所有用户次数与记录？')) return; await sb.from('users').update({used_draws:0,pity_counter:0}); await sb.from('owned_cards').delete().neq('id',0); await sb.from('draw_records').delete().neq('id',0); await loadUsers(); await loadAllWinRecords(); renderAll(); toast('已重置'); };
+document.getElementById('clearHistoryBtn').onclick=async()=>{ if(!state.currentWeiboName) return; await sb.from('draw_records').delete().eq('weibo_name',state.currentWeiboName); await loadHistory(); renderHistory(); toast('已清空我的记录'); };
+
+function switchTab(target){
+ document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===target));
+ ['draw','plaza','gallery','history','mine','admin'].forEach(v=>{ document.getElementById('view-'+v).style.display=(v===target?'block':'none'); });
+ document.getElementById('mainScroll').scrollTop=0;
+ if(target==='plaza') renderPlaza();
+ if(target==='mine'){ loadPendingGifts().then(renderMine); }
+ if(target==='draw' && state.currentWeiboName){
+   sb.from('users').select('*').eq('weibo_name',state.currentWeiboName).maybeSingle().then(({data})=>{
+     if(data){ currentUser=data; renderAll(); }
+   });
+ }
+ if(target==='admin'&&adminUnlocked){ loadUsers().then(()=>renderAdmin()); }
+}
+document.querySelectorAll('.nav-tab').forEach(tab=>tab.onclick=()=>{ const target=tab.dataset.tab; if(target==='admin'&&!adminUnlocked){ openPwdModal(); return; } switchTab(target); });
+function openPwdModal(){ document.getElementById('pwdInput').value=''; document.getElementById('pwdModal').classList.add('show'); setTimeout(()=>document.getElementById('pwdInput').focus(),120); }
+async function verifyPwd(){
+ const v=document.getElementById('pwdInput').value.trim();
+ if(v===state.adminPwd){
+   adminUnlocked=true;
+   document.getElementById('pwdModal').classList.remove('show');
+   await loadUsers();
+   switchTab('admin');
+   await renderAdmin();
+   toast('管理员验证成功');
+ } else {
+   document.getElementById('pwdCard').classList.remove('shake');
+   void document.getElementById('pwdCard').offsetWidth;
+   document.getElementById('pwdCard').classList.add('shake');
+   document.getElementById('pwdTip').textContent='❌ 密码错误';
+ }
+}
+document.getElementById('pwdConfirmBtn').onclick=verifyPwd;
+document.getElementById('pwdCancelBtn').onclick=()=>document.getElementById('pwdModal').classList.remove('show');
+document.getElementById('pwdInput').addEventListener('keydown',e=>{ if(e.key==='Enter') verifyPwd(); });
+document.getElementById('drawBtn').onclick=drawCard;
+const plazaImgInput=document.getElementById('plazaImgInput'); if(plazaImgInput) plazaImgInput.onchange=e=>{ const f=e.target.files?.[0]; if(!f) return; toast('已选择图片，点击发送即可'); };
+
+document.getElementById('shipCancelBtn').onclick=()=>document.getElementById('shipModal').classList.remove('show');
+const shipPayFile=document.getElementById('shipPayFile');
+if(shipPayFile) shipPayFile.onchange=async e=>{
+ const f=e.target.files?.[0]; if(!f) return;
+ const url=await uploadImage(f,'card-images'); if(!url) return;
+ const pv=document.getElementById('shipPayPreview'); pv.src=url; pv.style.display='block'; pv.dataset.url=url;
+};
+document.getElementById('shipSubmitBtn').onclick=async()=>{
+ const name=(document.getElementById('shipName').value||'').trim();
+ const phone=(document.getElementById('shipPhone').value||'').trim();
+ const addr=(document.getElementById('shipAddress').value||'').trim();
+ const payUrl=document.getElementById('shipPayPreview').dataset.url||'';
+ if(!state.currentWeiboName){ toast('请先登录'); return; }
+ if(!name||!phone||!addr){ toast('请填写姓名、电话、地址'); return; }
+ if(!payUrl){ toast('请先上传支付截图'); return; }
+
+ const picked=[];
+ document.querySelectorAll('.ship-pick-chk:checked').forEach(chk=>{
+   const cardId=chk.dataset.cardId;
+   const cnt=Number(chk.dataset.cnt)||1;
+   const card=state.cards.find(c=>String(c.id)===String(cardId));
+   if(card) picked.push({card, cnt});
+ });
+ if(!picked.length){ toast('请勾选要发货的卡片'); return; }
+
+ const totalCount=picked.reduce((s,x)=>s+x.cnt,0);
+ const detailText=picked.map(x=>`${x.card.name}×${x.cnt}`).join('、');
+ const first=picked[0].card;
+
+ const row={
+   weibo_name:state.currentWeiboName,
+   card_id:first.id,
+   card_name:detailText,
+   cards_detail:detailText,
+   rarity:first.rarity,
+   img_url:first.img_url,
+   count:totalCount,
+   receiver_name:name,
+   phone,
+   address:addr,
+   pay_image:payUrl,
+   status:'pending'
+ };
+ const { error }=await sb.from('ship_orders').insert(row);
+ if(error){ console.error(error); toast('提交失败: '+error.message); return; }
+
+ document.getElementById('shipModal').classList.remove('show');
+ document.getElementById('shipName').value='';
+ document.getElementById('shipPhone').value='';
+ document.getElementById('shipAddress').value='';
+ document.getElementById('shipPayFile').value='';
+ document.getElementById('shipPayPreview').style.display='none';
+ document.getElementById('shipPayPreview').dataset.url='';
+ toast('发货申请已提交，等待管理员处理');
+};
+
+const closeNoticeModalBtn=document.getElementById('closeNoticeModalBtn');
+if(closeNoticeModalBtn) closeNoticeModalBtn.onclick=()=>document.getElementById('noticeModal').classList.remove('show');
+
+(async function init(){
+ try{
+   await loadSettings(); await loadPools(); await loadCards(); await loadUsers(); await loadMessages(); await loadAllWinRecords();
+   subscribeRealtime();
+   document.getElementById('loadingEl').classList.add('hide');
+   renderAll();
+ }catch(e){
+   console.error(e);
+   document.getElementById('loadingEl').innerHTML='❌ 云端连接失败<br><span style="font-size:12px;">请检查 Supabase URL / Key 与表结构</span>';
+ }
+})();
+</script>
+</body>
+</html>
