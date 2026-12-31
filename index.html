@@ -190,7 +190,6 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 </head>
 <body>
 <div class="phone-shell" id="phoneShell">
-<div class="loading" id="loadingEl">🎀 正在连接云端数据…</div>
 <div class="sparkle-layer"></div>
 <div class="danmaku-banner" id="danmakuBanner" style="position:absolute;top:72px;left:0;right:0;z-index:40;pointer-events:none;display:none;justify-content:center;padding:0 12px;"><div class="danmaku-pill" id="danmakuText" style="background:linear-gradient(135deg,#FFE680,#FF9EBB);color:#8A2B00;font-size:12px;font-weight:900;padding:7px 15px;border-radius:20px;border:2px solid #fff;">🎉 恭喜抽中 SSR！</div></div>
 <header class="header">
@@ -1876,21 +1875,33 @@ document.getElementById('shipSubmitBtn').onclick=async()=>{
  document.getElementById('shipPayPreview').dataset.url='';
  toast('发货申请已提交，等待管理员处理');
 };
+(async function init(){
+ const timeout=(p,ms=2500)=>Promise.race([
+   Promise.resolve(p).catch(()=>{}),
+   new Promise(res=>setTimeout(res,ms))
+ ]);
 
+ // 先拉最影响首屏的设置、卡池、卡片
+ await Promise.all([
+   timeout(loadSettings()),
+   timeout(loadPools()),
+   timeout(loadCards())
+ ]);
+
+ // 再首次绘制，避免先闪默认设置
+ renderAll();
+
+ // 其余数据后台静默补
+ const safe=async(fn)=>{ try{ await fn(); }catch(e){ console.error(e); } };
+ safe(loadMessages());
+ safe(loadAllWinRecords());
+ safe(loadUsers());
+ safe(loadPools).then(()=>{ renderAll(); });
+ setTimeout(()=>{ try{ subscribeRealtime(); }catch(e){} }, 800);
+})();
 const closeNoticeModalBtn=document.getElementById('closeNoticeModalBtn');
 if(closeNoticeModalBtn) closeNoticeModalBtn.onclick=()=>document.getElementById('noticeModal').classList.remove('show');
 
-(async function init(){
- try{
-   await loadSettings(); await loadPools(); await loadCards(); await loadUsers(); await loadMessages(); await loadAllWinRecords();
-   subscribeRealtime();
-   document.getElementById('loadingEl').classList.add('hide');
-   renderAll();
- }catch(e){
-   console.error(e);
-   document.getElementById('loadingEl').innerHTML='❌ 云端连接失败<br><span style="font-size:12px;">请检查 Supabase URL / Key 与表结构</span>';
- }
-})();
 </script>
 </body>
 </html>
