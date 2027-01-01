@@ -796,7 +796,12 @@ function renderAll(){
 
 function renderGallery(){
  const grid=document.getElementById('galleryGrid'), pid=getCurrentPoolId();
- const poolCards=getCardsInPool(pid);
+const poolCards=getCardsInPool(pid).slice().sort((a,b)=>{
+  const ia = getRarityIndex(a.rarity);
+  const ib = getRarityIndex(b.rarity);
+  if(ia !== ib) return ib - ia; // 最低级在前，最高级在后
+  return (a.id||0) - (b.id||0); // 同级别按上传顺序
+});
  const owned=state.owned||{};
  const curName=state.currentWeiboName.trim();
  document.getElementById('galleryTitle').textContent=curName?`📖 @${curName} · ${getPoolName(pid)} 图鉴`:`📖 ${getPoolName(pid)} 图鉴`;
