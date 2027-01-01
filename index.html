@@ -376,13 +376,17 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
     <div class="panel">
       <div class="panel-title"><span>🖼️ 卡池卡片管理</span></div>
       <div id="adminCardList"></div>
-      <div style="display:flex;gap:6px;margin-top:8px;"><button class="mini-btn" id="saveCardsBtn" style="flex:1;padding:7px;">保存卡片修改</button></div>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+  <button class="mini-btn" id="saveCardsBtn" style="flex:1;padding:7px;">保存卡片修改</button>
+  <button class="mini-btn green" id="compressAllCardImgsBtn" style="flex:1;padding:7px;">🗜️ 一键压缩旧卡图</button>
+</div>
     </div>
     <div class="panel">
       <div class="panel-title"><span>🔍 搜索用户图鉴</span></div>
       <div class="admin-row" style="gap:5px;">
-        <input type="text" id="searchUserNick" placeholder="输入微博昵称" style="flex:1;">
-        <button class="mini-btn green" id="searchUserBtn">搜索</button>
+       <input type="text" id="searchUserNick" placeholder="输入微博昵称" style="flex:1;">
+<button class="mini-btn green" id="searchUserBtn">搜索</button> 
+   
       </div>
       <div id="searchUserResult" style="margin-top:8px;"></div>
     </div>
@@ -608,20 +612,72 @@ async function loadPendingGifts(){
  const { data } = await sb.from('gift_records').select('*').eq('to_user',state.currentWeiboName).eq('status','pending').order('created_at',{ascending:false});
  state.pendingGifts = data || [];
 }
+
 async function uploadImage(file,bucket){
  if(!file) return '';
- const ext = file.name.split('.').pop()||'jpg';
+ const isImage = file.type && file.type.startsWith('image/');
+ let blob = file;
+ let ext = file.name.split('.').pop()||'jpg';
+
+ if(isImage){
+   try{
+     const bitmap = await createImageBitmap(file);
+     const maxSide = 800;
+     const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+     const w = Math.max(1, Math.round(bitmap.width * scale));
+     const h = Math.max(1, Math.round(bitmap.height * scale));
+     const canvas = document.createElement('canvas');
+     canvas.width = w; canvas.height = h;
+     const ctx = canvas.getContext('2d');
+     ctx.drawImage(bitmap, 0, 0, w, h);
+     const outBlob = await new Promise(res=>canvas.toBlob(res,'image/jpeg',0.75));
+     if(outBlob){ blob = outBlob; ext = 'jpg'; }
+   }catch(e){ console.warn('compress fail, use original', e); }
+ }
+
  const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
- const arrayBuffer = await file.arrayBuffer();
+ const arrayBuffer = await blob.arrayBuffer();
  const { error } = await sb.storage.from(bucket).upload(path, arrayBuffer, {
-   contentType: file.type || 'image/jpeg',
+   contentType: blob.type || 'image/jpeg',
+   cacheControl: '31536000',
+   upsert: false
+ });
+ if(error){ console.error('upload error:', error); toast('图片上传失败: ' + error.message); return ''; }
+ const { data } = sb.storage.from(bucket).getPublicUrl(path);
+ return data.publicUrl;
+}async function uploadImage(file,bucket){
+ if(!file) return '';
+ const isImage = file.type && file.type.startsWith('image/');
+ let blob = file;
+ let ext = file.name.split('.').pop()||'jpg';
+
+ if(isImage){
+   try{
+     const bitmap = await createImageBitmap(file);
+     const maxSide = 800;
+     const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+     const w = Math.max(1, Math.round(bitmap.width * scale));
+     const h = Math.max(1, Math.round(bitmap.height * scale));
+     const canvas = document.createElement('canvas');
+     canvas.width = w; canvas.height = h;
+     const ctx = canvas.getContext('2d');
+     ctx.drawImage(bitmap, 0, 0, w, h);
+     const outBlob = await new Promise(res=>canvas.toBlob(res,'image/jpeg',0.75));
+     if(outBlob){ blob = outBlob; ext = 'jpg'; }
+   }catch(e){ console.warn('compress fail, use original', e); }
+ }
+
+ const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
+ const arrayBuffer = await blob.arrayBuffer();
+ const { error } = await sb.storage.from(bucket).upload(path, arrayBuffer, {
+   contentType: blob.type || 'image/jpeg',
+   cacheControl: '31536000',
    upsert: false
  });
  if(error){ console.error('upload error:', error); toast('图片上传失败: ' + error.message); return ''; }
  const { data } = sb.storage.from(bucket).getPublicUrl(path);
  return data.publicUrl;
 }
-
 let realtimeChannel = null;
 function subscribeRealtime(){
  if(realtimeChannel) sb.removeChannel(realtimeChannel);
@@ -796,12 +852,7 @@ function renderAll(){
 
 function renderGallery(){
  const grid=document.getElementById('galleryGrid'), pid=getCurrentPoolId();
-const poolCards=getCardsInPool(pid).slice().sort((a,b)=>{
-  const ia = getRarityIndex(a.rarity);
-  const ib = getRarityIndex(b.rarity);
-  if(ia !== ib) return ib - ia; // 最低级在前，最高级在后
-  return (a.id||0) - (b.id||0); // 同级别按上传顺序
-});
+const poolCards=getCardsInPool(pid).slice().sort((a,b)=>{const ia=getRarityIndex(a.rarity),ib=getRarityIndex(b.rarity);if(ia!==ib)return ib-ia;return (Number(a.id)||0)-(Number(b.id)||0);});
  const owned=state.owned||{};
  const curName=state.currentWeiboName.trim();
  document.getElementById('galleryTitle').textContent=curName?`📖 @${curName} · ${getPoolName(pid)} 图鉴`:`📖 ${getPoolName(pid)} 图鉴`;
@@ -1858,6 +1909,82 @@ document.getElementById('saveCardsBtn').onclick=async()=>{
  for(const sel of document.querySelectorAll('.card-rarity-sel')){ const i=Number(sel.dataset.idx); await sb.from('cards').update({rarity:sel.value}).eq('id',state.cards[i].id); }
  await loadCards(); renderAll(); toast('卡片修改已保存');
 };
+// ===== 一键压缩旧卡片图 =====
+async function compressBlobToJpeg(blob, maxSide=800, quality=0.75){
+  try{
+    const bitmap = await createImageBitmap(blob);
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
+    const w = Math.max(1, Math.round(bitmap.width * scale));
+    const h = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(bitmap, 0, 0, w, h);
+    return await new Promise(res=>canvas.toBlob(res,'image/jpeg',quality));
+  }catch(e){
+    console.warn('compressBlobToJpeg fail', e);
+    return null;
+  }
+}
+
+const compressAllCardImgsBtn=document.getElementById('compressAllCardImgsBtn');
+if(compressAllCardImgsBtn){
+  compressAllCardImgsBtn.onclick=async()=>{
+    if(!confirm('将压缩所有已上传卡片的正反面并替换链接，可能需要几分钟，建议电脑操作，确定？')) return;
+    compressAllCardImgsBtn.disabled=true;
+    compressAllCardImgsBtn.textContent='压缩中…';
+    toast('开始压缩旧卡图，请勿关闭页面…');
+
+    const { data: cards, error }=await sb.from('cards').select('*');
+    if(error){ toast('读取卡片失败: '+error.message); compressAllCardImgsBtn.disabled=false; compressAllCardImgsBtn.textContent='🗜️ 一键压缩旧卡图'; return; }
+
+    let ok=0, fail=0;
+
+    for(const card of (cards||[])){
+      for(const field of ['img_url','back_img_url']){
+        const oldUrl=card[field];
+        if(!oldUrl || !oldUrl.startsWith('http')) continue;
+        if(oldUrl.includes('data:image')) continue;
+
+        try{
+          const resp=await fetch(oldUrl);
+          if(!resp.ok) throw new Error('fetch fail');
+          const oldBlob=await resp.blob();
+          if(!oldBlob.type.startsWith('image/')) throw new Error('not image');
+
+          const compressed=await compressBlobToJpeg(oldBlob, 800, 0.75);
+          if(!compressed) throw new Error('compress fail');
+
+          const path=`${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+          const ab=await compressed.arrayBuffer();
+          const { error:upErr }=await sb.storage.from('card-images').upload(path, ab, {
+            contentType:'image/jpeg',
+            cacheControl:'31536000',
+            upsert:false
+          });
+          if(upErr) throw upErr;
+
+          const { data:pub }=sb.storage.from('card-images').getPublicUrl(path);
+          const newUrl=pub.publicUrl;
+
+          const { error:dbErr }=await sb.from('cards').update({[field]:newUrl}).eq('id',card.id);
+          if(dbErr) throw dbErr;
+
+          ok++;
+          toast(`已压缩 ${ok} 张…`);
+        }catch(e){
+          console.error('compress old card img fail', card.id, field, e);
+          fail++;
+        }
+      }
+    }
+
+    await loadCards(); renderAll(); renderAdmin();
+    compressAllCardImgsBtn.disabled=false;
+    compressAllCardImgsBtn.textContent='🗜️ 一键压缩旧卡图';
+    toast(`压缩完成：成功 ${ok} 个，失败 ${fail} 个`);
+  };
+}
 document.getElementById('resetAllBtn').onclick=async()=>{ if(!confirm('重置所有用户次数与记录？')) return; await sb.from('users').update({used_draws:0,pity_counter:0}); await sb.from('owned_cards').delete().neq('id',0); await sb.from('draw_records').delete().neq('id',0); await loadUsers(); await loadAllWinRecords(); renderAll(); toast('已重置'); };
 document.getElementById('clearHistoryBtn').onclick=async()=>{ if(!state.currentWeiboName) return; await sb.from('draw_records').delete().eq('weibo_name',state.currentWeiboName); await loadHistory(); renderHistory(); toast('已清空我的记录'); };
 
