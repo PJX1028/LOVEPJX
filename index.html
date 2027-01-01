@@ -141,8 +141,6 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 .gift-pending-row{background:#FFF8E1;border:1.5px dashed #FFD166;border-radius:14px;padding:8px 10px;margin-bottom:7px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:space-between;}
 .color-picker-row{display:flex;align-items:center;justify-content:space-between;margin:5px 0;font-size:11.5px;font-weight:800;}
 .big-color-input{width:56px;height:32px;border:2px solid var(--sakura-light);border-radius:10px;padding:0;background:#fff;cursor:pointer;}
-
-/* ===== 横屏适配 ===== */
 @media screen and (orientation: landscape){
   body{align-items:center;padding:0 12px;}
   .phone-shell{max-width:100vw;height:100vh;max-height:100vh;border-radius:18px;}
@@ -163,28 +161,10 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
   .result-card{transform:scale(.9);transform-origin:center;}
   .flip-scene{width:170px;height:226px;}
   .gallery-grid{grid-template-columns:repeat(4,1fr);}
-}
-@media screen and (orientation: landscape){
-  .bear-stage{
-    height:150px !important;
-    overflow:hidden !important;
-  }
-  .mascot-svg{
-    width:90px !important;
-    height:90px !important;
-  }
-  .mascot-svg svg{
-    width:100% !important;
-    height:100% !important;
-  }
-  /* 把卡池标签顶到小熊前面并往下挪 */
-  #poolSelector{
-    position:relative !important;
-    z-index:99 !important;
-    margin-top:8px !important;
-    padding-top:4px !important;
-    background:var(--cream) !important;
-  }
+  .bear-stage{height:150px !important;overflow:hidden !important;}
+  .mascot-svg{width:90px !important;height:90px !important;}
+  .mascot-svg svg{width:100% !important;height:100% !important;}
+  #poolSelector{position:relative !important;z-index:99 !important;margin-top:8px !important;padding-top:4px !important;background:var(--cream) !important;}
 }
 </style>
 </head>
@@ -267,6 +247,16 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
         <div id="expressOrderPickList" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div>
       </div>
     </div>
+
+    <div class="panel">
+      <div class="panel-title"><span>👑 管理员管理（新增管理员免密进后台，不可改密码）</span></div>
+      <div class="admin-row" style="gap:5px;">
+        <input type="text" id="newAdminNick" placeholder="输入微博昵称添加管理员" style="flex:1;">
+        <button class="mini-btn green" id="addAdminNickBtn">添加</button>
+      </div>
+      <div id="adminNickList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div>
+    </div>
+
     <div class="panel">
       <div class="panel-title"><span>🎨 主题大色盘、文案与主页萌宠</span><button class="mini-btn danger" id="resetThemeBtn" style="padding:4px 9px;">🔄 一键重置</button></div>
       <div class="admin-row"><span>主题艺术字</span><input type="text" id="cfgBrandTitle" style="width:150px;"></div>
@@ -356,7 +346,10 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
       <div class="panel-title"><span>📤 批量上传 / 单张添加卡片</span></div>
       <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;">
         <select id="batchCardPool" style="width:100%;margin-bottom:4px;"></select>
+        <div style="font-size:11px;font-weight:800;">正面图片（可多选）</div>
         <input type="file" id="batchCardFiles" accept="image/*" multiple style="width:100%;margin-bottom:4px;font-size:11px;">
+        <div style="font-size:11px;font-weight:800;">卡背图片（可多选，按顺序/同名对应，可不传）</div>
+        <input type="file" id="batchCardBackFiles" accept="image/*" multiple style="width:100%;margin-bottom:4px;font-size:11px;">
         <div style="display:flex;gap:4px;margin-bottom:4px;">
           <select id="batchCardRarity" style="flex:1;"></select>
           <input type="number" id="batchCardStock" min="1" max="99" value="3" style="width:64px;">
@@ -507,6 +500,7 @@ let state = {
  pricePerDraw: 1,
  qrImages: [],
  shipQrImages: [],
+ adminNicks: [],
  multiOptions: [1,5,10],
  enabledMulti: [1,5],
  adminPwd: 'PJX2027',
@@ -551,6 +545,15 @@ function escapeHtml(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<'
 function openImagePreview(src){ if(!src) return; document.getElementById('imagePreviewEl').src=src; document.getElementById('imagePreviewModal').classList.add('show'); }
 document.getElementById('closeImgPreviewBtn').onclick=()=>document.getElementById('imagePreviewModal').classList.remove('show');
 function toLocalInput(iso){ const d=new Date(iso); const pad=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
+function isAdminNick(nick){
+ const u=(currentUser?.weibo_name||'').trim().toLowerCase();
+ if(!u) return false;
+ return (state.adminNicks||[]).map(x=>String(x).trim().toLowerCase()).includes(u);
+}
+function canChangeAdminPwd(){
+ if(!adminUnlocked) return false;
+ return !isAdminNick(currentUser?.weibo_name||'');
+}
 
 async function loadSettings(){
  const { data } = await sb.from('settings').select('*');
@@ -567,6 +570,7 @@ async function loadSettings(){
  else if(map.qrImage) state.qrImages = [map.qrImage];
  if(map.shipQrImages) state.shipQrImages = map.shipQrImages;
  else if(map.shipQrImage) state.shipQrImages = [map.shipQrImage];
+ if(map.adminNicks) state.adminNicks = map.adminNicks;
  if(map.multiOptions) state.multiOptions = map.multiOptions;
  if(map.enabledMulti) state.enabledMulti = map.enabledMulti;
  if(map.adminPwd) state.adminPwd = map.adminPwd;
@@ -691,11 +695,12 @@ function renderAuth(){
    if(!u){ state.currentWeiboName=''; currentUser=null; renderAll(); return; }
    const approved=u.status==='approved';
    const remain=Math.max(0,(u.max_draws||0)-(u.used_draws||0));
-   tag.textContent=`@${u.weibo_name} · ${approved?'已通过':'待审核'}`;
+   const isAdm=isAdminNick(u.weibo_name);
+   tag.textContent=`@${u.weibo_name} · ${approved?'已通过':'待审核'}${isAdm?' · 管理员':''}`;
    box.innerHTML=`<div class="auth-status-box" style="background:${approved?'#EBFBF2':'#FFF8E1'};border-color:${approved?'#B7EBCE':'#FFE082'};color:${approved?'#1D8A4E':'#9A6700'};">
      <div style="display:flex;align-items:center;gap:8px;">
        <img src="${u.avatar_url||DEFAULT_AVATAR}" class="avatar-circle">
-       <div><div style="font-weight:900;">@${u.weibo_name} ${approved?'（抽卡已解锁）':'（等待审核）'}</div>
+       <div><div style="font-weight:900;">@${u.weibo_name} ${approved?'（抽卡已解锁）':'（等待审核）'}${isAdm?' 👑':''}</div>
        <div style="font-size:10.5px;">专属次数：${u.used_draws||0}/${u.max_draws||0}（剩${remain}次）</div></div>
      </div>
      <button class="mini-btn gray" id="logoutBtn" style="padding:3px 7px;font-size:10px;">退出</button></div>`;
@@ -739,7 +744,7 @@ async function sendPlazaMessage(){
 const plazaSendBtn=document.getElementById('plazaSendBtn'); if(plazaSendBtn) plazaSendBtn.onclick=sendPlazaMessage;
 const plazaInput=document.getElementById('plazaInput'); if(plazaInput) plazaInput.addEventListener('keydown',e=>{ if(e.key==='Enter') sendPlazaMessage(); });
 const clearPlazaBtn=document.getElementById('clearPlazaBtn'); if(clearPlazaBtn) clearPlazaBtn.onclick=async()=>{
- if(!adminUnlocked){ toast('仅管理员可清空'); return; }
+ if(!adminUnlocked && !isAdminNick(state.currentWeiboName)){ toast('仅管理员可清空'); return; }
  if(!confirm('确定清空云端广场消息吗？')) return;
  await sb.from('messages').delete().neq('id',0);
  state.plazaMessages=[]; renderPlaza(); toast('已清空广场');
@@ -782,10 +787,11 @@ function renderAll(){
  else if(!canDraw){ btn.disabled=true; btn.innerHTML='⏳ 等待管理员审核<small class="btn-sub">审核通过后可抽卡</small>'; }
  else if(!payMode&&!freeMode&&remain<count){ btn.disabled=true; btn.innerHTML=`🥺 次数不足<small class="btn-sub">剩 ${remain} 次，需要 ${count} 次</small>`; }
  else if(poolStock<=0){ btn.disabled=true; btn.innerHTML='🈳 当前卡池库存已空<small class="btn-sub">请切换卡池</small>'; }
+ else if(poolStock < count){ btn.disabled=true; btn.innerHTML=`📦 当前卡池库存不足<small class="btn-sub">总库存 ${poolStock}，不足 ${count} 连抽</small>`; }
  else { btn.disabled=false; btn.innerHTML=`🎀 立即抽卡 ♥ ${count}连抽<span class="btn-sub">${payMode?'支付后抽卡':(freeMode?`无限抽·不扣次数`:`剩余 ${remain} 次`)}</span>`; }
 
  renderGallery(); renderHistory(); renderMine();
- if(adminUnlocked) renderAdmin();
+ if(adminUnlocked||isAdminNick(state.currentWeiboName)) renderAdmin();
 }
 
 function renderGallery(){
@@ -803,9 +809,11 @@ function renderGallery(){
    div.className='gallery-item'+(locked?' locked':'');
    const backImg = card.back_img_url || '';
    if(locked){
-     div.innerHTML = backImg
-       ? `<img src="${backImg}" style="object-position:center 18%;filter:grayscale(1) brightness(0.75) blur(1px);">`
-       : `<div style="width:100%;height:100%;background:linear-gradient(160deg,#CFCFCF,#9E9E9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;filter:blur(.6px);">🎀</div>`;
+     if(backImg){
+       div.innerHTML = `<img src="${backImg}" onerror="this.onerror=null;this.parentNode.innerHTML='<div style=\\'width:100%;height:100%;background:linear-gradient(160deg,#CFCFCF,#9E9E9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;\\'>🎀</div>';" style="object-position:center 18%;filter:grayscale(1) brightness(0.75) blur(1px);">`;
+     }else{
+       div.innerHTML = `<div style="width:100%;height:100%;background:linear-gradient(160deg,#CFCFCF,#9E9E9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;filter:blur(.6px);">🎀</div>`;
+     }
      div.innerHTML += `<span class="rarity-tag ${card.rarity==='SR'?'SR':card.rarity==='R'?'R':''}">${card.rarity}</span><div class="name-bar">???</div>`;
    }else{
      div.innerHTML = `<img src="${card.img_url}" style="object-position:center 18%;">`+
@@ -1049,8 +1057,9 @@ async function drawCard(){
  const payMode = !state.requireAudit && state.payEnabled;
  const count = Number(state.selectedMultiCount) || 1;
  const pid = getCurrentPoolId();
- const poolCards = getCardsInPool(pid).filter(c => c.stock > 0);
- if(!poolCards.length){ toast('当前卡池无库存'); return; }
+ const poolCards = getCardsInPool(pid).filter(c => Number(c.stock) > 0);
+ const poolStock = poolCards.reduce((s,c)=>s+Math.max(0,Number(c.stock)||0),0);
+ if(!poolCards.length || poolStock < count){ toast(`当前卡池库存不足（剩 ${poolStock}，需 ${count}）`); return; }
 
  if(payMode){
    openPayModal((Number(state.pricePerDraw)||0)*count, () => executeDraw(count, true));
@@ -1075,6 +1084,7 @@ function openPayModal(total,onSuccess){
 document.getElementById('payCancelBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); pendingPayAction=null; };
 document.getElementById('payDoneBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); const act=pendingPayAction; pendingPayAction=null; if(act) act(); };
 
+/* ========== 严格库存抽卡 ========== */
 async function executeDraw(count,isPaid){
  const mascot=document.getElementById('mascotHost');
  mascot.classList.remove('shake'); void mascot.offsetWidth; mascot.classList.add('shake');
@@ -1084,8 +1094,13 @@ async function executeDraw(count,isPaid){
  const poolNow=state.pools.find(p=>p.id===pid);
 
  const { data: poolCardsRaw } = await sb.from('cards').select('*').eq('pool_id',pid).gt('stock',0);
- const poolAll = (poolCardsRaw || []).map(c => ({...c}));
- if(!poolAll.length){ mascot.classList.remove('shake'); toast('当前卡池无库存'); return; }
+ const poolAll = (poolCardsRaw || []).map(c => ({...c, stock:Number(c.stock)||0})).filter(c=>c.stock>0);
+ const totalStock = poolAll.reduce((s,c)=>s+c.stock,0);
+ if(!poolAll.length || totalStock < count){
+   mascot.classList.remove('shake');
+   toast(`当前卡池库存不足（剩 ${totalStock}，需 ${count}）`);
+   renderAll(); return;
+ }
 
  await new Promise(r=>setTimeout(r,350));
  mascot.classList.remove('shake');
@@ -1097,6 +1112,9 @@ async function executeDraw(count,isPaid){
  let pity=u.pity_counter||0;
 
  for(let i=0;i<count;i++){
+   // 严格库存：如果已无库存，直接停止，不补抽
+   if(poolAll.reduce((s,c)=>s+c.stock,0) <= 0) break;
+
    pity++;
    let rarity=state.rarities[state.rarities.length-1].name;
    if(pity>=pityNeed){
@@ -1229,7 +1247,7 @@ function showResultModal(card,isNew,allResults){
  if(cur.back_img_url){ backEl.style.backgroundImage=`url(${cur.back_img_url})`; backEl.style.backgroundSize='cover'; backEl.style.backgroundPosition='center'; backEl.textContent=''; }
  else{ backEl.style.backgroundImage=''; backEl.textContent='🎀'; }
  const rarityEl=document.getElementById('resultRarity'); rarityEl.textContent=cur.rarity; rarityEl.style.background=getRarityColor(cur.rarity);
- document.getElementById('resultName').textContent=cur.name;
+ document.getElementById('resultName').textContent=cur.name||'未命名卡片';
  document.getElementById('resultQuote').textContent=cur.quote||'欣有灵犀';
 
  flip.style.transition='none';
@@ -1288,6 +1306,18 @@ async function renderAdmin(){
  document.getElementById('cfgPageBgColor').value=state.theme.pageBg;
  document.querySelectorAll('.mascot-opt').forEach(el=>el.classList.toggle('active',el.dataset.mascot===(state.theme.mascot||'bear')));
 
+ // 管理员密码按钮：新管理员不能改
+ const chPwd=document.getElementById('changePwdBtn');
+ if(chPwd){
+   if(isAdminNick(currentUser?.weibo_name||'') && !adminUnlocked){
+     chPwd.style.display='none';
+   }else if(isAdminNick(currentUser?.weibo_name||'')){
+     chPwd.disabled=true; chPwd.textContent='无权限改密';
+   }else{
+     chPwd.disabled=false; chPwd.textContent='改密码';
+   }
+ }
+
  const tg=document.getElementById('themeGrid');
  tg.innerHTML=THEMES.map((t,i)=>`<div class="theme-box" data-theme="${i}" style="background:linear-gradient(135deg,${t.sakura},${t.deep});">${t.name}</div>`).join('');
  tg.querySelectorAll('[data-theme]').forEach(el=>el.onclick=()=>{
@@ -1305,7 +1335,6 @@ async function renderAdmin(){
  document.getElementById('cfgPayEnabled').checked=!!state.payEnabled;
  document.getElementById('cfgPricePerDraw').value=Number(state.pricePerDraw)||1;
 
- // 多图收款二维码预览
  const qpWrap=document.getElementById('cfgQrPreviewWrap');
  if(qpWrap){
    qpWrap.innerHTML=(state.qrImages||[]).map((u,i)=>`
@@ -1320,7 +1349,6 @@ async function renderAdmin(){
      renderAdmin(); toast('已删除二维码');
    });
  }
- // 多图发货二维码预览
  const sqpWrap=document.getElementById('cfgShipQrPreviewWrap');
  if(sqpWrap){
    sqpWrap.innerHTML=(state.shipQrImages||[]).map((u,i)=>`
@@ -1333,6 +1361,22 @@ async function renderAdmin(){
      state.shipQrImages.splice(i,1);
      await saveSetting('shipQrImages',state.shipQrImages);
      renderAdmin(); toast('已删除发货二维码');
+   });
+ }
+
+ // 管理员昵称列表
+ const adminNickList=document.getElementById('adminNickList');
+ if(adminNickList){
+   adminNickList.innerHTML=(state.adminNicks||[]).length?(state.adminNicks.map((n,i)=>`
+     <div class="admin-row">
+       <span style="font-weight:900;">@${escapeHtml(n)}</span>
+       <button class="mini-btn danger" data-del-admin="${i}">删除</button>
+     </div>`).join('')):'<div style="font-size:11px;color:#B87B96;text-align:center;">暂无附加管理员</div>';
+   adminNickList.querySelectorAll('[data-del-admin]').forEach(btn=>btn.onclick=async()=>{
+     const i=Number(btn.dataset.delAdmin);
+     state.adminNicks.splice(i,1);
+     await saveSetting('adminNicks',state.adminNicks);
+     renderAdmin(); toast('已移除管理员');
    });
  }
 
@@ -1504,7 +1548,6 @@ async function renderAdmin(){
    `).join(''):'<div style="text-align:center;font-size:11.5px;color:#C58AA4;">暂无发货订单</div>';
  }
 
- // 快递单号批量管理
  const expressBatchSaveBtn=document.getElementById('expressBatchSaveBtn');
  if(expressBatchSaveBtn){
    expressBatchSaveBtn.onclick=async()=>{
@@ -1607,6 +1650,7 @@ document.getElementById('publishNoticeBtn').onclick=async()=>{
 };
 
 document.getElementById('changePwdBtn').onclick=async()=>{
+ if(!canChangeAdminPwd()){ toast('当前管理员无权限更改后台密码'); return; }
  const oldPwd=prompt('当前管理员密码：'); if(oldPwd===null) return;
  if(oldPwd!==state.adminPwd){ toast('密码不正确'); return; }
  const np=prompt('新密码（3~20位）：'); if(!np||np.trim().length<3){ toast('至少3位'); return; }
@@ -1696,6 +1740,19 @@ document.getElementById('saveRatesBtn').onclick=async()=>{
 };
 document.getElementById('addPoolBtn').onclick=async()=>{ const name=document.getElementById('newPoolName').value.trim(); if(!name){toast('请输入名称');return;} const { data }=await sb.from('pools').insert({name,is_active:true}).select().single(); state.selectedPoolId=data.id; document.getElementById('newPoolName').value=''; await loadPools(); renderAll(); toast('卡池已新建'); };
 
+const addAdminNickBtn=document.getElementById('addAdminNickBtn');
+if(addAdminNickBtn){
+ addAdminNickBtn.onclick=async()=>{
+   const nick=(document.getElementById('newAdminNick').value||'').trim();
+   if(!nick){ toast('请输入昵称'); return; }
+   if((state.adminNicks||[]).some(n=>n.toLowerCase()===nick.toLowerCase())){ toast('已是管理员'); return; }
+   state.adminNicks.push(nick);
+   await saveSetting('adminNicks',state.adminNicks);
+   document.getElementById('newAdminNick').value='';
+   renderAdmin(); renderAll(); toast('已添加管理员：'+nick);
+ };
+}
+
 const adminGiftSendBtn=document.getElementById('adminGiftSendBtn');
 if(adminGiftSendBtn){
  adminGiftSendBtn.onclick=async()=>{
@@ -1724,13 +1781,21 @@ if(adminGiftSendBtn){
  };
 }
 
+/* ========== 批量上传（支持卡背） ========== */
 document.getElementById('batchUploadBtn').onclick=async()=>{
  const pid=Number(document.getElementById('batchCardPool').value)||getCurrentPoolId();
  const files=document.getElementById('batchCardFiles').files;
- if(!files||!files.length){ toast('请选择图片'); return; }
+ if(!files||!files.length){ toast('请选择正面图片'); return; }
+ const backFiles=document.getElementById('batchCardBackFiles')?.files||[];
  const rarity=document.getElementById('batchCardRarity').value||state.rarities[0].name;
  const stock=Math.max(1,parseInt(document.getElementById('batchCardStock').value,10)||3);
  const weight=Math.max(1,parseInt(document.getElementById('batchCardWeight').value,10)||3);
+
+ const backMap={};
+ for(const bf of [...backFiles]){
+   const key=(bf.name||'').replace(/\.[^.]+$/,'').toLowerCase();
+   if(!backMap[key]) backMap[key]=bf;
+ }
 
  toast('正在批量上传，请稍候…');
  for(let i=0;i<files.length;i++){
@@ -1738,6 +1803,13 @@ document.getElementById('batchUploadBtn').onclick=async()=>{
    const url=await uploadImage(f,'card-images');
    if(!url) continue;
    const baseName=(f.name||'小卡').replace(/\.[^.]+$/,'');
+   let backUrl='';
+   const key=baseName.toLowerCase();
+   if(backMap[key]){
+     backUrl=await uploadImage(backMap[key],'card-images');
+   }else if(backFiles[i]){
+     backUrl=await uploadImage(backFiles[i],'card-images');
+   }
    await sb.from('cards').insert({
      pool_id:pid,
      name:baseName,
@@ -1746,11 +1818,12 @@ document.getElementById('batchUploadBtn').onclick=async()=>{
      total_stock:stock,
      weight,
      img_url:url,
-     back_img_url:'',
-     quote:'批量上传小卡'
+     back_img_url:backUrl,
+     quote:''
    });
  }
  document.getElementById('batchCardFiles').value='';
+ const bfEl=document.getElementById('batchCardBackFiles'); if(bfEl) bfEl.value='';
  await loadCards(); renderAll();
  toast(`批量上传完成，共 ${files.length} 张`);
 };
@@ -1794,9 +1867,18 @@ function switchTab(target){
      if(data){ currentUser=data; renderAll(); }
    });
  }
- if(target==='admin'&&adminUnlocked){ loadUsers().then(()=>renderAdmin()); }
+ if(target==='admin'){
+   if(adminUnlocked || isAdminNick(state.currentWeiboName)){ loadUsers().then(()=>renderAdmin()); }
+ }
 }
-document.querySelectorAll('.nav-tab').forEach(tab=>tab.onclick=()=>{ const target=tab.dataset.tab; if(target==='admin'&&!adminUnlocked){ openPwdModal(); return; } switchTab(target); });
+document.querySelectorAll('.nav-tab').forEach(tab=>tab.onclick=()=>{
+ const target=tab.dataset.tab;
+ if(target==='admin'){
+   if(isAdminNick(state.currentWeiboName)){ adminUnlocked=true; switchTab('admin'); renderAdmin(); return; }
+   if(!adminUnlocked){ openPwdModal(); return; }
+ }
+ switchTab(target);
+});
 function openPwdModal(){ document.getElementById('pwdInput').value=''; document.getElementById('pwdModal').classList.add('show'); setTimeout(()=>document.getElementById('pwdInput').focus(),120); }
 async function verifyPwd(){
  const v=document.getElementById('pwdInput').value.trim();
@@ -1875,33 +1957,27 @@ document.getElementById('shipSubmitBtn').onclick=async()=>{
  document.getElementById('shipPayPreview').dataset.url='';
  toast('发货申请已提交，等待管理员处理');
 };
+
 (async function init(){
  const timeout=(p,ms=2500)=>Promise.race([
    Promise.resolve(p).catch(()=>{}),
    new Promise(res=>setTimeout(res,ms))
  ]);
-
- // 先拉最影响首屏的设置、卡池、卡片
  await Promise.all([
    timeout(loadSettings()),
    timeout(loadPools()),
    timeout(loadCards())
  ]);
-
- // 再首次绘制，避免先闪默认设置
  renderAll();
-
- // 其余数据后台静默补
  const safe=async(fn)=>{ try{ await fn(); }catch(e){ console.error(e); } };
  safe(loadMessages());
  safe(loadAllWinRecords());
  safe(loadUsers());
- safe(loadPools).then(()=>{ renderAll(); });
  setTimeout(()=>{ try{ subscribeRealtime(); }catch(e){} }, 800);
 })();
+
 const closeNoticeModalBtn=document.getElementById('closeNoticeModalBtn');
 if(closeNoticeModalBtn) closeNoticeModalBtn.onclick=()=>document.getElementById('noticeModal').classList.remove('show');
-
 </script>
 </body>
 </html>
