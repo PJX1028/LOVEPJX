@@ -247,7 +247,6 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
         <div id="expressOrderPickList" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div>
       </div>
     </div>
-
     <div class="panel">
       <div class="panel-title"><span>👑 管理员管理（新增管理员免密进后台，不可改密码）</span></div>
       <div class="admin-row" style="gap:5px;">
@@ -256,7 +255,6 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
       </div>
       <div id="adminNickList" style="display:flex;flex-direction:column;gap:6px;margin-top:6px;"></div>
     </div>
-
     <div class="panel">
       <div class="panel-title"><span>🎨 主题大色盘、文案与主页萌宠</span><button class="mini-btn danger" id="resetThemeBtn" style="padding:4px 9px;">🔄 一键重置</button></div>
       <div class="admin-row"><span>主题艺术字</span><input type="text" id="cfgBrandTitle" style="width:150px;"></div>
@@ -332,10 +330,11 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
     </div>
     <div class="panel">
       <div class="panel-title"><span>🎁 赠送卡片给用户</span></div>
-      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:4px;">
-        <select id="adminGiftPool" style="width:100%;margin-bottom:4px;"></select>
-        <select id="adminGiftCard" style="width:100%;margin-bottom:4px;"></select>
-        <div style="display:flex;gap:4px;margin-bottom:4px;">
+      <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:5px;">
+        <select id="adminGiftPool" style="width:100%;"></select>
+        <button class="mini-btn outline" id="toggleAdminGiftPicker" style="width:100%;padding:6px;">📖 展开选择卡片</button>
+        <div id="adminGiftCardPicker" style="display:none;max-height:220px;overflow-y:auto;margin-top:6px;flex-direction:column;gap:6px;"></div>
+        <div style="display:flex;gap:4px;margin-top:4px;">
           <input type="number" id="adminGiftCount" min="1" value="1" placeholder="数量" style="width:72px;text-align:center;">
           <input type="text" id="adminGiftTarget" placeholder="对方微博昵称" style="flex:1;">
         </div>
@@ -350,6 +349,7 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
         <input type="file" id="batchCardFiles" accept="image/*" multiple style="width:100%;margin-bottom:4px;font-size:11px;">
         <div style="font-size:11px;font-weight:800;">卡背图片（可多选，按顺序/同名对应，可不传）</div>
         <input type="file" id="batchCardBackFiles" accept="image/*" multiple style="width:100%;margin-bottom:4px;font-size:11px;">
+        <input type="text" id="batchCardQuote" placeholder="批量卡片寄语（不填默认卡池名称）" style="width:100%;margin-bottom:4px;">
         <div style="display:flex;gap:4px;margin-bottom:4px;">
           <select id="batchCardRarity" style="flex:1;"></select>
           <input type="number" id="batchCardStock" min="1" max="99" value="3" style="width:64px;">
@@ -376,17 +376,16 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
     <div class="panel">
       <div class="panel-title"><span>🖼️ 卡池卡片管理</span></div>
       <div id="adminCardList"></div>
-    <div style="display:flex;gap:6px;margin-top:8px;">
-  <button class="mini-btn" id="saveCardsBtn" style="flex:1;padding:7px;">保存卡片修改</button>
-  <button class="mini-btn green" id="compressAllCardImgsBtn" style="flex:1;padding:7px;">🗜️ 一键压缩旧卡图</button>
-</div>
+      <div style="display:flex;gap:6px;margin-top:8px;">
+        <button class="mini-btn" id="saveCardsBtn" style="flex:1;padding:7px;">保存卡片修改</button>
+        <button class="mini-btn green" id="compressAllCardImgsBtn" style="flex:1;padding:7px;">🗜️ 一键压缩旧卡图</button>
+      </div>
     </div>
     <div class="panel">
       <div class="panel-title"><span>🔍 搜索用户图鉴</span></div>
       <div class="admin-row" style="gap:5px;">
-       <input type="text" id="searchUserNick" placeholder="输入微博昵称" style="flex:1;">
-<button class="mini-btn green" id="searchUserBtn">搜索</button> 
-   
+        <input type="text" id="searchUserNick" placeholder="输入微博昵称" style="flex:1;">
+        <button class="mini-btn green" id="searchUserBtn">搜索</button>
       </div>
       <div id="searchUserResult" style="margin-top:8px;"></div>
     </div>
@@ -522,6 +521,7 @@ let state = {
  selectedMultiCount: 1
 };
 let adminUnlocked = false;
+let enteredByNick = false;
 let currentUser = null;
 let pendingPlazaImg = '';
 let pendingPayAction = null;
@@ -550,14 +550,11 @@ function openImagePreview(src){ if(!src) return; document.getElementById('imageP
 document.getElementById('closeImgPreviewBtn').onclick=()=>document.getElementById('imagePreviewModal').classList.remove('show');
 function toLocalInput(iso){ const d=new Date(iso); const pad=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
 function isAdminNick(nick){
- const u=(currentUser?.weibo_name||'').trim().toLowerCase();
+ const u=(nick||currentUser?.weibo_name||'').trim().toLowerCase();
  if(!u) return false;
  return (state.adminNicks||[]).map(x=>String(x).trim().toLowerCase()).includes(u);
 }
-function canChangeAdminPwd(){
- if(!adminUnlocked) return false;
- return !isAdminNick(currentUser?.weibo_name||'');
-}
+function isNormalAdminOnly(){ return enteredByNick === true; }
 
 async function loadSettings(){
  const { data } = await sb.from('settings').select('*');
@@ -574,7 +571,7 @@ async function loadSettings(){
  else if(map.qrImage) state.qrImages = [map.qrImage];
  if(map.shipQrImages) state.shipQrImages = map.shipQrImages;
  else if(map.shipQrImage) state.shipQrImages = [map.shipQrImage];
- if(map.adminNicks) state.adminNicks = map.adminNicks;
+ if(map.adminNicks) state.adminNicks = Array.isArray(map.adminNicks)?map.adminNicks:[];
  if(map.multiOptions) state.multiOptions = map.multiOptions;
  if(map.enabledMulti) state.enabledMulti = map.enabledMulti;
  if(map.adminPwd) state.adminPwd = map.adminPwd;
@@ -618,7 +615,6 @@ async function uploadImage(file,bucket){
  const isImage = file.type && file.type.startsWith('image/');
  let blob = file;
  let ext = file.name.split('.').pop()||'jpg';
-
  if(isImage){
    try{
      const bitmap = await createImageBitmap(file);
@@ -634,39 +630,6 @@ async function uploadImage(file,bucket){
      if(outBlob){ blob = outBlob; ext = 'jpg'; }
    }catch(e){ console.warn('compress fail, use original', e); }
  }
-
- const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
- const arrayBuffer = await blob.arrayBuffer();
- const { error } = await sb.storage.from(bucket).upload(path, arrayBuffer, {
-   contentType: blob.type || 'image/jpeg',
-   cacheControl: '31536000',
-   upsert: false
- });
- if(error){ console.error('upload error:', error); toast('图片上传失败: ' + error.message); return ''; }
- const { data } = sb.storage.from(bucket).getPublicUrl(path);
- return data.publicUrl;
-}async function uploadImage(file,bucket){
- if(!file) return '';
- const isImage = file.type && file.type.startsWith('image/');
- let blob = file;
- let ext = file.name.split('.').pop()||'jpg';
-
- if(isImage){
-   try{
-     const bitmap = await createImageBitmap(file);
-     const maxSide = 800;
-     const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
-     const w = Math.max(1, Math.round(bitmap.width * scale));
-     const h = Math.max(1, Math.round(bitmap.height * scale));
-     const canvas = document.createElement('canvas');
-     canvas.width = w; canvas.height = h;
-     const ctx = canvas.getContext('2d');
-     ctx.drawImage(bitmap, 0, 0, w, h);
-     const outBlob = await new Promise(res=>canvas.toBlob(res,'image/jpeg',0.75));
-     if(outBlob){ blob = outBlob; ext = 'jpg'; }
-   }catch(e){ console.warn('compress fail, use original', e); }
- }
-
  const path = `${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
  const arrayBuffer = await blob.arrayBuffer();
  const { error } = await sb.storage.from(bucket).upload(path, arrayBuffer, {
@@ -678,6 +641,7 @@ async function uploadImage(file,bucket){
  const { data } = sb.storage.from(bucket).getPublicUrl(path);
  return data.publicUrl;
 }
+
 let realtimeChannel = null;
 function subscribeRealtime(){
  if(realtimeChannel) sb.removeChannel(realtimeChannel);
@@ -852,7 +816,7 @@ function renderAll(){
 
 function renderGallery(){
  const grid=document.getElementById('galleryGrid'), pid=getCurrentPoolId();
-const poolCards=getCardsInPool(pid).slice().sort((a,b)=>{const ia=getRarityIndex(a.rarity),ib=getRarityIndex(b.rarity);if(ia!==ib)return ib-ia;return (Number(a.id)||0)-(Number(b.id)||0);});
+ const poolCards=getCardsInPool(pid).slice().sort((a,b)=>{const ia=getRarityIndex(a.rarity),ib=getRarityIndex(b.rarity);if(ia!==ib)return ib-ia;return (Number(a.id)||0)-(Number(b.id)||0);});
  const owned=state.owned||{};
  const curName=state.currentWeiboName.trim();
  document.getElementById('galleryTitle').textContent=curName?`📖 @${curName} · ${getPoolName(pid)} 图鉴`:`📖 ${getPoolName(pid)} 图鉴`;
@@ -945,7 +909,18 @@ async function renderMine(){
      <div style="display:flex;gap:6px;"><input type="password" id="mineOldPwd" placeholder="当前密码" style="flex:1;"><input type="password" id="mineNewPwd" placeholder="新密码" style="flex:1;"><button class="mini-btn" id="mineSavePwdBtn">修改</button></div></div>
    <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;"><span style="font-weight:900;">🎁 赠送卡片</span>
      <div style="font-size:10.5px;color:#B87B96;">选择卡片与张数赠送；对方在「我的」接收后才会进入图鉴。</div>
-     <div class="gift-row"><select id="giftCardSelect">${ownedList.length?ownedList.map(x=>`<option value="${x.card.id}" data-max="${x.cnt}">${escapeHtml(x.card.name)} [${x.card.rarity}] ×${x.cnt}</option>`).join(''):'<option value="">暂无已抽中的卡</option>'}</select></div>
+     <div id="giftCardPickList" style="display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;margin-top:6px;">
+       ${ownedList.length?ownedList.map(x=>`
+         <label class="admin-row" style="padding:6px 8px;gap:8px;cursor:pointer;margin:0;">
+           <input type="radio" name="giftCardPick" value="${x.card.id}" data-max="${x.cnt}" style="width:16px;height:16px;">
+           <img src="${x.card.img_url}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
+           <div style="flex:1;min-width:0;">
+             <div style="font-weight:900;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(x.card.name)}</div>
+             <div style="font-size:10px;color:#B87B96;">${x.card.rarity} · 持有 ×${x.cnt}</div>
+           </div>
+         </label>
+       `).join(''):'<div style="font-size:11px;color:#B87B96;">暂无已抽中的卡</div>'}
+     </div>
      <div class="gift-row"><input type="number" id="giftCountInput" min="1" value="1" placeholder="赠送张数" style="width:86px;flex:none;"><input type="text" id="giftTargetName" placeholder="对方微博昵称"><button class="mini-btn green" id="giftSendBtn">赠送</button></div>
    </div>
    <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;">
@@ -984,14 +959,15 @@ async function renderMine(){
    await sb.from('users').update({pwd:newPwd}).eq('id',u.id);
    u.pwd=newPwd; toast('密码已修改');
  };
+
  const giftSendBtn=document.getElementById('giftSendBtn');
  if(giftSendBtn) giftSendBtn.onclick=async()=>{
-   const sel=document.getElementById('giftCardSelect');
-   const cardId=sel.value;
-   const maxCount=Number(sel.selectedOptions[0]?.dataset.max||0);
+   const picked=document.querySelector('input[name="giftCardPick"]:checked');
+   if(!picked){ toast('请选择要赠送的卡片'); return; }
+   const cardId=picked.value;
+   const maxCount=Number(picked.dataset.max||0);
    const giftCount=Math.max(1,parseInt(document.getElementById('giftCountInput').value,10)||1);
    const targetName=(document.getElementById('giftTargetName').value||'').trim();
-   if(!cardId){ toast('你没有可赠送的卡片'); return; }
    if(!targetName){ toast('请填写对方昵称'); return; }
    if(giftCount>maxCount){ toast(`最多只能赠送 ${maxCount} 张`); return; }
    const { data:target }=await sb.from('users').select('*').eq('weibo_name',targetName).maybeSingle();
@@ -1140,7 +1116,6 @@ function openPayModal(total,onSuccess){
 document.getElementById('payCancelBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); pendingPayAction=null; };
 document.getElementById('payDoneBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); const act=pendingPayAction; pendingPayAction=null; if(act) act(); };
 
-/* ========== 严格库存抽卡 ========== */
 async function executeDraw(count,isPaid){
  const mascot=document.getElementById('mascotHost');
  mascot.classList.remove('shake'); void mascot.offsetWidth; mascot.classList.add('shake');
@@ -1168,7 +1143,6 @@ async function executeDraw(count,isPaid){
  let pity=u.pity_counter||0;
 
  for(let i=0;i<count;i++){
-   // 严格库存：如果已无库存，直接停止，不补抽
    if(poolAll.reduce((s,c)=>s+c.stock,0) <= 0) break;
 
    pity++;
@@ -1362,15 +1336,12 @@ async function renderAdmin(){
  document.getElementById('cfgPageBgColor').value=state.theme.pageBg;
  document.querySelectorAll('.mascot-opt').forEach(el=>el.classList.toggle('active',el.dataset.mascot===(state.theme.mascot||'bear')));
 
- // 管理员密码按钮：新管理员不能改
  const chPwd=document.getElementById('changePwdBtn');
  if(chPwd){
-   if(isAdminNick(currentUser?.weibo_name||'') && !adminUnlocked){
-     chPwd.style.display='none';
-   }else if(isAdminNick(currentUser?.weibo_name||'')){
-     chPwd.disabled=true; chPwd.textContent='无权限改密';
+   if(isNormalAdminOnly()){
+     chPwd.disabled=true; chPwd.style.opacity='.45'; chPwd.textContent='无权限改密';
    }else{
-     chPwd.disabled=false; chPwd.textContent='改密码';
+     chPwd.disabled=false; chPwd.style.opacity='1'; chPwd.textContent='改密码';
    }
  }
 
@@ -1420,7 +1391,6 @@ async function renderAdmin(){
    });
  }
 
- // 管理员昵称列表
  const adminNickList=document.getElementById('adminNickList');
  if(adminNickList){
    adminNickList.innerHTML=(state.adminNicks||[]).length?(state.adminNicks.map((n,i)=>`
@@ -1429,10 +1399,13 @@ async function renderAdmin(){
        <button class="mini-btn danger" data-del-admin="${i}">删除</button>
      </div>`).join('')):'<div style="font-size:11px;color:#B87B96;text-align:center;">暂无附加管理员</div>';
    adminNickList.querySelectorAll('[data-del-admin]').forEach(btn=>btn.onclick=async()=>{
+     const pwd=prompt('请输入管理员密码：');
+     if(pwd===null) return;
+     if(pwd.trim()!==state.adminPwd){ toast('密码错误'); return; }
      const i=Number(btn.dataset.delAdmin);
      state.adminNicks.splice(i,1);
      await saveSetting('adminNicks',state.adminNicks);
-     renderAdmin(); toast('已移除管理员');
+     renderAdmin(); renderAll(); toast('已移除管理员');
    });
  }
 
@@ -1457,14 +1430,16 @@ async function renderAdmin(){
 
  const pl=document.getElementById('poolManageList'); pl.innerHTML='';
  state.pools.forEach(p=>{
-   const cnt=getCardsInPool(p.id).length;
-   const active = p.is_active !== false;
+   const poolCards=getCardsInPool(p.id);
+   const hasStock=poolCards.some(c=>Number(c.stock)>0);
+   const active = p.is_active !== false && hasStock;
+   const cnt=poolCards.length;
    const row=document.createElement('div'); row.className='admin-row'; row.style.flexWrap='wrap';
    row.innerHTML=`<span style="font-weight:900;">${escapeHtml(p.name)}</span>
-     <span class="status-pill ${active?'approved':'soldout'}">${active?'已上架':'已下架'}</span>
+     <span class="status-pill ${active?'approved':'soldout'}">${p.is_active===false?'已下架':(hasStock?'已上架':'无库存自动下架')}</span>
      <span style="font-size:10.5px;color:#B87B96;">${cnt} 张</span>
      <div style="display:flex;gap:4px;margin-left:auto;">
-       <button class="mini-btn ${active?'gray':'green'}" data-toggle-pool="${p.id}" style="padding:3px 7px;">${active?'下架':'上架'}</button>
+       <button class="mini-btn ${p.is_active===false?'green':'gray'}" data-toggle-pool="${p.id}" style="padding:3px 7px;">${p.is_active===false?'上架':'下架'}</button>
        <button class="mini-btn outline" data-rename-pool="${p.id}" style="padding:3px 7px;">改名</button>
      </div>
      <div style="width:100%;display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">
@@ -1480,6 +1455,9 @@ async function renderAdmin(){
    const p=state.pools.find(x=>x.id===id);
    if(!p) return;
    const nextActive = p.is_active === false ? true : false;
+   if(nextActive && !getCardsInPool(id).some(c=>Number(c.stock)>0)){
+     toast('该卡池暂无库存，上架后也无法抽卡');
+   }
    await sb.from('pools').update({is_active:nextActive}).eq('id',id);
    await loadPools(); renderAll(); renderAdmin();
    toast(nextActive?'已上架卡池':'已下架卡池，图鉴与记录保留');
@@ -1503,16 +1481,35 @@ async function renderAdmin(){
  document.getElementById('batchCardPool').innerHTML=state.pools.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}${p.is_active===false?'（已下架）':''}</option>`).join('');
 
  const agPool=document.getElementById('adminGiftPool');
- const agCard=document.getElementById('adminGiftCard');
+ const agPicker=document.getElementById('adminGiftCardPicker');
+ const agToggle=document.getElementById('toggleAdminGiftPicker');
  if(agPool){
    agPool.innerHTML=state.pools.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}${p.is_active===false?'（已下架）':''}</option>`).join('');
    const fillGiftCards=()=>{
      const pid=Number(agPool.value);
      const cards=getCardsInPool(pid);
-     agCard.innerHTML=cards.length?cards.map(c=>`<option value="${c.id}">${escapeHtml(c.name)} [${c.rarity}]</option>`).join(''):'<option value="">该卡池暂无卡片</option>';
+     if(!agPicker) return;
+     agPicker.innerHTML=cards.length?cards.map(c=>`
+       <label class="admin-row" style="padding:6px 8px;gap:8px;cursor:pointer;margin:0;">
+         <input type="radio" name="adminGiftCardPick" value="${c.id}" style="width:16px;height:16px;">
+         <img src="${c.img_url}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
+         <div style="flex:1;min-width:0;">
+           <div style="font-weight:900;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
+           <div style="font-size:10px;color:#B87B96;">${c.rarity} · ${escapeHtml(getPoolName(c.pool_id))}</div>
+         </div>
+       </label>
+     `).join(''):'<div style="text-align:center;font-size:11px;color:#C58AA4;padding:8px;">该卡池暂无卡片</div>';
    };
    agPool.onchange=fillGiftCards;
    fillGiftCards();
+   if(agToggle){
+     agToggle.onclick=()=>{
+       if(!agPicker) return;
+       const open = agPicker.style.display !== 'none';
+       agPicker.style.display = open ? 'none' : 'flex';
+       agToggle.textContent = open ? '📖 展开选择卡片' : '📕 收起选择卡片';
+     };
+   }
  }
 
  const nl=document.getElementById('nicknameAuditList');
@@ -1545,7 +1542,9 @@ async function renderAdmin(){
          <input type="checkbox" class="card-danmaku-chk" data-id="${card.id}" ${isDanmaku?'checked':''} style="width:15px;height:15px;">广场公示
        </label>
      </div>
-     <input type="text" class="card-name-inp" data-idx="${idx}" value="${escapeHtml(card.name)}" style="width:100%;"><div style="font-size:10px;color:#B87B96;">卡池：${escapeHtml(getPoolName(card.pool_id))}</div></div>
+     <input type="text" class="card-name-inp" data-idx="${idx}" value="${escapeHtml(card.name)}" style="width:100%;">
+     <input type="text" class="card-quote-inp" data-idx="${idx}" value="${escapeHtml(card.quote||'')}" placeholder="卡片寄语" style="width:100%;margin-top:4px;">
+     <div style="font-size:10px;color:#B87B96;">卡池：${escapeHtml(getPoolName(card.pool_id))}</div></div>
      <div style="display:flex;align-items:center;gap:4px;width:100%;justify-content:flex-end;flex-wrap:wrap;">
        <span style="font-size:11px;">剩余</span><input type="number" class="card-stock-inp" data-idx="${idx}" value="${card.stock}" style="width:50px;text-align:center;font-weight:800;">
        <span style="font-size:11px;">权重</span><input type="number" class="card-weight-inp" data-idx="${idx}" value="${card.weight}" style="width:44px;text-align:center;">
@@ -1706,13 +1705,13 @@ document.getElementById('publishNoticeBtn').onclick=async()=>{
 };
 
 document.getElementById('changePwdBtn').onclick=async()=>{
- if(!canChangeAdminPwd()){ toast('当前管理员无权限更改后台密码'); return; }
+ if(isNormalAdminOnly()){ toast('普通管理员无权更改后台密码'); return; }
  const oldPwd=prompt('当前管理员密码：'); if(oldPwd===null) return;
  if(oldPwd!==state.adminPwd){ toast('密码不正确'); return; }
  const np=prompt('新密码（3~20位）：'); if(!np||np.trim().length<3){ toast('至少3位'); return; }
  state.adminPwd=np.trim(); await saveSetting('adminPwd',state.adminPwd); toast('管理员密码已更新');
 };
-document.getElementById('lockAdminBtn').onclick=()=>{ adminUnlocked=false; switchTab('draw'); toast('已退出后台'); };
+document.getElementById('lockAdminBtn').onclick=()=>{ adminUnlocked=false; enteredByNick=false; switchTab('draw'); toast('已退出后台'); };
 document.getElementById('resetThemeBtn').onclick=async()=>{ if(!confirm('重置主题为默认？')) return; state.theme=JSON.parse(JSON.stringify(DEFAULT_THEME)); await saveSetting('theme',state.theme); renderAll(); toast('已重置'); };
 document.getElementById('saveThemeBtn').onclick=async()=>{
  state.theme.brandTitle=document.getElementById('cfgBrandTitle').value.trim()||'lovely PJX';
@@ -1799,6 +1798,9 @@ document.getElementById('addPoolBtn').onclick=async()=>{ const name=document.get
 const addAdminNickBtn=document.getElementById('addAdminNickBtn');
 if(addAdminNickBtn){
  addAdminNickBtn.onclick=async()=>{
+   const pwd=prompt('请输入管理员密码：');
+   if(pwd===null) return;
+   if(pwd.trim()!==state.adminPwd){ toast('密码错误'); return; }
    const nick=(document.getElementById('newAdminNick').value||'').trim();
    if(!nick){ toast('请输入昵称'); return; }
    if((state.adminNicks||[]).some(n=>n.toLowerCase()===nick.toLowerCase())){ toast('已是管理员'); return; }
@@ -1812,7 +1814,9 @@ if(addAdminNickBtn){
 const adminGiftSendBtn=document.getElementById('adminGiftSendBtn');
 if(adminGiftSendBtn){
  adminGiftSendBtn.onclick=async()=>{
-   const cardId=Number(document.getElementById('adminGiftCard').value);
+   const picked=document.querySelector('input[name="adminGiftCardPick"]:checked');
+   if(!picked){ toast('请先展开并选择要赠送的卡片'); return; }
+   const cardId=Number(picked.value);
    const count=Math.max(1,parseInt(document.getElementById('adminGiftCount').value,10)||1);
    const targetName=(document.getElementById('adminGiftTarget').value||'').trim();
    if(!cardId){ toast('请选择卡片'); return; }
@@ -1837,7 +1841,6 @@ if(adminGiftSendBtn){
  };
 }
 
-/* ========== 批量上传（支持卡背） ========== */
 document.getElementById('batchUploadBtn').onclick=async()=>{
  const pid=Number(document.getElementById('batchCardPool').value)||getCurrentPoolId();
  const files=document.getElementById('batchCardFiles').files;
@@ -1846,6 +1849,7 @@ document.getElementById('batchUploadBtn').onclick=async()=>{
  const rarity=document.getElementById('batchCardRarity').value||state.rarities[0].name;
  const stock=Math.max(1,parseInt(document.getElementById('batchCardStock').value,10)||3);
  const weight=Math.max(1,parseInt(document.getElementById('batchCardWeight').value,10)||3);
+ const batchQuote=(document.getElementById('batchCardQuote')?.value||'').trim() || getPoolName(pid);
 
  const backMap={};
  for(const bf of [...backFiles]){
@@ -1875,11 +1879,12 @@ document.getElementById('batchUploadBtn').onclick=async()=>{
      weight,
      img_url:url,
      back_img_url:backUrl,
-     quote:''
+     quote:batchQuote
    });
  }
  document.getElementById('batchCardFiles').value='';
  const bfEl=document.getElementById('batchCardBackFiles'); if(bfEl) bfEl.value='';
+ const bq=document.getElementById('batchCardQuote'); if(bq) bq.value='';
  await loadCards(); renderAll();
  toast(`批量上传完成，共 ${files.length} 张`);
 };
@@ -1904,12 +1909,12 @@ document.getElementById('submitNewCardBtn').onclick=async()=>{
 };
 document.getElementById('saveCardsBtn').onclick=async()=>{
  for(const inp of document.querySelectorAll('.card-name-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({name:inp.value.trim()||state.cards[i].name}).eq('id',state.cards[i].id); }
+ for(const inp of document.querySelectorAll('.card-quote-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({quote:inp.value.trim()}).eq('id',state.cards[i].id); }
  for(const inp of document.querySelectorAll('.card-stock-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({stock:Math.max(0,parseInt(inp.value,10)||0)}).eq('id',state.cards[i].id); }
  for(const inp of document.querySelectorAll('.card-weight-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({weight:Math.max(1,parseInt(inp.value,10)||1)}).eq('id',state.cards[i].id); }
  for(const sel of document.querySelectorAll('.card-rarity-sel')){ const i=Number(sel.dataset.idx); await sb.from('cards').update({rarity:sel.value}).eq('id',state.cards[i].id); }
  await loadCards(); renderAll(); toast('卡片修改已保存');
 };
-// ===== 一键压缩旧卡片图 =====
 async function compressBlobToJpeg(blob, maxSide=800, quality=0.75){
   try{
     const bitmap = await createImageBitmap(blob);
@@ -1926,7 +1931,6 @@ async function compressBlobToJpeg(blob, maxSide=800, quality=0.75){
     return null;
   }
 }
-
 const compressAllCardImgsBtn=document.getElementById('compressAllCardImgsBtn');
 if(compressAllCardImgsBtn){
   compressAllCardImgsBtn.onclick=async()=>{
@@ -2006,7 +2010,13 @@ function switchTab(target){
 document.querySelectorAll('.nav-tab').forEach(tab=>tab.onclick=()=>{
  const target=tab.dataset.tab;
  if(target==='admin'){
-   if(isAdminNick(state.currentWeiboName)){ adminUnlocked=true; switchTab('admin'); renderAdmin(); return; }
+   if(isAdminNick(state.currentWeiboName)){
+     enteredByNick = true;
+     adminUnlocked = false;
+     switchTab('admin');
+     renderAdmin();
+     return;
+   }
    if(!adminUnlocked){ openPwdModal(); return; }
  }
  switchTab(target);
@@ -2016,6 +2026,7 @@ async function verifyPwd(){
  const v=document.getElementById('pwdInput').value.trim();
  if(v===state.adminPwd){
    adminUnlocked=true;
+   enteredByNick=false;
    document.getElementById('pwdModal').classList.remove('show');
    await loadUsers();
    switchTab('admin');
@@ -2101,10 +2112,10 @@ document.getElementById('shipSubmitBtn').onclick=async()=>{
    timeout(loadCards())
  ]);
  renderAll();
- const safe=async(fn)=>{ try{ await fn(); }catch(e){ console.error(e); } };
- safe(loadMessages());
- safe(loadAllWinRecords());
- safe(loadUsers());
+ const safe=async(fn)=>{ try{ if(typeof fn==='function') await fn(); }catch(e){ console.error(e); } };
+ safe(loadMessages);
+ safe(loadAllWinRecords);
+ safe(loadUsers);
  setTimeout(()=>{ try{ subscribeRealtime(); }catch(e){} }, 800);
 })();
 
