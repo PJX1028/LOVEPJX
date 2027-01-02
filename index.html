@@ -143,7 +143,6 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 .color-picker-row{display:flex;align-items:center;justify-content:space-between;margin:5px 0;font-size:11.5px;font-weight:800;}
 .big-color-input{width:56px;height:32px;border:2px solid var(--sakura-light);border-radius:10px;padding:0;background:#fff;cursor:pointer;}
 
-/* 横屏：完全按源代码设定，不额外铺满 */
 @media screen and (orientation: landscape){
   body{align-items:center;padding:0 12px;}
   .phone-shell{max-width:100vw;height:100vh;max-height:100vh;border-radius:18px;}
@@ -508,7 +507,6 @@ const SUPABASE_URL = 'https://acxkerbfotombzjqizlz.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjeGtlcmJmb3RvbWJ6anFpemx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MTQ0NTcsImV4cCI6MjExMzk5MDQ1N30.zue9WkJnd1dgOmv7YiDJN46oOfviVuFnm0q2duZED-0';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-/* 注意：不再使用内联 data:image/svg+xml，避免引号冲突导致整页语法错误 */
 const DEFAULT_AVATAR = '';
 const FALLBACK_CARD_IMG = '';
 const DEFAULT_THEME = {brandTitle:'lovely PJX',subTitle:'✨ 开心抽抽抽乐 ✨',ribbon:'🎀 欣有灵犀 · 抽卡机 🎀',mascot:'bear',sakura:'#F06E99',deep:'#D94B7E',light:'#FFB6CE',polka:'#F7B5C8',cream:'#FFFDF9',pageBg:'#FADCE5'};
@@ -1187,11 +1185,18 @@ async function executeDraw(count,isPaid){
      const { data:updatedUser }=await sb.from('users').update({used_draws:newUsed,pity_counter:pity}).eq('id',u.id).select().single();
      if(updatedUser) currentUser=updatedUser;
 
-     if(poolNow){
-       const newTotal = (poolNow.current_draws_total||0) + writeList.length;
-       const closed = poolNow.max_draws_total && newTotal >= poolNow.max_draws_total;
-       await sb.from('pools').update({ current_draws_total: newTotal, is_closed: closed ? true : (poolNow.is_closed || false) }).eq('id', poolNow.id);
-     }
+ if(poolNow){
+  const isApproved = u.status === 'approved';
+  const noCountNames = ['果冻'].map(x=>getNickKey(x));
+  const isNoCount = noCountNames.includes(getNickKey(u.weibo_name));
+  const shouldCount = isApproved && !isNoCount && writeList.length > 0;
+
+  if(shouldCount){
+    const newTotal = (poolNow.current_draws_total||0) + writeList.length;
+    const closed = poolNow.max_draws_total && newTotal >= poolNow.max_draws_total;
+    await sb.from('pools').update({ current_draws_total: newTotal, is_closed: closed ? true : (poolNow.is_closed || false) }).eq('id', poolNow.id);
+  }
+}
 
      const dm=state.danmaku||{enabled:true,prefix:'🎉 恭喜抽中 SSR：'};
      const silentNames=['果冻'].map(x=>getNickKey(x));
@@ -1403,10 +1408,13 @@ async function renderAdmin(){
    const hasStock=poolCards.some(c=>Number(c.stock)>0 && c.is_active!==false);
    const active = p.is_active !== false && hasStock;
    const cnt=poolCards.length;
+   const totalDrawn = Number(p.current_draws_total||0);
+   const maxTotal = p.max_draws_total ? Number(p.max_draws_total) : null;
    const row=document.createElement('div'); row.className='admin-row'; row.style.flexWrap='wrap';
    row.innerHTML=`<span style="font-weight:900;">${escapeHtml(p.name)}</span>
      <span class="status-pill ${active?'approved':'soldout'}">${p.is_active===false?'已下架':(hasStock?'已上架':'无库存/全下架')}</span>
      <span style="font-size:10.5px;color:#B87B96;">${cnt} 张</span>
+     <span class="status-pill approved" style="background:#FFF0CC;color:#B87A00;">已抽 <b>${totalDrawn}</b> 抽${maxTotal?` / 上限 ${maxTotal}`:''}</span>
      <div style="display:flex;gap:4px;margin-left:auto;">
        <button class="mini-btn ${p.is_active===false?'green':'gray'}" data-toggle-pool="${p.id}" style="padding:3px 7px;">${p.is_active===false?'上架':'下架'}</button>
        <button class="mini-btn outline" data-rename-pool="${p.id}" style="padding:3px 7px;">改名</button>
@@ -1511,6 +1519,7 @@ async function renderAdmin(){
        <button class="mini-btn" data-save-user="${u.id}">保存次数</button>
        ${u.status!=='approved'?`<button class="mini-btn green" data-approve-user="${u.id}">✅ 通过</button>`:''}
        ${u.status!=='rejected'?`<button class="mini-btn danger" data-reject-user="${u.id}">✕ 驳回</button>`:''}
+       <button class="mini-btn danger" data-delete-user="${u.id}" data-nick="${escapeHtml(u.weibo_name)}">🗑️ 注销</button>
      </div></div>`;
  }).join('') : `<div style="text-align:center;font-size:11.5px;color:#C58AA4;padding:8px;">暂无注册用户</div>`;
  nl.querySelectorAll('[data-save-user]').forEach(btn=>{
@@ -1545,6 +1554,49 @@ async function renderAdmin(){
        const id=Number(btn.dataset.rejectUser);
        await sb.from('users').update({status:'rejected'}).eq('id',id);
        await loadUsers(); renderAdmin(); toast('已驳回');
+     }, btn);
+   };
+ });
+ nl.querySelectorAll('[data-delete-user]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('deleteUser_'+btn.dataset.deleteUser, async()=>{
+       const id=Number(btn.dataset.deleteUser);
+       const nick=btn.dataset.nick;
+
+       const pwd=prompt('请输入管理员密码才能注销：');
+       if(pwd===null) return;
+       if(pwd.trim()!==state.adminPwd){ toast('密码错误，无法注销'); return; }
+
+       if(!confirm(`确定注销用户 @${nick}？将删除其抽卡记录、持卡，并从卡池总抽数中回退。`)) return;
+
+       const { data: records } = await sb.from('draw_records').select('*').eq('weibo_name', nick);
+       const byPool = {};
+       (records||[]).forEach(r=>{
+         const card = state.cards.find(c=>String(c.id)===String(r.card_id));
+         if(card && card.pool_id){
+           byPool[card.pool_id] = (byPool[card.pool_id]||0) + 1;
+         }
+       });
+
+       for(const pid of Object.keys(byPool)){
+         const pool = state.pools.find(p=>String(p.id)===String(pid));
+         if(!pool) continue;
+         const newTotal = Math.max(0, (pool.current_draws_total||0) - byPool[pid]);
+         await sb.from('pools').update({ current_draws_total: newTotal }).eq('id', pool.id);
+       }
+
+       await sb.from('draw_records').delete().eq('weibo_name', nick);
+       await sb.from('owned_cards').delete().eq('weibo_name', nick);
+       await sb.from('gift_records').delete().eq('to_user', nick);
+       await sb.from('gift_records').delete().eq('from_user', nick);
+       await sb.from('messages').delete().eq('weibo_name', nick);
+       await sb.from('users').delete().eq('id', id);
+
+       await loadUsers(); await loadPools(); await loadCards(); await loadAllWinRecords();
+       renderAll(); renderAdmin();
+       toast(`已注销 @${nick}，卡池总抽数已回退`);
      }, btn);
    };
  });
