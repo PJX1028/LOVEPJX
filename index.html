@@ -25,7 +25,7 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 .auth-input-row{display:flex;gap:6px;margin-top:6px;}
 .auth-input-row input{flex:1;border:1.5px solid var(--sakura-light);border-radius:14px;padding:8px 11px;font-size:12.5px;font-weight:700;color:var(--text);background:#FFF8FB;outline:none;}
 .auth-status-box{background:#FFF4F8;border-radius:14px;padding:8px 10px;font-size:12px;font-weight:700;border:1px solid var(--sakura-light);display:flex;align-items:center;justify-content:space-between;gap:6px;}
-.avatar-circle{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);background:#FFE3EE;cursor:pointer;}
+.avatar-circle{width:40px;height:40px;min-width:40px;min-height:40px;max-width:40px;max-height:40px;flex:0 0 40px;border-radius:50%;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.18);background:#FFE3EE;cursor:pointer;display:block;}
 .machine-card{background:rgba(255,255,255,.9);backdrop-filter:blur(6px);border-radius:28px;border:2px dotted var(--sakura-light);padding:14px 14px 16px;text-align:center;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.08),inset 0 0 0 4px #FFF7FA;margin-bottom:10px;}
 .ribbon-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--sakura);color:#fff;font-size:11px;font-weight:800;padding:3px 16px;border-radius:16px;box-shadow:0 4px 10px rgba(0,0,0,.18);white-space:nowrap;border:1.5px solid #fff;}
 .bear-stage{position:relative;height:160px;display:flex;align-items:center;justify-content:center;margin-top:8px;}
@@ -76,10 +76,11 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 .status-pill.soldout{background:#FFE0E6;color:#C93B63;}
 .mini-btn{border:none;border-radius:9px;padding:4px 8px;font-size:11px;font-weight:800;color:#fff;background:var(--sakura);cursor:pointer;white-space:nowrap;}
 .mini-btn.danger{background:#FF6B6B;}.mini-btn.gray{background:#B59BB5;}.mini-btn.green{background:#36B96C;}.mini-btn.outline{background:#fff;color:var(--sakura-deep);border:1.5px solid var(--sakura-light);}
+.mini-btn:disabled{opacity:.55;cursor:not-allowed;}
 .plaza-chat-list{display:flex;flex-direction:column;gap:9px;max-height:380px;overflow-y:auto;padding:4px 2px;margin-bottom:10px;}
 .chat-bubble-row{display:flex;gap:7px;align-items:flex-start;}
 .chat-bubble-row.mine{flex-direction:row-reverse;}
-.chat-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;flex-shrink:0;box-shadow:0 1px 4px rgba(0,0,0,.15);background:#FFE3EE;}
+.chat-avatar{width:30px;height:30px;min-width:30px;min-height:30px;max-width:30px;max-height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;flex:0 0 30px;box-shadow:0 1px 4px rgba(0,0,0,.15);background:#FFE3EE;}
 .chat-body{max-width:82%;display:flex;flex-direction:column;}
 .chat-bubble-row.mine .chat-body{align-items:flex-end;}
 .chat-meta{font-size:10px;color:#B87B96;margin-bottom:2px;}
@@ -126,7 +127,7 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 @keyframes floatUp{0%{transform:translateY(0) scale(.6);opacity:1;}100%{transform:translateY(-130px) scale(1.3) rotate(25deg);opacity:0;}}
 .toast{position:absolute;bottom:82px;left:50%;transform:translateX(-50%);background:rgba(90,30,55,.94);color:#fff;font-size:12px;font-weight:700;padding:8px 16px;border-radius:20px;z-index:80;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;}
 .toast.show{opacity:1;}
-.mine-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18);background:#FFE3EE;cursor:pointer;}
+.mine-avatar{width:68px;height:68px;min-width:68px;min-height:68px;max-width:68px;max-height:68px;flex:0 0 68px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.18);background:#FFE3EE;cursor:pointer;display:block;}
 .mine-name-input{flex:1;border:1.5px solid var(--sakura-light);border-radius:12px;padding:7px 10px;font-size:13px;font-weight:800;color:var(--text);background:#fff;outline:none;}
 .gift-row{display:flex;gap:6px;align-items:center;margin-top:6px;}
 .gift-row input,.gift-row select{flex:1;border:1.5px solid var(--sakura-light);border-radius:12px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--text);background:#fff;outline:none;}
@@ -141,6 +142,8 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 .gift-pending-row{background:#FFF8E1;border:1.5px dashed #FFD166;border-radius:14px;padding:8px 10px;margin-bottom:7px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;justify-content:space-between;}
 .color-picker-row{display:flex;align-items:center;justify-content:space-between;margin:5px 0;font-size:11.5px;font-weight:800;}
 .big-color-input{width:56px;height:32px;border:2px solid var(--sakura-light);border-radius:10px;padding:0;background:#fff;cursor:pointer;}
+
+/* 横屏：完全按源代码设定，不额外铺满 */
 @media screen and (orientation: landscape){
   body{align-items:center;padding:0 12px;}
   .phone-shell{max-width:100vw;height:100vh;max-height:100vh;border-radius:18px;}
@@ -476,11 +479,38 @@ body{margin:0;padding:0;background:var(--page-bg);font-family:"PingFang SC","Hir
 <div class="toast" id="toast">提示</div>
 </div>
 <script>
+/* ===== 防连点统一锁 ===== */
+const _busyLocks = Object.create(null);
+function isBusy(key){ return !!_busyLocks[key]; }
+async function withLock(key, fn, btnEl){
+  if(_busyLocks[key]) return false;
+  _busyLocks[key] = true;
+  if(btnEl){ btnEl.disabled = true; }
+  try{ await fn(); }
+  catch(e){ console.error('locked action error', key, e); }
+  finally{
+    _busyLocks[key] = false;
+    if(btnEl){ btnEl.disabled = false; }
+  }
+  return true;
+}
+function bindLockedClick(el, key, fn, opts){
+  if(!el || el.dataset.lockBound === '1') return;
+  el.dataset.lockBound = '1';
+  el.addEventListener('click', async (e)=>{
+    if(_busyLocks[key]){ e.preventDefault(); e.stopPropagation(); return; }
+    e.preventDefault(); e.stopPropagation();
+    await withLock(key, ()=>fn(e), opts && opts.disableBtn===false ? null : el);
+  }, true);
+}
+
 const SUPABASE_URL = 'https://acxkerbfotombzjqizlz.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFjeGtlcmJmb3RvbWJ6anFpemx6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg0MTQ0NTcsImV4cCI6MjExMzk5MDQ1N30.zue9WkJnd1dgOmv7YiDJN46oOfviVuFnm0q2duZED-0';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const DEFAULT_AVATAR = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="%23FFD6E5"/><circle cx="50" cy="38" r="18" fill="%23FFFDF9"/><ellipse cx="50" cy="82" rx="28" ry="20" fill="%23FFFDF9"/></svg>';
+/* 注意：不再使用内联 data:image/svg+xml，避免引号冲突导致整页语法错误 */
+const DEFAULT_AVATAR = '';
+const FALLBACK_CARD_IMG = '';
 const DEFAULT_THEME = {brandTitle:'lovely PJX',subTitle:'✨ 开心抽抽抽乐 ✨',ribbon:'🎀 欣有灵犀 · 抽卡机 🎀',mascot:'bear',sakura:'#F06E99',deep:'#D94B7E',light:'#FFB6CE',polka:'#F7B5C8',cream:'#FFFDF9',pageBg:'#FADCE5'};
 const MASCOT_SVGS = {bear:'<svg viewBox="0 0 200 200" width="150" height="150"><circle cx="58" cy="56" r="24" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><circle cx="58" cy="56" r="13" fill="#FFD4E3"/><circle cx="142" cy="56" r="24" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><circle cx="142" cy="56" r="13" fill="#FFD4E3"/><ellipse cx="100" cy="146" rx="44" ry="34" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="90" rx="52" ry="44" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="86" r="5" fill="#4A383C"/><circle cx="120" cy="86" r="5" fill="#4A383C"/><ellipse cx="100" cy="93" rx="4.5" ry="3.2" fill="#5A4A4E"/><path d="M93 100 Q100 107 107 100" fill="none" stroke="#5A4A4E" stroke-width="2.8" stroke-linecap="round"/></svg>',puppy:'<svg viewBox="0 0 200 200" width="150" height="150"><ellipse cx="100" cy="148" rx="42" ry="32" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="90" rx="50" ry="44" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="84" r="5" fill="#4A383C"/><circle cx="120" cy="84" r="5" fill="#4A383C"/></svg>',cat:'<svg viewBox="0 0 200 200" width="150" height="150"><path d="M52 72 L44 26 L82 52 Z" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><path d="M148 72 L156 26 L118 52 Z" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="148" rx="42" ry="32" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="94" rx="50" ry="42" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="88" r="5" fill="#4A383C"/><circle cx="120" cy="88" r="5" fill="#4A383C"/></svg>',bunny:'<svg viewBox="0 0 200 200" width="150" height="150"><ellipse cx="74" cy="38" rx="14" ry="38" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="126" cy="38" rx="14" ry="38" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="148" rx="42" ry="32" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.2"/><ellipse cx="100" cy="96" rx="50" ry="42" fill="#FFF7FA" stroke="#5A4A4E" stroke-width="3.4"/><circle cx="80" cy="90" r="5" fill="#4A383C"/><circle cx="120" cy="90" r="5" fill="#4A383C"/></svg>'};
 
@@ -523,7 +553,6 @@ let state = {
 let adminUnlocked = false;
 let enteredByNick = false;
 let currentUser = null;
-let pendingPlazaImg = '';
 let pendingPayAction = null;
 
 function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); clearTimeout(el._t); el._t=setTimeout(()=>el.classList.remove('show'),1900); }
@@ -535,26 +564,19 @@ function getCurrentPoolId(){
 }
 function getPoolName(id){ const p=state.pools.find(x=>x.id===id); return p?p.name:'未命名卡池'; }
 function getCardsInPool(pid){ return state.cards.filter(c=>c.pool_id===pid); }
+function getActiveCardsInPool(pid){ return state.cards.filter(c=>c.pool_id===pid && c.is_active!==false); }
 function getHighestRarity(){ return state.rarities[0]?.name||'SSR'; }
-function getPityTargetRarity(){
- const set = state.pityRarity || getHighestRarity();
- return state.rarities.some(r=>r.name===set) ? set : getHighestRarity();
-}
-function getRarityIndex(name){
- const idx = state.rarities.findIndex(r=>r.name===name);
- return idx < 0 ? 0 : idx;
-}
+function getPityTargetRarity(){ const set=state.pityRarity||getHighestRarity(); return state.rarities.some(r=>r.name===set)?set:getHighestRarity(); }
+function getRarityIndex(name){ const idx=state.rarities.findIndex(r=>r.name===name); return idx<0?0:idx; }
 function getRarityColor(r){ if(r===getHighestRarity()) return 'linear-gradient(135deg,#FF5C93,#FFB800)'; if(r==='SR') return '#FF9F43'; if(r==='R') return '#8E9BFF'; return 'var(--sakura)'; }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 function openImagePreview(src){ if(!src) return; document.getElementById('imagePreviewEl').src=src; document.getElementById('imagePreviewModal').classList.add('show'); }
-document.getElementById('closeImgPreviewBtn').onclick=()=>document.getElementById('imagePreviewModal').classList.remove('show');
+const closeImgPreviewBtn=document.getElementById('closeImgPreviewBtn'); if(closeImgPreviewBtn) closeImgPreviewBtn.onclick=()=>document.getElementById('imagePreviewModal').classList.remove('show');
 function toLocalInput(iso){ const d=new Date(iso); const pad=n=>String(n).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`; }
-function isAdminNick(nick){
- const u=(nick||currentUser?.weibo_name||'').trim().toLowerCase();
- if(!u) return false;
- return (state.adminNicks||[]).map(x=>String(x).trim().toLowerCase()).includes(u);
-}
+function isAdminNick(nick){ const u=getNickKey(nick||currentUser?.weibo_name||''); if(!u) return false; return (state.adminNicks||[]).map(x=>String(x).trim().toLowerCase()).includes(u); }
 function isNormalAdminOnly(){ return enteredByNick === true; }
+function imgSrc(url){ return url || DEFAULT_AVATAR || ''; }
+function cardImg(url){ return url || FALLBACK_CARD_IMG || DEFAULT_AVATAR || ''; }
 
 async function loadSettings(){
  const { data } = await sb.from('settings').select('*');
@@ -567,10 +589,8 @@ async function loadSettings(){
  if(map.requireAudit!==undefined) state.requireAudit = !!map.requireAudit;
  if(map.payEnabled!==undefined) state.payEnabled = !!map.payEnabled;
  if(map.pricePerDraw!==undefined) state.pricePerDraw = Number(map.pricePerDraw);
- if(map.qrImages) state.qrImages = map.qrImages;
- else if(map.qrImage) state.qrImages = [map.qrImage];
- if(map.shipQrImages) state.shipQrImages = map.shipQrImages;
- else if(map.shipQrImage) state.shipQrImages = [map.shipQrImage];
+ if(map.qrImages) state.qrImages = map.qrImages; else if(map.qrImage) state.qrImages = [map.qrImage];
+ if(map.shipQrImages) state.shipQrImages = map.shipQrImages; else if(map.shipQrImage) state.shipQrImages = [map.shipQrImage];
  if(map.adminNicks) state.adminNicks = Array.isArray(map.adminNicks)?map.adminNicks:[];
  if(map.multiOptions) state.multiOptions = map.multiOptions;
  if(map.enabledMulti) state.enabledMulti = map.enabledMulti;
@@ -590,25 +610,13 @@ async function loadPools(){
    state.selectedPoolId = activePools[0]?.id || state.pools[0]?.id || '';
  }
 }
-async function loadCards(){ const { data } = await sb.from('cards').select('*').order('id'); state.cards = data || []; }
+async function loadCards(){ const { data } = await sb.from('cards').select('*').order('id'); state.cards = (data||[]).map(c=>({...c, is_active:c.is_active!==false})); }
 async function loadUsers(){ const { data } = await sb.from('users').select('*').order('id',{ascending:false}); state.users = data || []; }
-async function loadOwned(){
- if(!state.currentWeiboName){ state.owned={}; return; }
- const { data } = await sb.from('owned_cards').select('*').eq('weibo_name',state.currentWeiboName);
- state.owned = {}; (data||[]).forEach(r=>state.owned[r.card_id]=r.count);
-}
-async function loadHistory(){
- if(!state.currentWeiboName){ state.history=[]; return; }
- const { data } = await sb.from('draw_records').select('*').eq('weibo_name',state.currentWeiboName).order('created_at',{ascending:false}).limit(80);
- state.history = data || [];
-}
+async function loadOwned(){ if(!state.currentWeiboName){ state.owned={}; return; } const { data } = await sb.from('owned_cards').select('*').eq('weibo_name',state.currentWeiboName); state.owned = {}; (data||[]).forEach(r=>state.owned[r.card_id]=r.count); }
+async function loadHistory(){ if(!state.currentWeiboName){ state.history=[]; return; } const { data } = await sb.from('draw_records').select('*').eq('weibo_name',state.currentWeiboName).order('created_at',{ascending:false}).limit(80); state.history = data || []; }
 async function loadAllWinRecords(){ const { data } = await sb.from('draw_records').select('*').order('created_at',{ascending:false}).limit(100); state.allWinRecords = data || []; }
 async function loadMessages(){ const { data } = await sb.from('messages').select('*').order('created_at',{ascending:true}).limit(120); state.plazaMessages = data || []; }
-async function loadPendingGifts(){
- if(!state.currentWeiboName){ state.pendingGifts=[]; return; }
- const { data } = await sb.from('gift_records').select('*').eq('to_user',state.currentWeiboName).eq('status','pending').order('created_at',{ascending:false});
- state.pendingGifts = data || [];
-}
+async function loadPendingGifts(){ if(!state.currentWeiboName){ state.pendingGifts=[]; return; } const { data } = await sb.from('gift_records').select('*').eq('to_user',state.currentWeiboName).eq('status','pending').order('created_at',{ascending:false}); state.pendingGifts = data || []; }
 
 async function uploadImage(file,bucket){
  if(!file) return '';
@@ -660,7 +668,6 @@ function showDanmaku(text){
  banner.style.display='flex';
  clearTimeout(banner._t); banner._t=setTimeout(()=>{banner.style.display='none';},3300);
 }
-
 function applyTheme(){
  const t=state.theme, root=document.documentElement;
  root.style.setProperty('--sakura',t.sakura); root.style.setProperty('--sakura-deep',t.deep);
@@ -684,7 +691,8 @@ function renderAuth(){
        <button class="mini-btn green" id="registerBtn" style="flex:1;padding:8px;">✨ 注册</button>
        <button class="mini-btn" id="loginBtn" style="flex:1;padding:8px;">🔑 登录</button>
      </div>`;
-   document.getElementById('registerBtn').onclick=async()=>{
+   const regBtn=document.getElementById('registerBtn');
+   if(regBtn) bindLockedClick(regBtn,'register',async()=>{
      const val=(document.getElementById('regWeiboName').value||'').trim();
      const pwd=(document.getElementById('regPwd').value||'').trim();
      if(val.length<2||val.length>24||/^\d+$/.test(val)){ toast('请输入正确的微博昵称'); return; }
@@ -696,8 +704,9 @@ function renderAuth(){
      currentUser=ins; state.currentWeiboName=ins.weibo_name;
      await afterLogin();
      toast(state.requireAudit?'注册成功！等待管理员审核~':'注册成功！已自动解锁~');
-   };
-   document.getElementById('loginBtn').onclick=async()=>{
+   });
+   const loginBtn=document.getElementById('loginBtn');
+   if(loginBtn) bindLockedClick(loginBtn,'login',async()=>{
      const pwd=(document.getElementById('regPwd').value||'').trim();
      const typed=(document.getElementById('regWeiboName').value||'').trim();
      if(!pwd){ toast('请输入密码'); return; }
@@ -709,7 +718,7 @@ function renderAuth(){
      currentUser=user; state.currentWeiboName=user.weibo_name;
      await afterLogin();
      toast(`欢迎回来，@${user.weibo_name}！`);
-   };
+   });
  }else{
    const u=currentUser;
    if(!u){ state.currentWeiboName=''; currentUser=null; renderAll(); return; }
@@ -718,13 +727,16 @@ function renderAuth(){
    const isAdm=isAdminNick(u.weibo_name);
    tag.textContent=`@${u.weibo_name} · ${approved?'已通过':'待审核'}${isAdm?' · 管理员':''}`;
    box.innerHTML=`<div class="auth-status-box" style="background:${approved?'#EBFBF2':'#FFF8E1'};border-color:${approved?'#B7EBCE':'#FFE082'};color:${approved?'#1D8A4E':'#9A6700'};">
-     <div style="display:flex;align-items:center;gap:8px;">
-       <img src="${u.avatar_url||DEFAULT_AVATAR}" class="avatar-circle">
-       <div><div style="font-weight:900;">@${u.weibo_name} ${approved?'（抽卡已解锁）':'（等待审核）'}${isAdm?' 👑':''}</div>
-       <div style="font-size:10.5px;">专属次数：${u.used_draws||0}/${u.max_draws||0}（剩${remain}次）</div></div>
+     <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1;">
+       <img src="${imgSrc(u.avatar_url)}" class="avatar-circle">
+       <div style="min-width:0;overflow:hidden;">
+         <div style="font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">@${u.weibo_name} ${approved?'（抽卡已解锁）':'（等待审核）'}${isAdm?' 👑':''}</div>
+         <div style="font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">专属次数：${u.used_draws||0}/${u.max_draws||0}（剩${remain}次）</div>
+       </div>
      </div>
-     <button class="mini-btn gray" id="logoutBtn" style="padding:3px 7px;font-size:10px;">退出</button></div>`;
-   document.getElementById('logoutBtn').onclick=()=>{ state.currentWeiboName=''; currentUser=null; state.owned={}; state.history=[]; state.pendingGifts=[]; renderAll(); toast('已退出登录'); };
+     <button class="mini-btn gray" id="logoutBtn" style="padding:3px 7px;font-size:10px;flex:0 0 auto;">退出</button></div>`;
+   const logoutBtn=document.getElementById('logoutBtn');
+   if(logoutBtn) bindLockedClick(logoutBtn,'logout',()=>{ state.currentWeiboName=''; currentUser=null; state.owned={}; state.history=[]; state.pendingGifts=[]; renderAll(); toast('已退出登录'); });
  }
 }
 async function afterLogin(){ await loadOwned(); await loadHistory(); await loadAllWinRecords(); await loadPendingGifts(); subscribeRealtime(); renderAll(); }
@@ -741,7 +753,7 @@ function renderPlaza(){
    }
    const mine=getNickKey(m.weibo_name)===curKey&&curKey!=='';
    return `<div class="chat-bubble-row ${mine?'mine':''}">
-     <img class="chat-avatar" src="${m.avatar_url||DEFAULT_AVATAR}">
+     <img class="chat-avatar" src="${imgSrc(m.avatar_url)}">
      <div class="chat-body"><div class="chat-meta">@${escapeHtml(m.weibo_name)} · ${new Date(m.created_at).toLocaleString()}</div>
      <div class="chat-bubble">${m.text?escapeHtml(m.text):''}${m.img_url?`<img class="chat-img" src="${m.img_url}" data-chat-img="${idx}">`:''}</div></div></div>`;
  }).join('');
@@ -761,14 +773,14 @@ async function sendPlazaMessage(){
  inp.value=''; document.getElementById('plazaImgInput').value='';
  toast('已发送到广场！');
 }
-const plazaSendBtn=document.getElementById('plazaSendBtn'); if(plazaSendBtn) plazaSendBtn.onclick=sendPlazaMessage;
-const plazaInput=document.getElementById('plazaInput'); if(plazaInput) plazaInput.addEventListener('keydown',e=>{ if(e.key==='Enter') sendPlazaMessage(); });
-const clearPlazaBtn=document.getElementById('clearPlazaBtn'); if(clearPlazaBtn) clearPlazaBtn.onclick=async()=>{
+const plazaSendBtn=document.getElementById('plazaSendBtn'); if(plazaSendBtn) bindLockedClick(plazaSendBtn,'plazaSend',sendPlazaMessage);
+const plazaInput=document.getElementById('plazaInput'); if(plazaInput) plazaInput.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=document.getElementById('plazaSendBtn'); if(b) b.click(); } });
+const clearPlazaBtn=document.getElementById('clearPlazaBtn'); if(clearPlazaBtn) bindLockedClick(clearPlazaBtn,'clearPlaza',async()=>{
  if(!adminUnlocked && !isAdminNick(state.currentWeiboName)){ toast('仅管理员可清空'); return; }
  if(!confirm('确定清空云端广场消息吗？')) return;
  await sb.from('messages').delete().neq('id',0);
  state.plazaMessages=[]; renderPlaza(); toast('已清空广场');
-};
+});
 
 function renderAll(){
  applyTheme(); renderAuth();
@@ -788,8 +800,8 @@ function renderAll(){
  poolSel.innerHTML=activePools.map(p=>`<span class="pool-chip ${p.id===curPoolId?'active':''}" data-pool-id="${p.id}">${escapeHtml(p.name)}</span>`).join('');
  poolSel.querySelectorAll('[data-pool-id]').forEach(el=>{ el.onclick=()=>{ state.selectedPoolId=el.dataset.poolId; renderAll(); }; });
 
- const poolCards=getCardsInPool(curPoolId).filter(c=>c.stock>0);
- const poolStock=poolCards.reduce((s,c)=>s+c.stock,0);
+ const poolCards=getActiveCardsInPool(curPoolId).filter(c=>Number(c.stock||0)>0);
+ const poolStock=poolCards.reduce((s,c)=>s+Number(c.stock||0),0);
 
  const multiRow=document.getElementById('multiRow');
  const enabled=(state.enabledMulti||[1]).slice().sort((a,b)=>a-b);
@@ -805,9 +817,9 @@ function renderAll(){
  const btn=document.getElementById('drawBtn');
  if(!isLogged){ btn.disabled=true; btn.innerHTML='🔒 请先注册/登录<small class="btn-sub">云端同步账号</small>'; }
  else if(!canDraw){ btn.disabled=true; btn.innerHTML='⏳ 等待管理员审核<small class="btn-sub">审核通过后可抽卡</small>'; }
+ else if(poolStock<=0){ btn.disabled=true; btn.innerHTML='🈳 当前卡池可抽库存为 0<small class="btn-sub">请切换卡池或恢复卡片上架</small>'; }
+ else if(poolStock<count){ btn.disabled=true; btn.innerHTML=`🥺 库存不足<small class="btn-sub">当前可抽仅剩 ${poolStock} 张，无法 ${count} 连抽</small>`; }
  else if(!payMode&&!freeMode&&remain<count){ btn.disabled=true; btn.innerHTML=`🥺 次数不足<small class="btn-sub">剩 ${remain} 次，需要 ${count} 次</small>`; }
- else if(poolStock<=0){ btn.disabled=true; btn.innerHTML='🈳 当前卡池库存已空<small class="btn-sub">请切换卡池</small>'; }
- else if(poolStock < count){ btn.disabled=true; btn.innerHTML=`📦 当前卡池库存不足<small class="btn-sub">总库存 ${poolStock}，不足 ${count} 连抽</small>`; }
  else { btn.disabled=false; btn.innerHTML=`🎀 立即抽卡 ♥ ${count}连抽<span class="btn-sub">${payMode?'支付后抽卡':(freeMode?`无限抽·不扣次数`:`剩余 ${remain} 次`)}</span>`; }
 
  renderGallery(); renderHistory(); renderMine();
@@ -829,18 +841,17 @@ function renderGallery(){
    div.className='gallery-item'+(locked?' locked':'');
    const backImg = card.back_img_url || '';
    if(locked){
-     if(backImg){
-       div.innerHTML = `<img src="${backImg}" onerror="this.onerror=null;this.parentNode.innerHTML='<div style=\\'width:100%;height:100%;background:linear-gradient(160deg,#CFCFCF,#9E9E9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;\\'>🎀</div>';" style="object-position:center 18%;filter:grayscale(1) brightness(0.75) blur(1px);">`;
-     }else{
-       div.innerHTML = `<div style="width:100%;height:100%;background:linear-gradient(160deg,#CFCFCF,#9E9E9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;filter:blur(.6px);">🎀</div>`;
-     }
+     div.innerHTML = backImg
+       ? `<img src="${backImg}" style="object-position:center 18%;filter:grayscale(1) brightness(0.75) blur(1px);">`
+       : `<div style="width:100%;height:100%;background:linear-gradient(160deg,#CFCFCF,#9E9E9E);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;font-weight:900;filter:blur(.6px);">🎀</div>`;
      div.innerHTML += `<span class="rarity-tag ${card.rarity==='SR'?'SR':card.rarity==='R'?'R':''}">${card.rarity}</span><div class="name-bar">???</div>`;
    }else{
-     div.innerHTML = `<img src="${card.img_url}" style="object-position:center 18%;">`+
+     div.innerHTML = `<img src="${cardImg(card.img_url)}" style="object-position:center 18%;">`+
        `<span class="rarity-tag ${card.rarity==='SR'?'SR':card.rarity==='R'?'R':''}">${card.rarity}</span>`+
        `<span class="count-tag">已抽 ×${cnt}</span>`+
-       `<div class="name-bar">${card.name}</div>`;
+       `<div class="name-bar">${escapeHtml(card.name)}</div>`;
    }
+   if(card.is_active===false) div.style.opacity='.55';
    div.onclick=()=>{ if(locked) toast('图鉴里还没有这张卡~'); else showResultModal(card,false); };
    grid.appendChild(div);
  });
@@ -851,7 +862,7 @@ function renderHistory(){
  if(!state.history.length){ list.innerHTML=`<div style="text-align:center;padding:24px;color:#C58AA4;font-size:12px;">还没有抽卡记录哦~</div>`; return; }
  list.innerHTML=state.history.map(item=>{
    const title = item.card_name || '';
-   return `<div class="history-row"><div class="history-left"><img class="history-thumb" src="${item.img_url}"><div><div style="font-weight:800;">${escapeHtml(title)}</div><div style="font-size:10px;color:#B87B96;">${new Date(item.created_at).toLocaleString()}</div></div></div><span class="badge-ssr" style="background:${getRarityColor(item.rarity)}">${item.rarity}</span></div>`;
+   return `<div class="history-row"><div class="history-left"><img class="history-thumb" src="${cardImg(item.img_url)}"><div><div style="font-weight:800;">${escapeHtml(title)}</div><div style="font-size:10px;color:#B87B96;">${new Date(item.created_at).toLocaleString()}</div></div></div><span class="badge-ssr" style="background:${getRarityColor(item.rarity)}">${item.rarity}</span></div>`;
  }).join('');
 }
 
@@ -870,7 +881,7 @@ async function renderMine(){
      ${state.pendingGifts.map(g=>`
        <div class="gift-pending-row">
          <div style="display:flex;align-items:center;gap:8px;">
-           <img src="${g.img_url||''}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
+           <img src="${cardImg(g.img_url)}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
            <div>
              <div style="font-weight:900;">@${escapeHtml(g.from_user)} 送了你 ${g.count} 张</div>
              <div style="font-size:10.5px;color:#9A6700;">「${escapeHtml(g.card_name)}」[${g.rarity}]</div>
@@ -881,9 +892,7 @@ async function renderMine(){
      `).join('')}
    </div>` : '';
 
- const { data: myShips }=await sb.from('ship_orders')
-   .select('*').eq('weibo_name', state.currentWeiboName)
-   .order('created_at',{ascending:false}).limit(50);
+ const { data: myShips }=await sb.from('ship_orders').select('*').eq('weibo_name', state.currentWeiboName).order('created_at',{ascending:false}).limit(50);
  const shipHtml=(myShips||[]).length?`
    <div class="admin-row" style="flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;border-color:#B7EBCE;background:#EBFBF2;">
      <span style="font-weight:900;color:#1D8A4E;">📦 我的发货单号（${myShips.length}）</span>
@@ -900,8 +909,8 @@ async function renderMine(){
 
  panel.innerHTML=`<div class="panel-title"><span>👤 我的</span><span class="status-pill ${u.status==='approved'?'approved':'pending'}">${u.status==='approved'?'已通过':'待审核'}</span></div>
    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
-     <img src="${u.avatar_url||DEFAULT_AVATAR}" class="mine-avatar">
-     <div style="flex:1;"><div style="font-size:12px;font-weight:900;">修改昵称</div>
+     <img src="${imgSrc(u.avatar_url)}" class="mine-avatar">
+     <div style="flex:1;min-width:0;"><div style="font-size:12px;font-weight:900;">修改昵称</div>
      <div style="display:flex;gap:6px;"><input class="mine-name-input" id="mineNameInput" value="${escapeHtml(u.weibo_name)}"><button class="mini-btn" id="mineSaveNameBtn">保存</button></div></div>
    </div>
    <label class="mini-btn outline" style="display:block;text-align:center;cursor:pointer;padding:8px;margin-bottom:8px;">🖼️ 更换头像<input type="file" id="mineAvatarFile" accept="image/*" style="display:none;"></label>
@@ -913,7 +922,7 @@ async function renderMine(){
        ${ownedList.length?ownedList.map(x=>`
          <label class="admin-row" style="padding:6px 8px;gap:8px;cursor:pointer;margin:0;">
            <input type="radio" name="giftCardPick" value="${x.card.id}" data-max="${x.cnt}" style="width:16px;height:16px;">
-           <img src="${x.card.img_url}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
+           <img src="${cardImg(x.card.img_url)}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
            <div style="flex:1;min-width:0;">
              <div style="font-weight:900;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(x.card.name)}</div>
              <div style="font-size:10px;color:#B87B96;">${x.card.rarity} · 持有 ×${x.cnt}</div>
@@ -938,7 +947,7 @@ async function renderMine(){
    if(!error){ u.avatar_url=url; renderAll(); toast('头像已更新'); }
  };
  const mineSaveNameBtn=document.getElementById('mineSaveNameBtn');
- if(mineSaveNameBtn) mineSaveNameBtn.onclick=async()=>{
+ if(mineSaveNameBtn) bindLockedClick(mineSaveNameBtn,'mineSaveName',async()=>{
    const newName=(document.getElementById('mineNameInput').value||'').trim();
    if(newName.length<2||newName.length>24){ toast('昵称长度2~24位'); return; }
    const { data:exist }=await sb.from('users').select('id').eq('weibo_name',newName).maybeSingle();
@@ -949,19 +958,19 @@ async function renderMine(){
    await sb.from('owned_cards').update({weibo_name:newName}).eq('weibo_name',oldName);
    await sb.from('draw_records').update({weibo_name:newName}).eq('weibo_name',oldName);
    u.weibo_name=newName; state.currentWeiboName=newName; renderAll(); toast('昵称已修改');
- };
+ });
  const mineSavePwdBtn=document.getElementById('mineSavePwdBtn');
- if(mineSavePwdBtn) mineSavePwdBtn.onclick=async()=>{
+ if(mineSavePwdBtn) bindLockedClick(mineSavePwdBtn,'mineSavePwd',async()=>{
    const oldPwd=(document.getElementById('mineOldPwd').value||'').trim();
    const newPwd=(document.getElementById('mineNewPwd').value||'').trim();
    if(oldPwd!==u.pwd){ toast('当前密码不正确'); return; }
    if(newPwd.length<4){ toast('新密码至少4位'); return; }
    await sb.from('users').update({pwd:newPwd}).eq('id',u.id);
    u.pwd=newPwd; toast('密码已修改');
- };
+ });
 
  const giftSendBtn=document.getElementById('giftSendBtn');
- if(giftSendBtn) giftSendBtn.onclick=async()=>{
+ if(giftSendBtn) bindLockedClick(giftSendBtn,'giftSend',async()=>{
    const picked=document.querySelector('input[name="giftCardPick"]:checked');
    if(!picked){ toast('请选择要赠送的卡片'); return; }
    const cardId=picked.value;
@@ -979,34 +988,22 @@ async function renderMine(){
    if(!card){ toast('卡片不存在'); return; }
 
    await sb.from('owned_cards').update({count:myCount-giftCount}).eq('weibo_name',u.weibo_name).eq('card_id',cardId);
-   const { error }=await sb.from('gift_records').insert({
-     from_user: u.weibo_name,
-     to_user: target.weibo_name,
-     card_id: card.id,
-     card_name: card.name,
-     rarity: card.rarity,
-     img_url: card.img_url,
-     count: giftCount,
-     status: 'pending'
-   });
+   const { error }=await sb.from('gift_records').insert({ from_user: u.weibo_name, to_user: target.weibo_name, card_id: card.id, card_name: card.name, rarity: card.rarity, img_url: card.img_url, count: giftCount, status: 'pending' });
    if(error){ console.error(error); toast('赠送失败: '+error.message); return; }
 
    await loadOwned(); renderAll();
    toast(`已发送 ${giftCount} 张「${card.name}」给 @${target.weibo_name}，等待对方接收`);
- };
+ });
 
  const openShipBtn=document.getElementById('openShipBtn');
- if(openShipBtn) openShipBtn.onclick=()=>{
-   const ownedList2 = Object.entries(state.owned||{})
-     .filter(([id,cnt])=>cnt>0)
-     .map(([id,cnt])=>({card:state.cards.find(c=>String(c.id)===String(id)), cnt:Number(cnt)||0}))
-     .filter(x=>x.card);
+ if(openShipBtn) bindLockedClick(openShipBtn,'openShip',()=>{
+   const ownedList2 = Object.entries(state.owned||{}).filter(([id,cnt])=>cnt>0).map(([id,cnt])=>({card:state.cards.find(c=>String(c.id)===String(id)), cnt:Number(cnt)||0})).filter(x=>x.card);
    if(!ownedList2.length){ toast('你还没有可发货的卡片'); return; }
 
    document.getElementById('shipCardPickList').innerHTML = ownedList2.map(x=>`
      <div class="admin-row" style="padding:5px 7px;gap:6px;">
        <input type="checkbox" class="ship-pick-chk" data-card-id="${x.card.id}" data-cnt="${x.cnt}" style="width:16px;height:16px;">
-       <img src="${x.card.img_url}" style="width:32px;height:40px;border-radius:6px;object-fit:cover;">
+       <img src="${cardImg(x.card.img_url)}" style="width:32px;height:40px;border-radius:6px;object-fit:cover;">
        <div style="flex:1;min-width:0;">
          <div style="font-weight:900;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(x.card.name)}</div>
          <div style="font-size:10px;color:#B87B96;">${x.card.rarity} · 持有 ×${x.cnt}</div>
@@ -1020,88 +1017,73 @@ async function renderMine(){
      ? `<div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">${list.map((u,i)=>`<div style="text-align:center;"><img src="${u}" style="width:150px;height:150px;border-radius:10px;"><div style="font-size:10px;color:#B87B96;margin-top:2px;">二维码${i+1}</div></div>`).join('')}</div>`
      : `<div style="width:180px;height:180px;display:flex;align-items:center;justify-content:center;color:#B87B96;font-size:12px;">管理员未上传发货二维码</div>`;
    document.getElementById('shipModal').classList.add('show');
- };
+ });
 
  panel.querySelectorAll('[data-accept-gift]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
    btn.onclick=async()=>{
      if(btn.disabled) return;
      const gid = Number(btn.dataset.acceptGift);
-     panel.querySelectorAll(`[data-accept-gift="${gid}"]`).forEach(b=>{
-       b.disabled = true;
-       b.textContent = '接收中…';
-     });
-
-     const { data, error } = await sb.rpc('accept_gift', {
-       p_gift_id: gid,
-       p_user: u.weibo_name
-     });
-
-     if(error){
-       console.error(error);
-       toast('接收失败: ' + error.message);
-       panel.querySelectorAll(`[data-accept-gift="${gid}"]`).forEach(b=>{
-         b.disabled = false; b.textContent = '接收';
-       });
-       return;
+     const key = 'acceptGift_'+gid;
+     if(_busyLocks[key]) return;
+     _busyLocks[key]=true;
+     btn.disabled=true; btn.textContent='接收中…';
+     try{
+       const { data, error } = await sb.rpc('accept_gift', { p_gift_id: gid, p_user: u.weibo_name });
+       if(error){ console.error(error); toast('接收失败: ' + error.message); return; }
+       const res = data || {};
+       if(!res.ok){ toast(res.msg === 'already_accepted' ? '这张赠送已经接收过了' : '接收失败'); await loadPendingGifts(); renderAll(); return; }
+       await loadOwned(); await loadHistory(); await loadPendingGifts(); renderAll();
+       toast('已接收，卡片已进入图鉴！');
+     }finally{
+       _busyLocks[key]=false;
+       if(document.body.contains(btn)){ btn.disabled=false; btn.textContent='接收'; }
      }
-
-     const res = data || {};
-     if(!res.ok){
-       toast(res.msg === 'already_accepted' ? '这张赠送已经接收过了' : '接收失败');
-       await loadPendingGifts();
-       renderAll();
-       return;
-     }
-
-     await loadOwned();
-     await loadHistory();
-     await loadPendingGifts();
-     renderAll();
-     toast('已接收，卡片已进入图鉴！');
    };
  });
 }
 
 async function drawCard(){
+ if(isBusy('draw')) return;
  if(!state.currentWeiboName){ toast('请先登录'); return; }
 
- const { data: freshUser } = await sb.from('users')
-   .select('*')
-   .eq('weibo_name', state.currentWeiboName)
-   .maybeSingle();
- if(freshUser) currentUser = freshUser;
- else { toast('账号状态异常，请重新登录'); return; }
+ await withLock('draw', async()=>{
+   const { data: freshUser } = await sb.from('users').select('*').eq('weibo_name', state.currentWeiboName).maybeSingle();
+   if(freshUser) currentUser = freshUser;
+   else { toast('账号状态异常，请重新登录'); return; }
 
- const u=currentUser;
- const freeUnlimited = !state.requireAudit && !state.payEnabled;
- if(state.requireAudit && u.status!=='approved'){ renderAll(); toast('等待管理员审核'); return; }
+   const u=currentUser;
+   const freeUnlimited = !state.requireAudit && !state.payEnabled;
+   if(state.requireAudit && u.status!=='approved'){ renderAll(); toast('等待管理员审核'); return; }
 
- const pidNow = getCurrentPoolId();
- const poolNow = state.pools.find(p=>p.id===pidNow);
- if(poolNow){
-   const now = Date.now();
-   if(poolNow.start_at && now < new Date(poolNow.start_at).getTime()){ toast('该卡池尚未开始'); return; }
-   if(poolNow.end_at && now > new Date(poolNow.end_at).getTime()){ toast('该卡池已结束'); return; }
-   if(poolNow.is_closed){ toast('该卡池已关闭'); return; }
-   if(poolNow.max_draws_total && (poolNow.current_draws_total||0) >= poolNow.max_draws_total){ toast('该卡池已达总抽数上限，已关闭'); return; }
- }
+   const pidNow = getCurrentPoolId();
+   const poolNow = state.pools.find(p=>p.id===pidNow);
+   if(poolNow){
+     const now = Date.now();
+     if(poolNow.start_at && now < new Date(poolNow.start_at).getTime()){ toast('该卡池尚未开始'); return; }
+     if(poolNow.end_at && now > new Date(poolNow.end_at).getTime()){ toast('该卡池已结束'); return; }
+     if(poolNow.is_closed){ toast('该卡池已关闭'); return; }
+     if(poolNow.max_draws_total && (poolNow.current_draws_total||0) >= poolNow.max_draws_total){ toast('该卡池已达总抽数上限，已关闭'); return; }
+   }
 
- const payMode = !state.requireAudit && state.payEnabled;
- const count = Number(state.selectedMultiCount) || 1;
- const pid = getCurrentPoolId();
- const poolCards = getCardsInPool(pid).filter(c => Number(c.stock) > 0);
- const poolStock = poolCards.reduce((s,c)=>s+Math.max(0,Number(c.stock)||0),0);
- if(!poolCards.length || poolStock < count){ toast(`当前卡池库存不足（剩 ${poolStock}，需 ${count}）`); return; }
+   const payMode = !state.requireAudit && state.payEnabled;
+   const count = Number(state.selectedMultiCount) || 1;
+   const pid = getCurrentPoolId();
+   const poolCards = getActiveCardsInPool(pid).filter(c => Number(c.stock) > 0);
+   const poolStock = poolCards.reduce((s,c)=>s+Math.max(0,Number(c.stock)||0),0);
+   if(!poolCards.length || poolStock < count){ toast(`当前卡池库存不足（剩 ${poolStock}，需 ${count}）`); return; }
 
- if(payMode){
-   openPayModal((Number(state.pricePerDraw)||0)*count, () => executeDraw(count, true));
- }else if(freeUnlimited){
-   executeDraw(count, true);
- }else{
-   const remain = Math.max(0, (u.max_draws||0) - (u.used_draws||0));
-   if(remain < count){ toast(`次数不足，需要 ${count} 次`); return; }
-   executeDraw(count, false);
- }
+   if(payMode){
+     openPayModal((Number(state.pricePerDraw)||0)*count, () => { withLock('drawExecute',()=>executeDraw(count, true)); });
+   }else if(freeUnlimited){
+     await executeDraw(count, true);
+   }else{
+     const remain = Math.max(0, (u.max_draws||0) - (u.used_draws||0));
+     if(remain < count){ toast(`次数不足，需要 ${count} 次`); return; }
+     await executeDraw(count, false);
+   }
+ }, document.getElementById('drawBtn'));
 }
 function openPayModal(total,onSuccess){
  document.getElementById('payDesc').textContent=`请扫码支付 ¥${total.toFixed(2)}（微信/支付宝）`;
@@ -1113,209 +1095,151 @@ function openPayModal(total,onSuccess){
  document.getElementById('payModal').classList.add('show');
  pendingPayAction=onSuccess;
 }
-document.getElementById('payCancelBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); pendingPayAction=null; };
-document.getElementById('payDoneBtn').onclick=()=>{ document.getElementById('payModal').classList.remove('show'); const act=pendingPayAction; pendingPayAction=null; if(act) act(); };
+const payCancelBtn=document.getElementById('payCancelBtn'); if(payCancelBtn) bindLockedClick(payCancelBtn,'payCancel',()=>{ document.getElementById('payModal').classList.remove('show'); pendingPayAction=null; });
+const payDoneBtn=document.getElementById('payDoneBtn'); if(payDoneBtn) bindLockedClick(payDoneBtn,'payDone',()=>{ document.getElementById('payModal').classList.remove('show'); const act=pendingPayAction; pendingPayAction=null; if(act) act(); });
 
 async function executeDraw(count,isPaid){
- const mascot=document.getElementById('mascotHost');
- mascot.classList.remove('shake'); void mascot.offsetWidth; mascot.classList.add('shake');
+ if(isBusy('drawExecute')) return;
+ await withLock('drawExecute', async()=>{
+   const mascot=document.getElementById('mascotHost');
+   mascot.classList.remove('shake'); void mascot.offsetWidth; mascot.classList.add('shake');
 
- const u=currentUser;
- const pid=getCurrentPoolId();
- const poolNow=state.pools.find(p=>p.id===pid);
+   const u=currentUser;
+   const pid=getCurrentPoolId();
+   const poolNow=state.pools.find(p=>p.id===pid);
 
- const { data: poolCardsRaw } = await sb.from('cards').select('*').eq('pool_id',pid).gt('stock',0);
- const poolAll = (poolCardsRaw || []).map(c => ({...c, stock:Number(c.stock)||0})).filter(c=>c.stock>0);
- const totalStock = poolAll.reduce((s,c)=>s+c.stock,0);
- if(!poolAll.length || totalStock < count){
+   const { data: poolCardsRaw } = await sb.from('cards').select('*').eq('pool_id',pid).gt('stock',0);
+   const poolAll = (poolCardsRaw || []).map(c => ({...c, stock:Number(c.stock)||0, is_active:c.is_active!==false})).filter(c=>c.is_active!==false && c.stock>0);
+   const totalStock = poolAll.reduce((s,c)=>s+c.stock,0);
+   if(!poolAll.length || totalStock < count){
+     mascot.classList.remove('shake');
+     toast(`当前卡池库存不足（剩 ${totalStock}，需 ${count}）`);
+     renderAll(); return;
+   }
+
+   await new Promise(r=>setTimeout(r,350));
    mascot.classList.remove('shake');
-   toast(`当前卡池库存不足（剩 ${totalStock}，需 ${count}）`);
-   renderAll(); return;
- }
 
- await new Promise(r=>setTimeout(r,350));
- mascot.classList.remove('shake');
+   const pityNeed=Math.max(1,Number(state.pitySsr)||2);
+   const pityTarget=getPityTargetRarity();
+   const pityTargetIdx=getRarityIndex(pityTarget);
+   const results=[];
+   let pity=u.pity_counter||0;
 
- const pityNeed=Math.max(1,Number(state.pitySsr)||2);
- const pityTarget=getPityTargetRarity();
- const pityTargetIdx=getRarityIndex(pityTarget);
- const results=[];
- let pity=u.pity_counter||0;
-
- for(let i=0;i<count;i++){
-   if(poolAll.reduce((s,c)=>s+c.stock,0) <= 0) break;
-
-   pity++;
-   let rarity=state.rarities[state.rarities.length-1].name;
-   if(pity>=pityNeed){
-     const candidates = state.rarities.slice(0, pityTargetIdx+1).map(r=>r.name);
-     const chosenRarity = candidates.find(rn => poolAll.some(c=>c.rarity===rn && c.stock>0));
-     rarity = chosenRarity || pityTarget;
-     pity=0;
-   }else{
-     const rand=Math.random()*100; let acc=0, chosen=null;
-     for(const r of state.rarities){ acc+=Number(r.rate)||0; if(rand<acc){ chosen=r.name; break; } }
-     rarity=chosen||state.rarities[state.rarities.length-1].name;
-     if(getRarityIndex(rarity) <= pityTargetIdx) pity=0;
-   }
-
-   let pool = poolAll.filter(c => c.rarity===rarity && c.stock>0);
-   if(!pool.length) pool = poolAll.filter(c => c.stock>0);
-   if(!pool.length) break;
-
-   const totalWeight=pool.reduce((s,c)=>s+Math.max(1,Number(c.weight)||1),0);
-   let r=Math.random()*totalWeight, picked=pool[0];
-   for(const c of pool){ r-=Math.max(1,Number(c.weight)||1); if(r<=0){ picked=c; break; } }
-
-   picked.stock = Math.max(0, picked.stock - 1);
-   results.push(picked);
- }
- if(!results.length){ toast('库存不足'); renderAll(); return; }
-
- const writeList = results.slice();
- showResultModal(results[0], true, results.slice());
-
- (async()=>{
-   await Promise.all(writeList.map(picked =>
-     sb.from('cards').update({stock:picked.stock}).eq('id',picked.id)
-   ));
-
-   const records = writeList.map(picked => ({
-     weibo_name: u.weibo_name,
-     card_id: picked.id,
-     card_name: picked.name,
-     rarity: picked.rarity,
-     img_url: picked.img_url
-   }));
-   await sb.from('draw_records').insert(records);
-
-   const { data: ownedRows } = await sb.from('owned_cards')
-     .select('*')
-     .eq('weibo_name', u.weibo_name);
-
-   const ownedMap = {};
-   (ownedRows || []).forEach(r => { ownedMap[String(r.card_id)] = r; });
-
-   const addCount = {};
-   writeList.forEach(picked => {
-     const k = String(picked.id);
-     addCount[k] = (addCount[k] || 0) + 1;
-   });
-
-   const toUpdate = [];
-   const toInsert = [];
-   Object.keys(addCount).forEach(cardIdStr => {
-     const add = addCount[cardIdStr];
-     const row = ownedMap[cardIdStr];
-     if(row){
-       toUpdate.push({ card_id: row.card_id, count: (Number(row.count) || 0) + add });
+   for(let i=0;i<count;i++){
+     if(poolAll.reduce((s,c)=>s+c.stock,0) <= 0) break;
+     pity++;
+     let rarity=state.rarities[state.rarities.length-1].name;
+     if(pity>=pityNeed){
+       const candidates = state.rarities.slice(0, pityTargetIdx+1).map(r=>r.name);
+       const chosenRarity = candidates.find(rn => poolAll.some(c=>c.rarity===rn && c.stock>0));
+       rarity = chosenRarity || pityTarget;
+       pity=0;
      }else{
-       toInsert.push({ weibo_name: u.weibo_name, card_id: Number(cardIdStr), count: add });
+       const rand=Math.random()*100; let acc=0, chosen=null;
+       for(const r of state.rarities){ acc+=Number(r.rate)||0; if(rand<acc){ chosen=r.name; break; } }
+       rarity=chosen||state.rarities[state.rarities.length-1].name;
+       if(getRarityIndex(rarity) <= pityTargetIdx) pity=0;
      }
-   });
 
-   await Promise.all([
-     ...toUpdate.map(r =>
-       sb.from('owned_cards')
-         .update({ count: r.count })
-         .eq('weibo_name', u.weibo_name)
-         .eq('card_id', r.card_id)
-     ),
-     toInsert.length ? sb.from('owned_cards').insert(toInsert) : Promise.resolve()
-   ]);
+     let pool = poolAll.filter(c => c.rarity===rarity && c.stock>0);
+     if(!pool.length) pool = poolAll.filter(c => c.stock>0);
+     if(!pool.length) break;
 
-   const newUsed=(u.used_draws||0)+(isPaid?0:writeList.length);
-   const { data:updatedUser }=await sb.from('users')
-     .update({used_draws:newUsed,pity_counter:pity})
-     .eq('id',u.id)
-     .select()
-     .single();
-   if(updatedUser) currentUser=updatedUser;
+     const totalWeight=pool.reduce((s,c)=>s+Math.max(1,Number(c.weight)||1),0);
+     let r=Math.random()*totalWeight, picked=pool[0];
+     for(const c of pool){ r-=Math.max(1,Number(c.weight)||1); if(r<=0){ picked=c; break; } }
 
-   if(poolNow){
-     const newTotal = (poolNow.current_draws_total||0) + writeList.length;
-     const closed = poolNow.max_draws_total && newTotal >= poolNow.max_draws_total;
-     await sb.from('pools').update({
-       current_draws_total: newTotal,
-       is_closed: closed ? true : (poolNow.is_closed || false)
-     }).eq('id', poolNow.id);
+     picked.stock = Math.max(0, picked.stock - 1);
+     results.push(picked);
    }
+   if(!results.length){ toast('库存不足'); renderAll(); return; }
 
-   const dm=state.danmaku||{enabled:true,prefix:'🎉 恭喜抽中 SSR：'};
-   const danmakuMsgs = writeList
-     .filter(picked => dm.enabled && (picked.rarity === getHighestRarity() || (dm.cardIds||[]).includes(picked.id)))
-     .map(picked => ({
-       weibo_name:'系统公示',
-       avatar_url:DEFAULT_AVATAR,
-       text:`${dm.prefix||'🎉 恭喜抽中 SSR：'}「${picked.name}」[${picked.rarity}]！中奖人：@${u.weibo_name}`,
-       is_danmaku:true
-     }));
-   if(danmakuMsgs.length) await sb.from('messages').insert(danmakuMsgs);
+   const writeList = results.slice();
+   showResultModal(results[0], true, results.slice());
 
-   await loadCards();
-   await loadPools();
-   await loadOwned();
-   await loadHistory();
-   await loadAllWinRecords();
-   renderAll();
- })();
+   await (async()=>{
+     await Promise.all(writeList.map(picked => sb.from('cards').update({stock:picked.stock}).eq('id',picked.id).gte('stock',1)));
+
+     const records = writeList.map(picked => ({ weibo_name: u.weibo_name, card_id: picked.id, card_name: picked.name, rarity: picked.rarity, img_url: picked.img_url }));
+     await sb.from('draw_records').insert(records);
+
+     const { data: ownedRows } = await sb.from('owned_cards').select('*').eq('weibo_name', u.weibo_name);
+     const ownedMap = {}; (ownedRows || []).forEach(r => { ownedMap[String(r.card_id)] = r; });
+
+     const addCount = {};
+     writeList.forEach(picked => { const k = String(picked.id); addCount[k] = (addCount[k] || 0) + 1; });
+
+     const toUpdate = [], toInsert = [];
+     Object.keys(addCount).forEach(cardIdStr => {
+       const add = addCount[cardIdStr];
+       const row = ownedMap[cardIdStr];
+       if(row) toUpdate.push({ card_id: row.card_id, count: (Number(row.count) || 0) + add });
+       else toInsert.push({ weibo_name: u.weibo_name, card_id: Number(cardIdStr), count: add });
+     });
+
+     await Promise.all([
+       ...toUpdate.map(r => sb.from('owned_cards').update({ count: r.count }).eq('weibo_name', u.weibo_name).eq('card_id', r.card_id)),
+       toInsert.length ? sb.from('owned_cards').insert(toInsert) : Promise.resolve()
+     ]);
+
+     const newUsed=(u.used_draws||0)+(isPaid?0:writeList.length);
+     const { data:updatedUser }=await sb.from('users').update({used_draws:newUsed,pity_counter:pity}).eq('id',u.id).select().single();
+     if(updatedUser) currentUser=updatedUser;
+
+     if(poolNow){
+       const newTotal = (poolNow.current_draws_total||0) + writeList.length;
+       const closed = poolNow.max_draws_total && newTotal >= poolNow.max_draws_total;
+       await sb.from('pools').update({ current_draws_total: newTotal, is_closed: closed ? true : (poolNow.is_closed || false) }).eq('id', poolNow.id);
+     }
+
+     const dm=state.danmaku||{enabled:true,prefix:'🎉 恭喜抽中 SSR：'};
+     const silentNames=['果冻'].map(x=>getNickKey(x));
+     const isSilent=silentNames.includes(getNickKey(u.weibo_name));
+     const danmakuMsgs = isSilent ? [] : writeList
+       .filter(picked => dm.enabled && (picked.rarity === getHighestRarity() || (dm.cardIds||[]).includes(picked.id)))
+       .map(picked => ({
+         weibo_name:'系统公示',
+         avatar_url:DEFAULT_AVATAR,
+         text:`${dm.prefix||'🎉 恭喜抽中 SSR：'}「${picked.name}」[${picked.rarity}]！中奖人：@${u.weibo_name}`,
+         is_danmaku:true
+       }));
+     if(danmakuMsgs.length) await sb.from('messages').insert(danmakuMsgs);
+
+     await loadCards(); await loadPools(); await loadOwned(); await loadHistory(); await loadAllWinRecords();
+     renderAll();
+   })();
+ });
 }
 
-let flipTimer=null;
-let nextResultTimer=null;
-
+let flipTimer=null, nextResultTimer=null;
 function showResultModal(card,isNew,allResults){
- const modal=document.getElementById('resultModal');
- const flip=document.getElementById('flipCard');
- const cur=card;
-
+ const modal=document.getElementById('resultModal'), flip=document.getElementById('flipCard'), cur=card;
  if(flipTimer){ clearTimeout(flipTimer); flipTimer=null; }
  if(nextResultTimer){ clearTimeout(nextResultTimer); nextResultTimer=null; }
-
- document.getElementById('resultImg').src=cur.img_url;
+ document.getElementById('resultImg').src=cardImg(cur.img_url);
  const backEl=document.getElementById('resultBack');
  if(cur.back_img_url){ backEl.style.backgroundImage=`url(${cur.back_img_url})`; backEl.style.backgroundSize='cover'; backEl.style.backgroundPosition='center'; backEl.textContent=''; }
  else{ backEl.style.backgroundImage=''; backEl.textContent='🎀'; }
  const rarityEl=document.getElementById('resultRarity'); rarityEl.textContent=cur.rarity; rarityEl.style.background=getRarityColor(cur.rarity);
  document.getElementById('resultName').textContent=cur.name||'未命名卡片';
  document.getElementById('resultQuote').textContent=cur.quote||'欣有灵犀';
-
- flip.style.transition='none';
- flip.classList.remove('flipped');
- void flip.offsetWidth;
-
+ flip.style.transition='none'; flip.classList.remove('flipped'); void flip.offsetWidth;
  modal.classList.add('show');
-
- requestAnimationFrame(()=>{
-   requestAnimationFrame(()=>{
-     flip.style.transition='';
-     flipTimer=setTimeout(()=>{
-       flip.classList.add('flipped');
-       flipTimer=null;
-     },1000);
-   });
- });
-
+ requestAnimationFrame(()=>{ requestAnimationFrame(()=>{ flip.style.transition=''; flipTimer=setTimeout(()=>{ flip.classList.add('flipped'); flipTimer=null; },1000); }); });
  const rays=document.getElementById('ssrRays'), box=document.getElementById('resultCard');
  const isTop = cur.rarity === getHighestRarity();
  if(isTop){ rays.style.display='block'; box.classList.add('ssr'); if(isNew) spawnFX(); }
  else{ rays.style.display='none'; box.classList.remove('ssr'); }
-
- document.getElementById('closeResultBtn').onclick=()=>{
-   if(allResults&&allResults.length>1){
-     allResults.shift();
-     showResultModal(allResults[0],false,allResults);
-   }else{
-     modal.classList.remove('show');
-   }
- };
-
- if(allResults&&allResults.length>1){
-   nextResultTimer=setTimeout(()=>{
-     allResults.shift();
-     showResultModal(allResults[0],false,allResults);
-   },6000);
+ const closeBtn=document.getElementById('closeResultBtn');
+ if(closeBtn && closeBtn.dataset.lockBound!=='1'){
+   closeBtn.dataset.lockBound='1';
+   closeBtn.onclick=()=>{
+     if(allResults&&allResults.length>1){ allResults.shift(); showResultModal(allResults[0],false,allResults); }
+     else{ modal.classList.remove('show'); }
+   };
  }
+ if(allResults&&allResults.length>1){ nextResultTimer=setTimeout(()=>{ allResults.shift(); showResultModal(allResults[0],false,allResults); },6000); }
 }
 function spawnFX(){
  const c=document.getElementById('fxParticles'), icons=['💖','✨','🍬','⭐','🎀'];
@@ -1338,19 +1262,22 @@ async function renderAdmin(){
 
  const chPwd=document.getElementById('changePwdBtn');
  if(chPwd){
-   if(isNormalAdminOnly()){
-     chPwd.disabled=true; chPwd.style.opacity='.45'; chPwd.textContent='无权限改密';
-   }else{
-     chPwd.disabled=false; chPwd.style.opacity='1'; chPwd.textContent='改密码';
-   }
+   if(isNormalAdminOnly()){ chPwd.disabled=true; chPwd.style.opacity='.45'; chPwd.textContent='无权限改密'; }
+   else{ chPwd.disabled=false; chPwd.style.opacity='1'; chPwd.textContent='改密码'; }
  }
 
  const tg=document.getElementById('themeGrid');
  tg.innerHTML=THEMES.map((t,i)=>`<div class="theme-box" data-theme="${i}" style="background:linear-gradient(135deg,${t.sakura},${t.deep});">${t.name}</div>`).join('');
- tg.querySelectorAll('[data-theme]').forEach(el=>el.onclick=()=>{
-   const t=THEMES[Number(el.dataset.theme)];
-   state.theme=Object.assign({},state.theme,{sakura:t.sakura,deep:t.deep,light:t.light,polka:t.polka,cream:t.cream,pageBg:t.pageBg});
-   saveSetting('theme',state.theme).then(()=>{ renderAll(); toast('已切换主题：'+t.name); });
+ tg.querySelectorAll('[data-theme]').forEach(el=>{
+   if(el.dataset.lockBound==='1') return;
+   el.dataset.lockBound='1';
+   el.onclick=async()=>{
+     await withLock('themeSwitch', async()=>{
+       const t=THEMES[Number(el.dataset.theme)];
+       state.theme=Object.assign({},state.theme,{sakura:t.sakura,deep:t.deep,light:t.light,polka:t.polka,cream:t.cream,pageBg:t.pageBg});
+       await saveSetting('theme',state.theme); renderAll(); toast('已切换主题：'+t.name);
+     });
+   };
  });
 
  document.getElementById('cfgDanmakuEnabled').checked=state.danmaku.enabled!==false;
@@ -1369,11 +1296,17 @@ async function renderAdmin(){
        <img src="${u}" style="width:64px;height:64px;border-radius:10px;border:1.5px solid var(--sakura-light);object-fit:cover;">
        <button class="mini-btn danger" data-del-qr="${i}" style="position:absolute;top:-6px;right:-6px;padding:1px 5px;font-size:10px;">×</button>
      </div>`).join('');
-   qpWrap.querySelectorAll('[data-del-qr]').forEach(btn=>btn.onclick=async()=>{
-     const i=Number(btn.dataset.delQr);
-     state.qrImages.splice(i,1);
-     await saveSetting('qrImages',state.qrImages);
-     renderAdmin(); toast('已删除二维码');
+   qpWrap.querySelectorAll('[data-del-qr]').forEach(btn=>{
+     if(btn.dataset.lockBound==='1') return;
+     btn.dataset.lockBound='1';
+     btn.onclick=async()=>{
+       await withLock('delQr_'+btn.dataset.delQr, async()=>{
+         const i=Number(btn.dataset.delQr);
+         state.qrImages.splice(i,1);
+         await saveSetting('qrImages',state.qrImages);
+         renderAdmin(); toast('已删除二维码');
+       }, btn);
+     };
    });
  }
  const sqpWrap=document.getElementById('cfgShipQrPreviewWrap');
@@ -1383,11 +1316,17 @@ async function renderAdmin(){
        <img src="${u}" style="width:64px;height:64px;border-radius:10px;border:1.5px solid var(--sakura-light);object-fit:cover;">
        <button class="mini-btn danger" data-del-shipqr="${i}" style="position:absolute;top:-6px;right:-6px;padding:1px 5px;font-size:10px;">×</button>
      </div>`).join('');
-   sqpWrap.querySelectorAll('[data-del-shipqr]').forEach(btn=>btn.onclick=async()=>{
-     const i=Number(btn.dataset.delShipqr);
-     state.shipQrImages.splice(i,1);
-     await saveSetting('shipQrImages',state.shipQrImages);
-     renderAdmin(); toast('已删除发货二维码');
+   sqpWrap.querySelectorAll('[data-del-shipqr]').forEach(btn=>{
+     if(btn.dataset.lockBound==='1') return;
+     btn.dataset.lockBound='1';
+     btn.onclick=async()=>{
+       await withLock('delShipQr_'+btn.dataset.delShipqr, async()=>{
+         const i=Number(btn.dataset.delShipqr);
+         state.shipQrImages.splice(i,1);
+         await saveSetting('shipQrImages',state.shipQrImages);
+         renderAdmin(); toast('已删除发货二维码');
+       }, btn);
+     };
    });
  }
 
@@ -1398,14 +1337,19 @@ async function renderAdmin(){
        <span style="font-weight:900;">@${escapeHtml(n)}</span>
        <button class="mini-btn danger" data-del-admin="${i}">删除</button>
      </div>`).join('')):'<div style="font-size:11px;color:#B87B96;text-align:center;">暂无附加管理员</div>';
-   adminNickList.querySelectorAll('[data-del-admin]').forEach(btn=>btn.onclick=async()=>{
-     const pwd=prompt('请输入管理员密码：');
-     if(pwd===null) return;
-     if(pwd.trim()!==state.adminPwd){ toast('密码错误'); return; }
-     const i=Number(btn.dataset.delAdmin);
-     state.adminNicks.splice(i,1);
-     await saveSetting('adminNicks',state.adminNicks);
-     renderAdmin(); renderAll(); toast('已移除管理员');
+   adminNickList.querySelectorAll('[data-del-admin]').forEach(btn=>{
+     if(btn.dataset.lockBound==='1') return;
+     btn.dataset.lockBound='1';
+     btn.onclick=async()=>{
+       await withLock('delAdmin_'+btn.dataset.delAdmin, async()=>{
+         const pwd=prompt('请输入管理员密码：'); if(pwd===null) return;
+         if(pwd.trim()!==state.adminPwd){ toast('密码错误'); return; }
+         const i=Number(btn.dataset.delAdmin);
+         state.adminNicks.splice(i,1);
+         await saveSetting('adminNicks',state.adminNicks);
+         renderAdmin(); renderAll(); toast('已移除管理员');
+       }, btn);
+     };
    });
  }
 
@@ -1415,7 +1359,19 @@ async function renderAdmin(){
    row.innerHTML=`<span style="font-size:11px;font-weight:900;">#${idx+1}</span><input type="text" class="rar-name-inp" data-idx="${idx}" value="${r.name}" style="width:64px;border:1.5px solid var(--sakura-light);border-radius:8px;padding:3px 6px;font-size:11.5px;font-weight:800;"><span style="font-size:11px;">概率%</span><input type="number" class="rar-rate-inp" data-idx="${idx}" value="${r.rate}" style="width:58px;border:1.5px solid var(--sakura-light);border-radius:8px;padding:3px 6px;font-size:11.5px;font-weight:800;">${state.rarities.length>1?`<button class="mini-btn danger" data-del-rar="${idx}" style="margin-left:auto;padding:3px 7px;">删除</button>`:''}`;
    rl.appendChild(row);
  });
- rl.querySelectorAll('[data-del-rar]').forEach(btn=>btn.onclick=async()=>{ const i=Number(btn.dataset.delRar); if(state.rarities.length<=1){toast('至少保留一个级别');return;} state.rarities.splice(i,1); await saveSetting('rarities',state.rarities); renderAdmin(); });
+ rl.querySelectorAll('[data-del-rar]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('delRar_'+btn.dataset.delRar, async()=>{
+       const i=Number(btn.dataset.delRar);
+       if(state.rarities.length<=1){toast('至少保留一个级别');return;}
+       state.rarities.splice(i,1);
+       await saveSetting('rarities',state.rarities);
+       renderAdmin();
+     }, btn);
+   };
+ });
  document.getElementById('newCardRarity').innerHTML=state.rarities.map(r=>`<option value="${r.name}">${r.name}</option>`).join('');
  document.getElementById('batchCardRarity').innerHTML=state.rarities.map(r=>`<option value="${r.name}">${r.name}</option>`).join('');
 
@@ -1426,17 +1382,30 @@ async function renderAdmin(){
    row.innerHTML=`<span>${n}连抽 ${isOne?'（固定）':''}</span><label style="display:flex;align-items:center;gap:5px;font-weight:800;"><input type="checkbox" class="multi-enable-chk" data-count="${n}" ${en?'checked':''} ${isOne?'disabled':''} style="width:18px;height:18px;"><span>开启</span></label>${isOne?'':`<button class="mini-btn danger" data-del-multi="${n}" style="padding:3px 7px;">删除</button>`}`;
    ml.appendChild(row);
  });
- ml.querySelectorAll('[data-del-multi]').forEach(btn=>btn.onclick=async()=>{ const n=Number(btn.dataset.delMulti); state.multiOptions=state.multiOptions.filter(x=>Number(x)!==n); state.enabledMulti=state.enabledMulti.filter(x=>Number(x)!==n); await saveSetting('multiOptions',state.multiOptions); await saveSetting('enabledMulti',state.enabledMulti); renderAdmin(); });
+ ml.querySelectorAll('[data-del-multi]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('delMulti_'+btn.dataset.delMulti, async()=>{
+       const n=Number(btn.dataset.delMulti);
+       state.multiOptions=state.multiOptions.filter(x=>Number(x)!==n);
+       state.enabledMulti=state.enabledMulti.filter(x=>Number(x)!==n);
+       await saveSetting('multiOptions',state.multiOptions);
+       await saveSetting('enabledMulti',state.enabledMulti);
+       renderAdmin();
+     }, btn);
+   };
+ });
 
  const pl=document.getElementById('poolManageList'); pl.innerHTML='';
  state.pools.forEach(p=>{
    const poolCards=getCardsInPool(p.id);
-   const hasStock=poolCards.some(c=>Number(c.stock)>0);
+   const hasStock=poolCards.some(c=>Number(c.stock)>0 && c.is_active!==false);
    const active = p.is_active !== false && hasStock;
    const cnt=poolCards.length;
    const row=document.createElement('div'); row.className='admin-row'; row.style.flexWrap='wrap';
    row.innerHTML=`<span style="font-weight:900;">${escapeHtml(p.name)}</span>
-     <span class="status-pill ${active?'approved':'soldout'}">${p.is_active===false?'已下架':(hasStock?'已上架':'无库存自动下架')}</span>
+     <span class="status-pill ${active?'approved':'soldout'}">${p.is_active===false?'已下架':(hasStock?'已上架':'无库存/全下架')}</span>
      <span style="font-size:10.5px;color:#B87B96;">${cnt} 张</span>
      <div style="display:flex;gap:4px;margin-left:auto;">
        <button class="mini-btn ${p.is_active===false?'green':'gray'}" data-toggle-pool="${p.id}" style="padding:3px 7px;">${p.is_active===false?'上架':'下架'}</button>
@@ -1450,31 +1419,46 @@ async function renderAdmin(){
      </div>`;
    pl.appendChild(row);
  });
- pl.querySelectorAll('[data-toggle-pool]').forEach(btn=>btn.onclick=async()=>{
-   const id=Number(btn.dataset.togglePool);
-   const p=state.pools.find(x=>x.id===id);
-   if(!p) return;
-   const nextActive = p.is_active === false ? true : false;
-   if(nextActive && !getCardsInPool(id).some(c=>Number(c.stock)>0)){
-     toast('该卡池暂无库存，上架后也无法抽卡');
-   }
-   await sb.from('pools').update({is_active:nextActive}).eq('id',id);
-   await loadPools(); renderAll(); renderAdmin();
-   toast(nextActive?'已上架卡池':'已下架卡池，图鉴与记录保留');
+ pl.querySelectorAll('[data-toggle-pool]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('togglePool_'+btn.dataset.togglePool, async()=>{
+       const id=Number(btn.dataset.togglePool);
+       const p=state.pools.find(x=>x.id===id);
+       if(!p) return;
+       const nextActive = p.is_active === false ? true : false;
+       await sb.from('pools').update({is_active:nextActive}).eq('id',id);
+       await loadPools(); renderAll(); renderAdmin();
+       toast(nextActive?'已上架卡池':'已下架卡池，图鉴与记录保留');
+     }, btn);
+   };
  });
- pl.querySelectorAll('[data-rename-pool]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.renamePool); const p=state.pools.find(x=>x.id===id); const n=prompt('新卡池名称：',p.name); if(n&&n.trim()){ await sb.from('pools').update({name:n.trim()}).eq('id',id); await loadPools(); renderAll(); toast('已改名'); } });
- pl.querySelectorAll('[data-save-pool-time]').forEach(btn=>btn.onclick=async()=>{
-   const id=Number(btn.dataset.savePoolTime);
-   const s=pl.querySelector(`.pool-start-inp[data-id="${id}"]`).value;
-   const e=pl.querySelector(`.pool-end-inp[data-id="${id}"]`).value;
-   const m=Number(pl.querySelector(`.pool-max-inp[data-id="${id}"]`).value)||null;
-   await sb.from('pools').update({
-     start_at: s?new Date(s).toISOString():null,
-     end_at: e?new Date(e).toISOString():null,
-     max_draws_total: m,
-     is_closed: false
-   }).eq('id', id);
-   await loadPools(); renderAll(); renderAdmin(); toast('已保存卡池时间/上限');
+ pl.querySelectorAll('[data-rename-pool]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('renamePool_'+btn.dataset.renamePool, async()=>{
+       const id=Number(btn.dataset.renamePool);
+       const p=state.pools.find(x=>x.id===id);
+       const n=prompt('新卡池名称：',p.name);
+       if(n&&n.trim()){ await sb.from('pools').update({name:n.trim()}).eq('id',id); await loadPools(); renderAll(); toast('已改名'); }
+     }, btn);
+   };
+ });
+ pl.querySelectorAll('[data-save-pool-time]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('savePoolTime_'+btn.dataset.savePoolTime, async()=>{
+       const id=Number(btn.dataset.savePoolTime);
+       const s=pl.querySelector(`.pool-start-inp[data-id="${id}"]`).value;
+       const e=pl.querySelector(`.pool-end-inp[data-id="${id}"]`).value;
+       const m=Number(pl.querySelector(`.pool-max-inp[data-id="${id}"]`).value)||null;
+       await sb.from('pools').update({ start_at: s?new Date(s).toISOString():null, end_at: e?new Date(e).toISOString():null, max_draws_total: m, is_closed: false }).eq('id', id);
+       await loadPools(); renderAll(); renderAdmin(); toast('已保存卡池时间/上限');
+     }, btn);
+   };
  });
 
  document.getElementById('newCardPool').innerHTML=state.pools.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}${p.is_active===false?'（已下架）':''}</option>`).join('');
@@ -1492,7 +1476,7 @@ async function renderAdmin(){
      agPicker.innerHTML=cards.length?cards.map(c=>`
        <label class="admin-row" style="padding:6px 8px;gap:8px;cursor:pointer;margin:0;">
          <input type="radio" name="adminGiftCardPick" value="${c.id}" style="width:16px;height:16px;">
-         <img src="${c.img_url}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
+         <img src="${cardImg(c.img_url)}" style="width:36px;height:46px;border-radius:8px;object-fit:cover;border:1.5px solid #fff;">
          <div style="flex:1;min-width:0;">
            <div style="font-weight:900;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
            <div style="font-size:10px;color:#B87B96;">${c.rarity} · ${escapeHtml(getPoolName(c.pool_id))}</div>
@@ -1502,7 +1486,8 @@ async function renderAdmin(){
    };
    agPool.onchange=fillGiftCards;
    fillGiftCards();
-   if(agToggle){
+   if(agToggle && agToggle.dataset.lockBound!=='1'){
+     agToggle.dataset.lockBound='1';
      agToggle.onclick=()=>{
        if(!agPicker) return;
        const open = agPicker.style.display !== 'none';
@@ -1518,7 +1503,7 @@ async function renderAdmin(){
  nl.innerHTML=state.users.length ? state.users.map((u,idx)=>{
    const remain=Math.max(0,(u.max_draws||0)-(u.used_draws||0));
    return `<div class="admin-row" style="flex-wrap:wrap;">
-     <img src="${u.avatar_url||DEFAULT_AVATAR}" style="width:36px;height:36px;border-radius:50%;">
+     <img src="${imgSrc(u.avatar_url)}" style="width:36px;height:36px;border-radius:50%;">
      <div style="flex:1;min-width:100px;"><div style="font-weight:900;">@${escapeHtml(u.weibo_name)}</div><div style="font-size:10px;color:#B87B96;">已抽 ${u.used_draws||0} 次</div></div>
      <input type="number" class="nick-maxdraws-inp" data-id="${u.id}" value="${u.max_draws||2}" style="width:48px;text-align:center;font-weight:900;">
      <span class="status-pill ${u.status==='approved'?'approved':u.status==='pending'?'pending':'soldout'}">${u.status==='approved'?`已通过·剩${remain}`:u.status==='pending'?'待审核':'已驳回'}</span>
@@ -1528,16 +1513,49 @@ async function renderAdmin(){
        ${u.status!=='rejected'?`<button class="mini-btn danger" data-reject-user="${u.id}">✕ 驳回</button>`:''}
      </div></div>`;
  }).join('') : `<div style="text-align:center;font-size:11.5px;color:#C58AA4;padding:8px;">暂无注册用户</div>`;
- nl.querySelectorAll('[data-save-user]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.saveUser); const inp=nl.querySelector(`.nick-maxdraws-inp[data-id="${id}"]`); await sb.from('users').update({max_draws:Math.max(1,parseInt(inp.value,10)||1)}).eq('id',id); await loadUsers(); renderAdmin(); toast('已保存次数'); });
- nl.querySelectorAll('[data-approve-user]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.approveUser); const inp=nl.querySelector(`.nick-maxdraws-inp[data-id="${id}"]`); await sb.from('users').update({status:'approved',max_draws:Math.max(1,parseInt(inp.value,10)||2)}).eq('id',id); await loadUsers(); renderAll(); toast('已通过审核'); });
- nl.querySelectorAll('[data-reject-user]').forEach(btn=>btn.onclick=async()=>{ const id=Number(btn.dataset.rejectUser); await sb.from('users').update({status:'rejected'}).eq('id',id); await loadUsers(); renderAdmin(); toast('已驳回'); });
+ nl.querySelectorAll('[data-save-user]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('saveUser_'+btn.dataset.saveUser, async()=>{
+       const id=Number(btn.dataset.saveUser);
+       const inp=nl.querySelector(`.nick-maxdraws-inp[data-id="${id}"]`);
+       await sb.from('users').update({max_draws:Math.max(1,parseInt(inp.value,10)||1)}).eq('id',id);
+       await loadUsers(); renderAdmin(); toast('已保存次数');
+     }, btn);
+   };
+ });
+ nl.querySelectorAll('[data-approve-user]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('approveUser_'+btn.dataset.approveUser, async()=>{
+       const id=Number(btn.dataset.approveUser);
+       const inp=nl.querySelector(`.nick-maxdraws-inp[data-id="${id}"]`);
+       await sb.from('users').update({status:'approved',max_draws:Math.max(1,parseInt(inp.value,10)||2)}).eq('id',id);
+       await loadUsers(); renderAll(); toast('已通过审核');
+     }, btn);
+   };
+ });
+ nl.querySelectorAll('[data-reject-user]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('rejectUser_'+btn.dataset.rejectUser, async()=>{
+       const id=Number(btn.dataset.rejectUser);
+       await sb.from('users').update({status:'rejected'}).eq('id',id);
+       await loadUsers(); renderAdmin(); toast('已驳回');
+     }, btn);
+   };
+ });
 
  const cl=document.getElementById('adminCardList'); cl.innerHTML='';
  state.cards.forEach((card,idx)=>{
    const isDanmaku = (state.danmaku.cardIds||[]).includes(card.id);
+   const active = card.is_active!==false;
    const row=document.createElement('div'); row.className='admin-row'; row.style.flexWrap='wrap';
-   row.innerHTML=`<img class="admin-thumb" src="${card.img_url}">
-     <div style="flex:1;min-width:100px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;font-weight:900;">#${idx+1}</span><select class="card-rarity-sel" data-idx="${idx}" style="padding:2px 4px;font-weight:800;">${state.rarities.map(r=>`<option value="${r.name}" ${r.name===card.rarity?'selected':''}>${r.name}</option>`).join('')}</select><span class="status-pill ${card.stock<=0?'soldout':'approved'}">${card.stock<=0?'已抽完':'已上架'}</span>
+   row.innerHTML=`<img class="admin-thumb" src="${cardImg(card.img_url)}">
+     <div style="flex:1;min-width:100px;"><div style="display:flex;align-items:center;gap:4px;"><span style="font-size:10px;font-weight:900;">#${idx+1}</span><select class="card-rarity-sel" data-idx="${idx}" style="padding:2px 4px;font-weight:800;">${state.rarities.map(r=>`<option value="${r.name}" ${r.name===card.rarity?'selected':''}>${r.name}</option>`).join('')}</select><span class="status-pill ${!active?'soldout':(card.stock<=0?'soldout':'approved')}">${!active?'已下架':(card.stock<=0?'已抽完':'已上架')}</span>
        <label style="display:flex;align-items:center;gap:3px;font-size:10px;font-weight:800;margin-left:auto;">
          <input type="checkbox" class="card-danmaku-chk" data-id="${card.id}" ${isDanmaku?'checked':''} style="width:15px;height:15px;">广场公示
        </label>
@@ -1548,44 +1566,78 @@ async function renderAdmin(){
      <div style="display:flex;align-items:center;gap:4px;width:100%;justify-content:flex-end;flex-wrap:wrap;">
        <span style="font-size:11px;">剩余</span><input type="number" class="card-stock-inp" data-idx="${idx}" value="${card.stock}" style="width:50px;text-align:center;font-weight:800;">
        <span style="font-size:11px;">权重</span><input type="number" class="card-weight-inp" data-idx="${idx}" value="${card.weight}" style="width:44px;text-align:center;">
+       <button class="mini-btn ${active?'gray':'green'}" data-toggle-card="${card.id}" style="padding:3px 6px;font-size:10px;">${active?'下架':'上架'}</button>
        <label class="mini-btn outline" style="cursor:pointer;">🖼️ 正面<input type="file" accept="image/*" class="card-img-change" data-idx="${idx}" style="display:none;"></label>
        <label class="mini-btn outline" style="cursor:pointer;">🎴 卡背<input type="file" accept="image/*" class="card-back-change" data-idx="${idx}" style="display:none;"></label>
        <button class="mini-btn danger" data-del-card="${idx}" style="padding:3px 6px;font-size:10px;">删除</button>
      </div>`;
    cl.appendChild(row);
  });
- cl.querySelectorAll('.card-img-change').forEach(inp=>inp.onchange=async e=>{ const idx=Number(inp.dataset.idx); const file=e.target.files?.[0]; if(!file) return; const url=await uploadImage(file,'card-images'); if(!url) return; await sb.from('cards').update({img_url:url}).eq('id',state.cards[idx].id); await loadCards(); renderAll(); toast('正面已更换'); });
- cl.querySelectorAll('.card-back-change').forEach(inp=>inp.onchange=async e=>{ const idx=Number(inp.dataset.idx); const file=e.target.files?.[0]; if(!file) return; const url=await uploadImage(file,'card-images'); if(!url) return; await sb.from('cards').update({back_img_url:url}).eq('id',state.cards[idx].id); await loadCards(); renderAll(); toast('卡背已更换'); });
- cl.querySelectorAll('[data-del-card]').forEach(btn=>btn.onclick=async()=>{ const i=Number(btn.dataset.delCard); if(!confirm(`删除「${state.cards[i].name}」？`)) return; await sb.from('cards').delete().eq('id',state.cards[i].id); await loadCards(); renderAll(); toast('已删除'); });
+ cl.querySelectorAll('[data-toggle-card]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('toggleCard_'+btn.dataset.toggleCard, async()=>{
+       const id=Number(btn.dataset.toggleCard);
+       const c=state.cards.find(x=>Number(x.id)===id);
+       if(!c) return;
+       const nextActive = c.is_active===false ? true : false;
+       await sb.from('cards').update({is_active:nextActive}).eq('id',id);
+       await loadCards(); renderAll(); renderAdmin();
+       toast(nextActive?'卡片已上架':'卡片已下架（库存保留）');
+     }, btn);
+   };
+ });
+ cl.querySelectorAll('.card-img-change').forEach(inp=>inp.onchange=async e=>{
+   const idx=Number(inp.dataset.idx); const file=e.target.files?.[0]; if(!file) return;
+   const url=await uploadImage(file,'card-images'); if(!url) return;
+   await sb.from('cards').update({img_url:url}).eq('id',state.cards[idx].id);
+   await loadCards(); renderAll(); toast('正面已更换');
+ });
+ cl.querySelectorAll('.card-back-change').forEach(inp=>inp.onchange=async e=>{
+   const idx=Number(inp.dataset.idx); const file=e.target.files?.[0]; if(!file) return;
+   const url=await uploadImage(file,'card-images'); if(!url) return;
+   await sb.from('cards').update({back_img_url:url}).eq('id',state.cards[idx].id);
+   await loadCards(); renderAll(); toast('卡背已更换');
+ });
+ cl.querySelectorAll('[data-del-card]').forEach(btn=>{
+   if(btn.dataset.lockBound==='1') return;
+   btn.dataset.lockBound='1';
+   btn.onclick=async()=>{
+     await withLock('delCard_'+btn.dataset.delCard, async()=>{
+       const i=Number(btn.dataset.delCard);
+       if(!confirm(`删除「${state.cards[i].name}」？`)) return;
+       await sb.from('cards').delete().eq('id',state.cards[i].id);
+       await loadCards(); renderAll(); toast('已删除');
+     }, btn);
+   };
+ });
 
  const searchBtn=document.getElementById('searchUserBtn');
- if(searchBtn){
+ if(searchBtn && searchBtn.dataset.lockBound!=='1'){
+   searchBtn.dataset.lockBound='1';
    searchBtn.onclick=async()=>{
-     const nick=(document.getElementById('searchUserNick').value||'').trim();
-     const box=document.getElementById('searchUserResult');
-     if(!nick){ toast('请输入昵称'); return; }
-     box.innerHTML='<div style="text-align:center;font-size:11.5px;color:#B87B96;padding:8px;">搜索中…</div>';
-
-     const { data:ownedRows, error }=await sb.from('owned_cards').select('*').eq('weibo_name',nick);
-     if(error){ box.innerHTML='<div style="text-align:center;color:#C93B63;font-size:12px;padding:8px;">查询失败</div>'; return; }
-
-     const ownedMap={};
-     (ownedRows||[]).forEach(r=>{ ownedMap[r.card_id]=Number(r.count)||0; });
-     const list=(state.cards||[]).filter(c=>(ownedMap[c.id]||0)>0);
-
-     if(!list.length){ box.innerHTML=`<div style="text-align:center;font-size:12px;color:#C58AA4;padding:8px;">@${escapeHtml(nick)} 暂无持卡</div>`; return; }
-
-     box.innerHTML=`<div style="font-size:11px;color:#B87B96;margin-bottom:6px;">@${escapeHtml(nick)} 当前持卡（已含赠送增减）：</div>`+
-       list.map(c=>`
-         <div class="admin-row" style="padding:5px 7px;">
-           <img class="admin-thumb" src="${c.img_url}" style="width:32px;height:40px;">
-           <div style="flex:1;min-width:0;">
-             <div style="font-weight:900;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
-             <div style="font-size:10px;color:#B87B96;">${c.rarity} · ${escapeHtml(getPoolName(c.pool_id))}</div>
-           </div>
-           <span class="status-pill approved">×${ownedMap[c.id]}</span>
-         </div>
-       `).join('');
+     await withLock('searchUser', async()=>{
+       const nick=(document.getElementById('searchUserNick').value||'').trim();
+       const box=document.getElementById('searchUserResult');
+       if(!nick){ toast('请输入昵称'); return; }
+       box.innerHTML='<div style="text-align:center;font-size:11.5px;color:#B87B96;padding:8px;">搜索中…</div>';
+       const { data:ownedRows, error }=await sb.from('owned_cards').select('*').eq('weibo_name',nick);
+       if(error){ box.innerHTML='<div style="text-align:center;color:#C93B63;font-size:12px;padding:8px;">查询失败</div>'; return; }
+       const ownedMap={}; (ownedRows||[]).forEach(r=>{ ownedMap[r.card_id]=Number(r.count)||0; });
+       const list=(state.cards||[]).filter(c=>(ownedMap[c.id]||0)>0);
+       if(!list.length){ box.innerHTML=`<div style="text-align:center;font-size:12px;color:#C58AA4;padding:8px;">@${escapeHtml(nick)} 暂无持卡</div>`; return; }
+       box.innerHTML=`<div style="font-size:11px;color:#B87B96;margin-bottom:6px;">@${escapeHtml(nick)} 当前持卡（已含赠送增减）：</div>`+
+         list.map(c=>`
+           <div class="admin-row" style="padding:5px 7px;">
+             <img class="admin-thumb" src="${cardImg(c.img_url)}" style="width:32px;height:40px;">
+             <div style="flex:1;min-width:0;">
+               <div style="font-weight:900;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(c.name)}</div>
+               <div style="font-size:10px;color:#B87B96;">${c.rarity} · ${escapeHtml(getPoolName(c.pool_id))}</div>
+             </div>
+             <span class="status-pill approved">×${ownedMap[c.id]}</span>
+           </div>`).join('');
+     }, searchBtn);
    };
  }
 
@@ -1604,393 +1656,491 @@ async function renderAdmin(){
  }
 
  const expressBatchSaveBtn=document.getElementById('expressBatchSaveBtn');
- if(expressBatchSaveBtn){
+ if(expressBatchSaveBtn && expressBatchSaveBtn.dataset.lockBound!=='1'){
+   expressBatchSaveBtn.dataset.lockBound='1';
    expressBatchSaveBtn.onclick=async()=>{
-     const raw=(document.getElementById('expressBatchInput').value||'').trim();
-     if(!raw){ toast('请粘贴昵称和单号'); return; }
-     const lines=raw.split(/\n+/).map(s=>s.trim()).filter(Boolean);
-     let ok=0, fail=0;
-     for(const line of lines){
-       const m=line.match(/^(.+?)[,，\s]+([A-Za-z0-9\-]+)$/);
-       if(!m){ fail++; continue; }
-       const nick=m[1].trim(), no=m[2].trim();
-       const { error }=await sb.from('ship_orders')
-         .update({express_no:no, status:'shipped'})
-         .eq('weibo_name',nick)
-         .eq('status','pending');
-       if(error) fail++; else ok++;
-     }
-     toast(`成功 ${ok} 条，失败 ${fail} 条`);
-     if(ok>0) renderAdmin();
+     await withLock('expressBatchSave', async()=>{
+       const raw=(document.getElementById('expressBatchInput').value||'').trim();
+       if(!raw){ toast('请粘贴昵称和单号'); return; }
+       const lines=raw.split(/\n+/).map(s=>s.trim()).filter(Boolean);
+       let ok=0, fail=0;
+       for(const line of lines){
+         const m=line.match(/^(.+?)[,，\s]+([A-Za-z0-9\-]+)$/);
+         if(!m){ fail++; continue; }
+         const nick=m[1].trim(), no=m[2].trim();
+         const { error }=await sb.from('ship_orders').update({express_no:no, status:'shipped'}).eq('weibo_name',nick).eq('status','pending');
+         if(error) fail++; else ok++;
+       }
+       toast(`成功 ${ok} 条，失败 ${fail} 条`);
+       if(ok>0) renderAdmin();
+     }, expressBatchSaveBtn);
    };
  }
- const expressSingleLoadBtn=document.getElementById('expressSingleLoadBtn');
- if(expressSingleLoadBtn){
-   expressSingleLoadBtn.onclick=async()=>{
-     const { data }=await sb.from('ship_orders')
-       .select('*').eq('status','pending')
-       .order('created_at',{ascending:false}).limit(100);
-     const box=document.getElementById('expressOrderPickList');
-     box.innerHTML=(data||[]).length?data.map(r=>`
-       <div class="admin-row" style="flex-wrap:wrap;">
-         <div style="font-weight:900;">@${escapeHtml(r.weibo_name)} · ${escapeHtml(r.cards_detail||r.card_name||'')} ×${r.count||1}</div>
-         <div style="font-size:10.5px;color:#B87B96;width:100%;">${escapeHtml(r.receiver_name||'')} / ${escapeHtml(r.phone||'')} / ${escapeHtml(r.address||'')}</div>
-         <div style="display:flex;gap:4px;width:100%;">
-           <input type="text" class="express-no-inp" data-id="${r.id}" placeholder="输入快递单号" style="flex:1;">
-           <button class="mini-btn green" data-save-express="${r.id}">保存</button>
-         </div>
-       </div>`).join(''):'<div style="text-align:center;font-size:11.5px;color:#C58AA4;">暂无待填订单</div>';
 
-     box.querySelectorAll('[data-save-express]').forEach(btn=>btn.onclick=async()=>{
-       const id=Number(btn.dataset.saveExpress);
-       const inp=box.querySelector(`.express-no-inp[data-id="${id}"]`);
-       const no=(inp.value||'').trim();
-       if(!no){ toast('请输入单号'); return; }
-       const { error }=await sb.from('ship_orders')
-         .update({express_no:no, status:'shipped'}).eq('id',id);
-       if(error){ toast('保存失败'); return; }
-       toast('单号已保存'); renderAdmin();
-     });
+ const expressSingleLoadBtn=document.getElementById('expressSingleLoadBtn');
+ if(expressSingleLoadBtn && expressSingleLoadBtn.dataset.lockBound!=='1'){
+   expressSingleLoadBtn.dataset.lockBound='1';
+   expressSingleLoadBtn.onclick=async()=>{
+     await withLock('expressSingleLoad', async()=>{
+       const { data }=await sb.from('ship_orders').select('*').order('created_at',{ascending:false}).limit(100);
+       const box=document.getElementById('expressOrderPickList');
+       box.innerHTML=(data||[]).length?data.map(r=>`
+         <div class="admin-row" style="flex-wrap:wrap;">
+           <div style="font-weight:900;">@${escapeHtml(r.weibo_name)} · ${escapeHtml(r.cards_detail||r.card_name||'')} ×${r.count||1}</div>
+           <div style="font-size:10.5px;color:#B87B96;width:100%;">${escapeHtml(r.receiver_name||'')} / ${escapeHtml(r.phone||'')} / ${escapeHtml(r.address||'')}</div>
+           <div style="font-size:10.5px;width:100%;">当前单号：${r.express_no?escapeHtml(r.express_no):'<span style="color:#B87A00;">未填写</span>'}（${escapeHtml(r.status||'pending')}）</div>
+           <div style="display:flex;gap:4px;width:100%;">
+             <input type="text" class="express-no-inp" data-id="${r.id}" placeholder="输入快递单号" value="${r.express_no?escapeHtml(r.express_no):''}" style="flex:1;">
+             <button class="mini-btn green" data-save-express="${r.id}">保存</button>
+           </div>
+         </div>`).join(''):'<div style="text-align:center;font-size:11.5px;color:#C58AA4;">暂无订单</div>';
+
+       box.querySelectorAll('[data-save-express]').forEach(btn=>{
+         if(btn.dataset.lockBound==='1') return;
+         btn.dataset.lockBound='1';
+         btn.onclick=async()=>{
+           await withLock('saveExpress_'+btn.dataset.saveExpress, async()=>{
+             const id=Number(btn.dataset.saveExpress);
+             const inp=box.querySelector(`.express-no-inp[data-id="${id}"]`);
+             const no=(inp.value||'').trim();
+             if(!no){ toast('请输入单号'); return; }
+             const { error }=await sb.from('ship_orders').update({express_no:no, status:'shipped'}).eq('id',id);
+             if(error){ console.error(error); toast('保存失败: '+error.message); return; }
+             toast('单号已保存'); renderAdmin();
+           }, btn);
+         };
+       });
+     }, expressSingleLoadBtn);
    };
  }
 
  document.getElementById('allWinCount').textContent=`${state.allWinRecords.length} 条`;
  const wl=document.getElementById('allWinList');
- wl.innerHTML=state.allWinRecords.length?state.allWinRecords.map(r=>`<div class="history-row"><div class="history-left"><img class="history-thumb" src="${r.img_url}"><div><div style="font-weight:900;">@${escapeHtml(r.weibo_name)} 抽中「${escapeHtml(r.card_name)}」</div><div style="font-size:10px;color:#B87B96;">${new Date(r.created_at).toLocaleString()}</div></div></div><span class="badge-ssr" style="background:${getRarityColor(r.rarity)}">${r.rarity}</span></div>`).join(''):`<div style="text-align:center;font-size:11.5px;color:#C58AA4;padding:8px;">还没有中奖记录</div>`;
+ wl.innerHTML=state.allWinRecords.length?state.allWinRecords.map(r=>`<div class="history-row"><div class="history-left"><img class="history-thumb" src="${cardImg(r.img_url)}"><div><div style="font-weight:900;">@${escapeHtml(r.weibo_name)} 抽中「${escapeHtml(r.card_name)}」</div><div style="font-size:10px;color:#B87B96;">${new Date(r.created_at).toLocaleString()}</div></div></div><span class="badge-ssr" style="background:${getRarityColor(r.rarity)}">${r.rarity}</span></div>`).join(''):`<div style="text-align:center;font-size:11.5px;color:#C58AA4;padding:8px;">还没有中奖记录</div>`;
 }
 
-document.getElementById('exportShipBtn').onclick=async()=>{
- const { data:rows }=await sb.from('ship_orders').select('*').order('created_at',{ascending:false});
- const header=['id','用户','卡片明细','数量','收货人','电话','地址','支付图','快递单号','状态','时间'];
- const csv=[header.join(',')];
- (rows||[]).forEach(r=>{
-   csv.push([
-     r.id,
-     `"${(r.weibo_name||'').replace(/"/g,'""')}"`,
-     `"${((r.cards_detail||r.card_name||'')).replace(/"/g,'""')}"`,
-     r.count||1,
-     `"${(r.receiver_name||'').replace(/"/g,'""')}"`,
-     `"${(r.phone||'').replace(/"/g,'""')}"`,
-     `"${(r.address||'').replace(/"/g,'""')}"`,
-     r.pay_image||'',
-     `"${(r.express_no||'').replace(/"/g,'""')}"`,
-     r.status||'',
-     r.created_at||''
-   ].join(','));
- });
- const csvText="\uFEFF"+csv.join("\n");
- const blob=new Blob([csvText],{type:'text/csv;charset=utf-8;'});
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);
- a.download='ship_orders.csv';
- document.body.appendChild(a);
- a.click();
- a.remove();
-};
+const exportShipBtn=document.getElementById('exportShipBtn');
+if(exportShipBtn && exportShipBtn.dataset.lockBound!=='1'){
+  exportShipBtn.dataset.lockBound='1';
+  exportShipBtn.onclick=async()=>{
+    await withLock('exportShip', async()=>{
+      const { data:rows }=await sb.from('ship_orders').select('*').order('created_at',{ascending:false});
+      const header=['id','用户','卡片明细','数量','收货人','电话','地址','支付图','快递单号','状态','时间'];
+      const csv=[header.join(',')];
+      (rows||[]).forEach(r=>{
+        csv.push([ r.id, `"${(r.weibo_name||'').replace(/"/g,'""')}"`, `"${((r.cards_detail||r.card_name||'')).replace(/"/g,'""')}"`, r.count||1, `"${(r.receiver_name||'').replace(/"/g,'""')}"`, `"${(r.phone||'').replace(/"/g,'""')}"`, `"${(r.address||'').replace(/"/g,'""')}"`, r.pay_image||'', `"${(r.express_no||'').replace(/"/g,'""')}"`, r.status||'', r.created_at||'' ].join(','));
+      });
+      const csvText="\uFEFF"+csv.join("\n");
+      const blob=new Blob([csvText],{type:'text/csv;charset=utf-8;'});
+      const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='ship_orders.csv';
+      document.body.appendChild(a); a.click(); a.remove();
+    }, exportShipBtn);
+  };
+}
 
-document.getElementById('publishNoticeBtn').onclick=async()=>{
- const text=(document.getElementById('adminNoticeText').value||'').trim();
- if(!text){ toast('请输入公告内容'); return; }
- const { error }=await sb.from('messages').insert({
-   weibo_name:'重要公告',
-   avatar_url:DEFAULT_AVATAR,
-   text:`📢 ${text}`,
-   is_danmaku:true
- });
- if(error){ console.error(error); toast('发布失败: '+error.message); return; }
- document.getElementById('adminNoticeText').value='';
- showDanmaku(`📢 ${text}`);
- if(state.currentWeiboName) loadMessages().then(renderPlaza);
- toast('公告已发布到广场');
-};
+const publishNoticeBtn=document.getElementById('publishNoticeBtn');
+if(publishNoticeBtn && publishNoticeBtn.dataset.lockBound!=='1'){
+  publishNoticeBtn.dataset.lockBound='1';
+  publishNoticeBtn.onclick=async()=>{
+    await withLock('publishNotice', async()=>{
+      const text=(document.getElementById('adminNoticeText').value||'').trim();
+      if(!text){ toast('请输入公告内容'); return; }
+      const { error }=await sb.from('messages').insert({ weibo_name:'重要公告', avatar_url:DEFAULT_AVATAR, text:`📢 ${text}`, is_danmaku:true });
+      if(error){ console.error(error); toast('发布失败: '+error.message); return; }
+      document.getElementById('adminNoticeText').value='';
+      showDanmaku(`📢 ${text}`);
+      if(state.currentWeiboName) loadMessages().then(renderPlaza);
+      toast('公告已发布到广场');
+    }, publishNoticeBtn);
+  };
+}
 
-document.getElementById('changePwdBtn').onclick=async()=>{
- if(isNormalAdminOnly()){ toast('普通管理员无权更改后台密码'); return; }
- const oldPwd=prompt('当前管理员密码：'); if(oldPwd===null) return;
- if(oldPwd!==state.adminPwd){ toast('密码不正确'); return; }
- const np=prompt('新密码（3~20位）：'); if(!np||np.trim().length<3){ toast('至少3位'); return; }
- state.adminPwd=np.trim(); await saveSetting('adminPwd',state.adminPwd); toast('管理员密码已更新');
-};
-document.getElementById('lockAdminBtn').onclick=()=>{ adminUnlocked=false; enteredByNick=false; switchTab('draw'); toast('已退出后台'); };
-document.getElementById('resetThemeBtn').onclick=async()=>{ if(!confirm('重置主题为默认？')) return; state.theme=JSON.parse(JSON.stringify(DEFAULT_THEME)); await saveSetting('theme',state.theme); renderAll(); toast('已重置'); };
-document.getElementById('saveThemeBtn').onclick=async()=>{
- state.theme.brandTitle=document.getElementById('cfgBrandTitle').value.trim()||'lovely PJX';
- state.theme.subTitle=document.getElementById('cfgSubTitle').value.trim()||'✨ 开心抽抽抽乐 ✨';
- state.theme.ribbon=document.getElementById('cfgRibbon').value.trim()||'🎀 欣有灵犀 · 抽卡机 🎀';
- state.theme.sakura=document.getElementById('cfgSakuraColor').value;
- state.theme.deep=document.getElementById('cfgDeepColor').value;
- state.theme.light=document.getElementById('cfgLightColor').value;
- state.theme.polka=document.getElementById('cfgPolkaColor').value;
- state.theme.cream=document.getElementById('cfgCreamColor').value;
- state.theme.pageBg=document.getElementById('cfgPageBgColor').value;
- await saveSetting('theme',state.theme); renderAll(); toast('主题已保存');
-};
-document.querySelectorAll('.mascot-opt').forEach(el=>el.onclick=async()=>{ state.theme.mascot=el.dataset.mascot; await saveSetting('theme',state.theme); renderAll(); toast('萌宠已切换'); });
-document.getElementById('saveDanmakuBtn').onclick=async()=>{
- state.danmaku.enabled=document.getElementById('cfgDanmakuEnabled').checked;
- state.danmaku.prefix=document.getElementById('cfgDanmakuPrefix').value.trim()||'🎉 恭喜抽中 SSR：';
- const checkedIds=[];
- document.querySelectorAll('.card-danmaku-chk').forEach(chk=>{ if(chk.checked) checkedIds.push(Number(chk.dataset.id)); });
- state.danmaku.cardIds = checkedIds;
- await saveSetting('danmaku',state.danmaku); toast('公示设置已保存');
-};
-document.getElementById('cfgRequireAudit').onchange=async e=>{ state.requireAudit=e.target.checked; await saveSetting('requireAudit',state.requireAudit); document.getElementById('auditSwitchLabel').textContent=state.requireAudit?'开启审核':'不开启审核'; renderAll(); toast(state.requireAudit?'已开启审核':'已关闭审核'); };
+const changePwdBtn=document.getElementById('changePwdBtn');
+if(changePwdBtn && changePwdBtn.dataset.lockBound!=='1'){
+  changePwdBtn.dataset.lockBound='1';
+  changePwdBtn.onclick=async()=>{
+    await withLock('changePwd', async()=>{
+      if(isNormalAdminOnly()){ toast('普通管理员无权更改后台密码'); return; }
+      const oldPwd=prompt('当前管理员密码：'); if(oldPwd===null) return;
+      if(oldPwd!==state.adminPwd){ toast('密码不正确'); return; }
+      const np=prompt('新密码（3~20位）：'); if(!np||np.trim().length<3){ toast('至少3位'); return; }
+      state.adminPwd=np.trim(); await saveSetting('adminPwd',state.adminPwd); toast('管理员密码已更新');
+    }, changePwdBtn);
+  };
+}
+const lockAdminBtn=document.getElementById('lockAdminBtn'); if(lockAdminBtn) bindLockedClick(lockAdminBtn,'lockAdmin',()=>{ adminUnlocked=false; enteredByNick=false; switchTab('draw'); toast('已退出后台'); });
+const resetThemeBtn=document.getElementById('resetThemeBtn');
+if(resetThemeBtn && resetThemeBtn.dataset.lockBound!=='1'){
+  resetThemeBtn.dataset.lockBound='1';
+  resetThemeBtn.onclick=async()=>{
+    await withLock('resetTheme', async()=>{
+      if(!confirm('重置主题为默认？')) return;
+      state.theme=JSON.parse(JSON.stringify(DEFAULT_THEME));
+      await saveSetting('theme',state.theme); renderAll(); toast('已重置');
+    }, resetThemeBtn);
+  };
+}
+const saveThemeBtn=document.getElementById('saveThemeBtn');
+if(saveThemeBtn && saveThemeBtn.dataset.lockBound!=='1'){
+  saveThemeBtn.dataset.lockBound='1';
+  saveThemeBtn.onclick=async()=>{
+    await withLock('saveTheme', async()=>{
+      state.theme.brandTitle=document.getElementById('cfgBrandTitle').value.trim()||'lovely PJX';
+      state.theme.subTitle=document.getElementById('cfgSubTitle').value.trim()||'✨ 开心抽抽抽乐 ✨';
+      state.theme.ribbon=document.getElementById('cfgRibbon').value.trim()||'🎀 欣有灵犀 · 抽卡机 🎀';
+      state.theme.sakura=document.getElementById('cfgSakuraColor').value;
+      state.theme.deep=document.getElementById('cfgDeepColor').value;
+      state.theme.light=document.getElementById('cfgLightColor').value;
+      state.theme.polka=document.getElementById('cfgPolkaColor').value;
+      state.theme.cream=document.getElementById('cfgCreamColor').value;
+      state.theme.pageBg=document.getElementById('cfgPageBgColor').value;
+      await saveSetting('theme',state.theme); renderAll(); toast('主题已保存');
+    }, saveThemeBtn);
+  };
+}
+document.querySelectorAll('.mascot-opt').forEach(el=>{
+  if(el.dataset.lockBound==='1') return;
+  el.dataset.lockBound='1';
+  el.onclick=async()=>{
+    await withLock('mascot', async()=>{
+      state.theme.mascot=el.dataset.mascot; await saveSetting('theme',state.theme); renderAll(); toast('萌宠已切换');
+    });
+  };
+});
+const saveDanmakuBtn=document.getElementById('saveDanmakuBtn');
+if(saveDanmakuBtn && saveDanmakuBtn.dataset.lockBound!=='1'){
+  saveDanmakuBtn.dataset.lockBound='1';
+  saveDanmakuBtn.onclick=async()=>{
+    await withLock('saveDanmaku', async()=>{
+      state.danmaku.enabled=document.getElementById('cfgDanmakuEnabled').checked;
+      state.danmaku.prefix=document.getElementById('cfgDanmakuPrefix').value.trim()||'🎉 恭喜抽中 SSR：';
+      const checkedIds=[];
+      document.querySelectorAll('.card-danmaku-chk').forEach(chk=>{ if(chk.checked) checkedIds.push(Number(chk.dataset.id)); });
+      state.danmaku.cardIds = checkedIds;
+      await saveSetting('danmaku',state.danmaku); toast('公示设置已保存');
+    }, saveDanmakuBtn);
+  };
+}
+const cfgRequireAudit=document.getElementById('cfgRequireAudit');
+if(cfgRequireAudit && cfgRequireAudit.dataset.lockBound!=='1'){
+  cfgRequireAudit.dataset.lockBound='1';
+  cfgRequireAudit.onchange=async e=>{
+    await withLock('toggleAudit', async()=>{
+      state.requireAudit=e.target.checked;
+      await saveSetting('requireAudit',state.requireAudit);
+      document.getElementById('auditSwitchLabel').textContent=state.requireAudit?'开启审核':'不开启审核';
+      renderAll(); toast(state.requireAudit?'已开启审核':'已关闭审核');
+    });
+  };
+}
 
 const cfgQrFile=document.getElementById('cfgQrFile');
 if(cfgQrFile) cfgQrFile.onchange=async e=>{
- const files=[...e.target.files||[]];
- if(!files.length) return;
- toast('正在上传二维码…');
- for(const f of files){
-   const url=await uploadImage(f,'card-images');
-   if(url) state.qrImages.push(url);
- }
- await saveSetting('qrImages',state.qrImages);
- e.target.value='';
- renderAdmin(); toast('收款二维码已上传');
+  await withLock('uploadQr', async()=>{
+    const files=[...e.target.files||[]]; if(!files.length) return;
+    toast('正在上传二维码…');
+    for(const f of files){ const url=await uploadImage(f,'card-images'); if(url) state.qrImages.push(url); }
+    await saveSetting('qrImages',state.qrImages);
+    e.target.value='';
+    renderAdmin(); toast('收款二维码已上传');
+  });
 };
 const clearQrBtn=document.getElementById('clearQrBtn');
-if(clearQrBtn) clearQrBtn.onclick=async()=>{
- state.qrImages=[]; await saveSetting('qrImages',[]);
- renderAdmin(); toast('收款二维码已清除');
-};
+if(clearQrBtn && clearQrBtn.dataset.lockBound!=='1'){
+  clearQrBtn.dataset.lockBound='1';
+  clearQrBtn.onclick=async()=>{
+    await withLock('clearQr', async()=>{
+      state.qrImages=[]; await saveSetting('qrImages',[]);
+      renderAdmin(); toast('收款二维码已清除');
+    }, clearQrBtn);
+  };
+}
 const cfgShipQrFile=document.getElementById('cfgShipQrFile');
 if(cfgShipQrFile) cfgShipQrFile.onchange=async e=>{
- const files=[...e.target.files||[]];
- if(!files.length) return;
- toast('正在上传二维码…');
- for(const f of files){
-   const url=await uploadImage(f,'card-images');
-   if(url) state.shipQrImages.push(url);
- }
- await saveSetting('shipQrImages',state.shipQrImages);
- e.target.value='';
- renderAdmin(); toast('发货二维码已上传');
+  await withLock('uploadShipQr', async()=>{
+    const files=[...e.target.files||[]]; if(!files.length) return;
+    toast('正在上传二维码…');
+    for(const f of files){ const url=await uploadImage(f,'card-images'); if(url) state.shipQrImages.push(url); }
+    await saveSetting('shipQrImages',state.shipQrImages);
+    e.target.value='';
+    renderAdmin(); toast('发货二维码已上传');
+  });
 };
 const clearShipQrBtn=document.getElementById('clearShipQrBtn');
-if(clearShipQrBtn) clearShipQrBtn.onclick=async()=>{
- state.shipQrImages=[]; await saveSetting('shipQrImages',[]);
- renderAdmin(); toast('发货二维码已清除');
-};
+if(clearShipQrBtn && clearShipQrBtn.dataset.lockBound!=='1'){
+  clearShipQrBtn.dataset.lockBound='1';
+  clearShipQrBtn.onclick=async()=>{
+    await withLock('clearShipQr', async()=>{
+      state.shipQrImages=[]; await saveSetting('shipQrImages',[]);
+      renderAdmin(); toast('发货二维码已清除');
+    }, clearShipQrBtn);
+  };
+}
 
-document.getElementById('addMultiBtn').onclick=async()=>{ const n=Math.max(2,Math.min(50,parseInt(document.getElementById('newMultiCount').value,10)||2)); if((state.multiOptions||[]).includes(n)){ toast('已存在'); return; } state.multiOptions.push(n); if(!state.enabledMulti.includes(n)) state.enabledMulti.push(n); await saveSetting('multiOptions',state.multiOptions); await saveSetting('enabledMulti',state.enabledMulti); renderAdmin(); toast(`已添加 ${n}连抽`); };
-document.getElementById('saveMultiBtn').onclick=async()=>{
- state.payEnabled=document.getElementById('cfgPayEnabled').checked;
- state.pricePerDraw=Math.max(0,parseFloat(document.getElementById('cfgPricePerDraw').value)||0);
- const enabled=[1]; document.querySelectorAll('.multi-enable-chk').forEach(chk=>{ if(chk.checked) enabled.push(Number(chk.dataset.count)); });
- state.enabledMulti=Array.from(new Set(enabled)).sort((a,b)=>a-b);
- await saveSetting('payEnabled',state.payEnabled); await saveSetting('pricePerDraw',state.pricePerDraw); await saveSetting('enabledMulti',state.enabledMulti);
- renderAll(); toast('连抽与付费已保存');
-};
-document.getElementById('addRarityBtn').onclick=async()=>{ const name=document.getElementById('newRarityName').value.trim().toUpperCase(); const rate=Math.max(0,Math.min(100,parseFloat(document.getElementById('newRarityRate').value)||0)); if(!name){toast('请输入级别名');return;} if(state.rarities.some(r=>r.name.toUpperCase()===name)){toast('已存在');return;} state.rarities.push({name,rate}); await saveSetting('rarities',state.rarities); renderAdmin(); toast('已添加'); };
-document.getElementById('saveRatesBtn').onclick=async()=>{
- const newR=[]; document.querySelectorAll('.rar-name-inp').forEach(inp=>{ const i=Number(inp.dataset.idx); const rInp=document.querySelector(`.rar-rate-inp[data-idx="${i}"]`); newR.push({name:inp.value.trim().toUpperCase()||state.rarities[i].name,rate:Math.max(0,parseFloat(rInp.value)||0)}); });
- state.rarities=newR;
- state.pitySsr=Math.max(1,parseInt(document.getElementById('cfgPitySsr').value,10)||2);
- state.pityRarity=document.getElementById('cfgPityRarity').value||newR[0].name;
- await saveSetting('rarities',state.rarities);
- await saveSetting('pitySsr',state.pitySsr);
- await saveSetting('pityRarity',state.pityRarity);
- renderAll(); toast('级别、概率与保底已保存');
-};
-document.getElementById('addPoolBtn').onclick=async()=>{ const name=document.getElementById('newPoolName').value.trim(); if(!name){toast('请输入名称');return;} const { data }=await sb.from('pools').insert({name,is_active:true}).select().single(); state.selectedPoolId=data.id; document.getElementById('newPoolName').value=''; await loadPools(); renderAll(); toast('卡池已新建'); };
+const addMultiBtn=document.getElementById('addMultiBtn');
+if(addMultiBtn && addMultiBtn.dataset.lockBound!=='1'){
+  addMultiBtn.dataset.lockBound='1';
+  addMultiBtn.onclick=async()=>{
+    await withLock('addMulti', async()=>{
+      const n=Math.max(2,Math.min(50,parseInt(document.getElementById('newMultiCount').value,10)||2));
+      if((state.multiOptions||[]).includes(n)){ toast('已存在'); return; }
+      state.multiOptions.push(n); if(!state.enabledMulti.includes(n)) state.enabledMulti.push(n);
+      await saveSetting('multiOptions',state.multiOptions); await saveSetting('enabledMulti',state.enabledMulti);
+      renderAdmin(); toast(`已添加 ${n}连抽`);
+    }, addMultiBtn);
+  };
+}
+const saveMultiBtn=document.getElementById('saveMultiBtn');
+if(saveMultiBtn && saveMultiBtn.dataset.lockBound!=='1'){
+  saveMultiBtn.dataset.lockBound='1';
+  saveMultiBtn.onclick=async()=>{
+    await withLock('saveMulti', async()=>{
+      state.payEnabled=document.getElementById('cfgPayEnabled').checked;
+      state.pricePerDraw=Math.max(0,parseFloat(document.getElementById('cfgPricePerDraw').value)||0);
+      const enabled=[1]; document.querySelectorAll('.multi-enable-chk').forEach(chk=>{ if(chk.checked) enabled.push(Number(chk.dataset.count)); });
+      state.enabledMulti=Array.from(new Set(enabled)).sort((a,b)=>a-b);
+      await saveSetting('payEnabled',state.payEnabled); await saveSetting('pricePerDraw',state.pricePerDraw); await saveSetting('enabledMulti',state.enabledMulti);
+      renderAll(); toast('连抽与付费已保存');
+    }, saveMultiBtn);
+  };
+}
+const addRarityBtn=document.getElementById('addRarityBtn');
+if(addRarityBtn && addRarityBtn.dataset.lockBound!=='1'){
+  addRarityBtn.dataset.lockBound='1';
+  addRarityBtn.onclick=async()=>{
+    await withLock('addRarity', async()=>{
+      const name=document.getElementById('newRarityName').value.trim().toUpperCase();
+      const rate=Math.max(0,Math.min(100,parseFloat(document.getElementById('newRarityRate').value)||0));
+      if(!name){toast('请输入级别名');return;}
+      if(state.rarities.some(r=>r.name.toUpperCase()===name)){toast('已存在');return;}
+      state.rarities.push({name,rate}); await saveSetting('rarities',state.rarities); renderAdmin(); toast('已添加');
+    }, addRarityBtn);
+  };
+}
+const saveRatesBtn=document.getElementById('saveRatesBtn');
+if(saveRatesBtn && saveRatesBtn.dataset.lockBound!=='1'){
+  saveRatesBtn.dataset.lockBound='1';
+  saveRatesBtn.onclick=async()=>{
+    await withLock('saveRates', async()=>{
+      const newR=[]; document.querySelectorAll('.rar-name-inp').forEach(inp=>{ const i=Number(inp.dataset.idx); const rInp=document.querySelector(`.rar-rate-inp[data-idx="${i}"]`); newR.push({name:inp.value.trim().toUpperCase()||state.rarities[i].name,rate:Math.max(0,parseFloat(rInp.value)||0)}); });
+      state.rarities=newR;
+      state.pitySsr=Math.max(1,parseInt(document.getElementById('cfgPitySsr').value,10)||2);
+      state.pityRarity=document.getElementById('cfgPityRarity').value||newR[0].name;
+      await saveSetting('rarities',state.rarities); await saveSetting('pitySsr',state.pitySsr); await saveSetting('pityRarity',state.pityRarity);
+      renderAll(); toast('级别、概率与保底已保存');
+    }, saveRatesBtn);
+  };
+}
+const addPoolBtn=document.getElementById('addPoolBtn');
+if(addPoolBtn && addPoolBtn.dataset.lockBound!=='1'){
+  addPoolBtn.dataset.lockBound='1';
+  addPoolBtn.onclick=async()=>{
+    await withLock('addPool', async()=>{
+      const name=document.getElementById('newPoolName').value.trim();
+      if(!name){toast('请输入名称');return;}
+      const { data }=await sb.from('pools').insert({name,is_active:true}).select().single();
+      state.selectedPoolId=data.id; document.getElementById('newPoolName').value='';
+      await loadPools(); renderAll(); toast('卡池已新建');
+    }, addPoolBtn);
+  };
+}
 
 const addAdminNickBtn=document.getElementById('addAdminNickBtn');
-if(addAdminNickBtn){
- addAdminNickBtn.onclick=async()=>{
-   const pwd=prompt('请输入管理员密码：');
-   if(pwd===null) return;
-   if(pwd.trim()!==state.adminPwd){ toast('密码错误'); return; }
-   const nick=(document.getElementById('newAdminNick').value||'').trim();
-   if(!nick){ toast('请输入昵称'); return; }
-   if((state.adminNicks||[]).some(n=>n.toLowerCase()===nick.toLowerCase())){ toast('已是管理员'); return; }
-   state.adminNicks.push(nick);
-   await saveSetting('adminNicks',state.adminNicks);
-   document.getElementById('newAdminNick').value='';
-   renderAdmin(); renderAll(); toast('已添加管理员：'+nick);
- };
+if(addAdminNickBtn && addAdminNickBtn.dataset.lockBound!=='1'){
+  addAdminNickBtn.dataset.lockBound='1';
+  addAdminNickBtn.onclick=async()=>{
+    await withLock('addAdminNick', async()=>{
+      const pwd=prompt('请输入管理员密码：'); if(pwd===null) return;
+      if(pwd.trim()!==state.adminPwd){ toast('密码错误'); return; }
+      const nick=(document.getElementById('newAdminNick').value||'').trim();
+      if(!nick){ toast('请输入昵称'); return; }
+      if((state.adminNicks||[]).some(n=>n.toLowerCase()===nick.toLowerCase())){ toast('已是管理员'); return; }
+      state.adminNicks.push(nick);
+      await saveSetting('adminNicks',state.adminNicks);
+      document.getElementById('newAdminNick').value='';
+      renderAdmin(); renderAll(); toast('已添加管理员：'+nick);
+    }, addAdminNickBtn);
+  };
 }
 
 const adminGiftSendBtn=document.getElementById('adminGiftSendBtn');
-if(adminGiftSendBtn){
- adminGiftSendBtn.onclick=async()=>{
-   const picked=document.querySelector('input[name="adminGiftCardPick"]:checked');
-   if(!picked){ toast('请先展开并选择要赠送的卡片'); return; }
-   const cardId=Number(picked.value);
-   const count=Math.max(1,parseInt(document.getElementById('adminGiftCount').value,10)||1);
-   const targetName=(document.getElementById('adminGiftTarget').value||'').trim();
-   if(!cardId){ toast('请选择卡片'); return; }
-   if(!targetName){ toast('请填写对方昵称'); return; }
-   const { data:target }=await sb.from('users').select('*').eq('weibo_name',targetName).maybeSingle();
-   if(!target){ toast('未找到该用户'); return; }
-   const card=state.cards.find(c=>Number(c.id)===cardId);
-   if(!card){ toast('卡片不存在'); return; }
-   const { error }=await sb.from('gift_records').insert({
-     from_user:'管理员',
-     to_user:target.weibo_name,
-     card_id:card.id,
-     card_name:card.name,
-     rarity:card.rarity,
-     img_url:card.img_url,
-     count,
-     status:'pending'
-   });
-   if(error){ console.error(error); toast('发送失败: '+error.message); return; }
-   document.getElementById('adminGiftTarget').value='';
-   toast(`已发送 ${count} 张「${card.name}」给 @${target.weibo_name}，等待接收`);
- };
+if(adminGiftSendBtn && adminGiftSendBtn.dataset.lockBound!=='1'){
+  adminGiftSendBtn.dataset.lockBound='1';
+  adminGiftSendBtn.onclick=async()=>{
+    await withLock('adminGiftSend', async()=>{
+      const picked=document.querySelector('input[name="adminGiftCardPick"]:checked');
+      if(!picked){ toast('请先展开并选择要赠送的卡片'); return; }
+      const cardId=Number(picked.value);
+      const count=Math.max(1,parseInt(document.getElementById('adminGiftCount').value,10)||1);
+      const targetName=(document.getElementById('adminGiftTarget').value||'').trim();
+      if(!cardId){ toast('请选择卡片'); return; }
+      if(!targetName){ toast('请填写对方昵称'); return; }
+      const { data:target }=await sb.from('users').select('*').eq('weibo_name',targetName).maybeSingle();
+      if(!target){ toast('未找到该用户'); return; }
+      const card=state.cards.find(c=>Number(c.id)===cardId);
+      if(!card){ toast('卡片不存在'); return; }
+      const { error }=await sb.from('gift_records').insert({ from_user:'管理员', to_user:target.weibo_name, card_id:card.id, card_name:card.name, rarity:card.rarity, img_url:card.img_url, count, status:'pending' });
+      if(error){ console.error(error); toast('发送失败: '+error.message); return; }
+      document.getElementById('adminGiftTarget').value='';
+      toast(`已发送 ${count} 张「${card.name}」给 @${target.weibo_name}，等待接收`);
+    }, adminGiftSendBtn);
+  };
 }
 
-document.getElementById('batchUploadBtn').onclick=async()=>{
- const pid=Number(document.getElementById('batchCardPool').value)||getCurrentPoolId();
- const files=document.getElementById('batchCardFiles').files;
- if(!files||!files.length){ toast('请选择正面图片'); return; }
- const backFiles=document.getElementById('batchCardBackFiles')?.files||[];
- const rarity=document.getElementById('batchCardRarity').value||state.rarities[0].name;
- const stock=Math.max(1,parseInt(document.getElementById('batchCardStock').value,10)||3);
- const weight=Math.max(1,parseInt(document.getElementById('batchCardWeight').value,10)||3);
- const batchQuote=(document.getElementById('batchCardQuote')?.value||'').trim() || getPoolName(pid);
+const batchUploadBtn=document.getElementById('batchUploadBtn');
+if(batchUploadBtn && batchUploadBtn.dataset.lockBound!=='1'){
+  batchUploadBtn.dataset.lockBound='1';
+  batchUploadBtn.onclick=async()=>{
+    await withLock('batchUpload', async()=>{
+      const pid=Number(document.getElementById('batchCardPool').value)||getCurrentPoolId();
+      const files=document.getElementById('batchCardFiles').files;
+      if(!files||!files.length){ toast('请选择正面图片'); return; }
+      const backFiles=document.getElementById('batchCardBackFiles')?.files||[];
+      const rarity=document.getElementById('batchCardRarity').value||state.rarities[0].name;
+      const stock=Math.max(1,parseInt(document.getElementById('batchCardStock').value,10)||3);
+      const weight=Math.max(1,parseInt(document.getElementById('batchCardWeight').value,10)||3);
+      const batchQuote=(document.getElementById('batchCardQuote')?.value||'').trim() || getPoolName(pid);
 
- const backMap={};
- for(const bf of [...backFiles]){
-   const key=(bf.name||'').replace(/\.[^.]+$/,'').toLowerCase();
-   if(!backMap[key]) backMap[key]=bf;
- }
+      const backMap={};
+      for(const bf of [...backFiles]){
+        const key=(bf.name||'').replace(/\.[^.]+$/,'').toLowerCase();
+        if(!backMap[key]) backMap[key]=bf;
+      }
 
- toast('正在批量上传，请稍候…');
- for(let i=0;i<files.length;i++){
-   const f=files[i];
-   const url=await uploadImage(f,'card-images');
-   if(!url) continue;
-   const baseName=(f.name||'小卡').replace(/\.[^.]+$/,'');
-   let backUrl='';
-   const key=baseName.toLowerCase();
-   if(backMap[key]){
-     backUrl=await uploadImage(backMap[key],'card-images');
-   }else if(backFiles[i]){
-     backUrl=await uploadImage(backFiles[i],'card-images');
-   }
-   await sb.from('cards').insert({
-     pool_id:pid,
-     name:baseName,
-     rarity,
-     stock,
-     total_stock:stock,
-     weight,
-     img_url:url,
-     back_img_url:backUrl,
-     quote:batchQuote
-   });
- }
- document.getElementById('batchCardFiles').value='';
- const bfEl=document.getElementById('batchCardBackFiles'); if(bfEl) bfEl.value='';
- const bq=document.getElementById('batchCardQuote'); if(bq) bq.value='';
- await loadCards(); renderAll();
- toast(`批量上传完成，共 ${files.length} 张`);
-};
+      toast('正在批量上传，请稍候…');
+      for(let i=0;i<files.length;i++){
+        const f=files[i];
+        const url=await uploadImage(f,'card-images');
+        if(!url) continue;
+        const baseName=(f.name||'小卡').replace(/\.[^.]+$/,'');
+        let backUrl='';
+        const key=baseName.toLowerCase();
+        if(backMap[key]){ backUrl=await uploadImage(backMap[key],'card-images'); }
+        else if(backFiles[i]){ backUrl=await uploadImage(backFiles[i],'card-images'); }
+        await sb.from('cards').insert({ pool_id:pid, name:baseName, rarity, stock, total_stock:stock, weight, img_url:url, back_img_url:backUrl, quote:batchQuote, is_active:true });
+      }
+      document.getElementById('batchCardFiles').value='';
+      const bfEl=document.getElementById('batchCardBackFiles'); if(bfEl) bfEl.value='';
+      const bq=document.getElementById('batchCardQuote'); if(bq) bq.value='';
+      await loadCards(); renderAll();
+      toast(`批量上传完成，共 ${files.length} 张`);
+    }, batchUploadBtn);
+  };
+}
 
-document.getElementById('submitNewCardBtn').onclick=async()=>{
- const pid=Number(document.getElementById('newCardPool').value)||getCurrentPoolId();
- const name=document.getElementById('newCardName').value.trim(); if(!name){toast('填写卡片名称');return;}
- const rarity=document.getElementById('newCardRarity').value||state.rarities[0].name;
- const stock=Math.max(1,parseInt(document.getElementById('newCardStock').value,10)||1);
- const weight=Math.max(1,parseInt(document.getElementById('newCardWeight').value,10)||1);
- const quote=document.getElementById('newCardQuote').value.trim()||'欣有灵犀';
- const fFront=document.getElementById('newCardFile').files?.[0];
- const fBack=document.getElementById('newCardBackFile').files?.[0];
- let imgUrl='', backUrl='';
- if(fFront) imgUrl=await uploadImage(fFront,'card-images');
- if(fBack) backUrl=await uploadImage(fBack,'card-images');
- if(!imgUrl) imgUrl='https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80';
- await sb.from('cards').insert({pool_id:pid,name,rarity,stock,total_stock:stock,weight,img_url:imgUrl,back_img_url:backUrl,quote});
- document.getElementById('newCardName').value=''; document.getElementById('newCardQuote').value='';
- document.getElementById('newCardFile').value=''; document.getElementById('newCardBackFile').value='';
- await loadCards(); renderAll(); toast(`新卡「${name}」已上架`);
-};
-document.getElementById('saveCardsBtn').onclick=async()=>{
- for(const inp of document.querySelectorAll('.card-name-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({name:inp.value.trim()||state.cards[i].name}).eq('id',state.cards[i].id); }
- for(const inp of document.querySelectorAll('.card-quote-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({quote:inp.value.trim()}).eq('id',state.cards[i].id); }
- for(const inp of document.querySelectorAll('.card-stock-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({stock:Math.max(0,parseInt(inp.value,10)||0)}).eq('id',state.cards[i].id); }
- for(const inp of document.querySelectorAll('.card-weight-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({weight:Math.max(1,parseInt(inp.value,10)||1)}).eq('id',state.cards[i].id); }
- for(const sel of document.querySelectorAll('.card-rarity-sel')){ const i=Number(sel.dataset.idx); await sb.from('cards').update({rarity:sel.value}).eq('id',state.cards[i].id); }
- await loadCards(); renderAll(); toast('卡片修改已保存');
-};
+const submitNewCardBtn=document.getElementById('submitNewCardBtn');
+if(submitNewCardBtn && submitNewCardBtn.dataset.lockBound!=='1'){
+  submitNewCardBtn.dataset.lockBound='1';
+  submitNewCardBtn.onclick=async()=>{
+    await withLock('submitNewCard', async()=>{
+      const pid=Number(document.getElementById('newCardPool').value)||getCurrentPoolId();
+      const name=document.getElementById('newCardName').value.trim(); if(!name){toast('填写卡片名称');return;}
+      const rarity=document.getElementById('newCardRarity').value||state.rarities[0].name;
+      const stock=Math.max(1,parseInt(document.getElementById('newCardStock').value,10)||1);
+      const weight=Math.max(1,parseInt(document.getElementById('newCardWeight').value,10)||1);
+      const quote=document.getElementById('newCardQuote').value.trim()||'欣有灵犀';
+      const fFront=document.getElementById('newCardFile').files?.[0];
+      const fBack=document.getElementById('newCardBackFile').files?.[0];
+      let imgUrl='', backUrl='';
+      if(fFront) imgUrl=await uploadImage(fFront,'card-images');
+      if(fBack) backUrl=await uploadImage(fBack,'card-images');
+      if(!imgUrl) imgUrl=FALLBACK_CARD_IMG;
+      await sb.from('cards').insert({pool_id:pid,name,rarity,stock,total_stock:stock,weight,img_url:imgUrl,back_img_url:backUrl,quote,is_active:true});
+      document.getElementById('newCardName').value=''; document.getElementById('newCardQuote').value='';
+      document.getElementById('newCardFile').value=''; document.getElementById('newCardBackFile').value='';
+      await loadCards(); renderAll(); toast(`新卡「${name}」已上架`);
+    }, submitNewCardBtn);
+  };
+}
+
+const saveCardsBtn=document.getElementById('saveCardsBtn');
+if(saveCardsBtn && saveCardsBtn.dataset.lockBound!=='1'){
+  saveCardsBtn.dataset.lockBound='1';
+  saveCardsBtn.onclick=async()=>{
+    await withLock('saveCards', async()=>{
+      for(const inp of document.querySelectorAll('.card-name-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({name:inp.value.trim()||state.cards[i].name}).eq('id',state.cards[i].id); }
+      for(const inp of document.querySelectorAll('.card-quote-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({quote:inp.value.trim()}).eq('id',state.cards[i].id); }
+      for(const inp of document.querySelectorAll('.card-stock-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({stock:Math.max(0,parseInt(inp.value,10)||0)}).eq('id',state.cards[i].id); }
+      for(const inp of document.querySelectorAll('.card-weight-inp')){ const i=Number(inp.dataset.idx); await sb.from('cards').update({weight:Math.max(1,parseInt(inp.value,10)||1)}).eq('id',state.cards[i].id); }
+      for(const sel of document.querySelectorAll('.card-rarity-sel')){ const i=Number(sel.dataset.idx); await sb.from('cards').update({rarity:sel.value}).eq('id',state.cards[i].id); }
+      await loadCards(); renderAll(); toast('卡片修改已保存');
+    }, saveCardsBtn);
+  };
+}
+
 async function compressBlobToJpeg(blob, maxSide=800, quality=0.75){
   try{
     const bitmap = await createImageBitmap(blob);
     const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
     const w = Math.max(1, Math.round(bitmap.width * scale));
     const h = Math.max(1, Math.round(bitmap.height * scale));
-    const canvas = document.createElement('canvas');
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(bitmap, 0, 0, w, h);
+    const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d'); ctx.drawImage(bitmap, 0, 0, w, h);
     return await new Promise(res=>canvas.toBlob(res,'image/jpeg',quality));
-  }catch(e){
-    console.warn('compressBlobToJpeg fail', e);
-    return null;
-  }
+  }catch(e){ console.warn('compressBlobToJpeg fail', e); return null; }
 }
 const compressAllCardImgsBtn=document.getElementById('compressAllCardImgsBtn');
-if(compressAllCardImgsBtn){
+if(compressAllCardImgsBtn && compressAllCardImgsBtn.dataset.lockBound!=='1'){
+  compressAllCardImgsBtn.dataset.lockBound='1';
   compressAllCardImgsBtn.onclick=async()=>{
-    if(!confirm('将压缩所有已上传卡片的正反面并替换链接，可能需要几分钟，建议电脑操作，确定？')) return;
-    compressAllCardImgsBtn.disabled=true;
-    compressAllCardImgsBtn.textContent='压缩中…';
-    toast('开始压缩旧卡图，请勿关闭页面…');
-
-    const { data: cards, error }=await sb.from('cards').select('*');
-    if(error){ toast('读取卡片失败: '+error.message); compressAllCardImgsBtn.disabled=false; compressAllCardImgsBtn.textContent='🗜️ 一键压缩旧卡图'; return; }
-
-    let ok=0, fail=0;
-
-    for(const card of (cards||[])){
-      for(const field of ['img_url','back_img_url']){
-        const oldUrl=card[field];
-        if(!oldUrl || !oldUrl.startsWith('http')) continue;
-        if(oldUrl.includes('data:image')) continue;
-
-        try{
-          const resp=await fetch(oldUrl);
-          if(!resp.ok) throw new Error('fetch fail');
-          const oldBlob=await resp.blob();
-          if(!oldBlob.type.startsWith('image/')) throw new Error('not image');
-
-          const compressed=await compressBlobToJpeg(oldBlob, 800, 0.75);
-          if(!compressed) throw new Error('compress fail');
-
-          const path=`${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
-          const ab=await compressed.arrayBuffer();
-          const { error:upErr }=await sb.storage.from('card-images').upload(path, ab, {
-            contentType:'image/jpeg',
-            cacheControl:'31536000',
-            upsert:false
-          });
-          if(upErr) throw upErr;
-
-          const { data:pub }=sb.storage.from('card-images').getPublicUrl(path);
-          const newUrl=pub.publicUrl;
-
-          const { error:dbErr }=await sb.from('cards').update({[field]:newUrl}).eq('id',card.id);
-          if(dbErr) throw dbErr;
-
-          ok++;
-          toast(`已压缩 ${ok} 张…`);
-        }catch(e){
-          console.error('compress old card img fail', card.id, field, e);
-          fail++;
+    await withLock('compressAllCardImgs', async()=>{
+      if(!confirm('将压缩所有已上传卡片的正反面并替换链接，可能需要几分钟，建议电脑操作，确定？')) return;
+      compressAllCardImgsBtn.textContent='压缩中…';
+      toast('开始压缩旧卡图，请勿关闭页面…');
+      const { data: cards, error }=await sb.from('cards').select('*');
+      if(error){ toast('读取卡片失败: '+error.message); compressAllCardImgsBtn.textContent='🗜️ 一键压缩旧卡图'; return; }
+      let ok=0, fail=0;
+      for(const card of (cards||[])){
+        for(const field of ['img_url','back_img_url']){
+          const oldUrl=card[field];
+          if(!oldUrl || !oldUrl.startsWith('http')) continue;
+          if(oldUrl.includes('data:image')) continue;
+          try{
+            const resp=await fetch(oldUrl); if(!resp.ok) throw new Error('fetch fail');
+            const oldBlob=await resp.blob(); if(!oldBlob.type.startsWith('image/')) throw new Error('not image');
+            const compressed=await compressBlobToJpeg(oldBlob, 800, 0.75); if(!compressed) throw new Error('compress fail');
+            const path=`${Date.now()}_${Math.random().toString(36).slice(2)}.jpg`;
+            const ab=await compressed.arrayBuffer();
+            const { error:upErr }=await sb.storage.from('card-images').upload(path, ab, { contentType:'image/jpeg', cacheControl:'31536000', upsert:false });
+            if(upErr) throw upErr;
+            const { data:pub }=sb.storage.from('card-images').getPublicUrl(path);
+            const { error:dbErr }=await sb.from('cards').update({[field]:pub.publicUrl}).eq('id',card.id);
+            if(dbErr) throw dbErr;
+            ok++; toast(`已压缩 ${ok} 张…`);
+          }catch(e){ console.error('compress old card img fail', card.id, field, e); fail++; }
         }
       }
-    }
-
-    await loadCards(); renderAll(); renderAdmin();
-    compressAllCardImgsBtn.disabled=false;
-    compressAllCardImgsBtn.textContent='🗜️ 一键压缩旧卡图';
-    toast(`压缩完成：成功 ${ok} 个，失败 ${fail} 个`);
+      await loadCards(); renderAll(); renderAdmin();
+      compressAllCardImgsBtn.textContent='🗜️ 一键压缩旧卡图';
+      toast(`压缩完成：成功 ${ok} 个，失败 ${fail} 个`);
+    }, compressAllCardImgsBtn);
   };
 }
-document.getElementById('resetAllBtn').onclick=async()=>{ if(!confirm('重置所有用户次数与记录？')) return; await sb.from('users').update({used_draws:0,pity_counter:0}); await sb.from('owned_cards').delete().neq('id',0); await sb.from('draw_records').delete().neq('id',0); await loadUsers(); await loadAllWinRecords(); renderAll(); toast('已重置'); };
-document.getElementById('clearHistoryBtn').onclick=async()=>{ if(!state.currentWeiboName) return; await sb.from('draw_records').delete().eq('weibo_name',state.currentWeiboName); await loadHistory(); renderHistory(); toast('已清空我的记录'); };
+
+const resetAllBtn=document.getElementById('resetAllBtn');
+if(resetAllBtn && resetAllBtn.dataset.lockBound!=='1'){
+  resetAllBtn.dataset.lockBound='1';
+  resetAllBtn.onclick=async()=>{
+    await withLock('resetAll', async()=>{
+      if(!confirm('重置所有用户次数与记录？')) return;
+      await sb.from('users').update({used_draws:0,pity_counter:0});
+      await sb.from('owned_cards').delete().neq('id',0);
+      await sb.from('draw_records').delete().neq('id',0);
+      await loadUsers(); await loadAllWinRecords(); renderAll(); toast('已重置');
+    }, resetAllBtn);
+  };
+}
+const clearHistoryBtn=document.getElementById('clearHistoryBtn');
+if(clearHistoryBtn && clearHistoryBtn.dataset.lockBound!=='1'){
+  clearHistoryBtn.dataset.lockBound='1';
+  clearHistoryBtn.onclick=async()=>{
+    await withLock('clearHistory', async()=>{
+      if(!state.currentWeiboName) return;
+      await sb.from('draw_records').delete().eq('weibo_name',state.currentWeiboName);
+      await loadHistory(); renderHistory(); toast('已清空我的记录');
+    }, clearHistoryBtn);
+  };
+}
 
 function switchTab(target){
  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.tab===target));
@@ -1999,128 +2149,107 @@ function switchTab(target){
  if(target==='plaza') renderPlaza();
  if(target==='mine'){ loadPendingGifts().then(renderMine); }
  if(target==='draw' && state.currentWeiboName){
-   sb.from('users').select('*').eq('weibo_name',state.currentWeiboName).maybeSingle().then(({data})=>{
-     if(data){ currentUser=data; renderAll(); }
-   });
+   sb.from('users').select('*').eq('weibo_name',state.currentWeiboName).maybeSingle().then(({data})=>{ if(data){ currentUser=data; renderAll(); } });
  }
- if(target==='admin'){
-   if(adminUnlocked || isAdminNick(state.currentWeiboName)){ loadUsers().then(()=>renderAdmin()); }
- }
+ if(target==='admin'){ if(adminUnlocked || isAdminNick(state.currentWeiboName)){ loadUsers().then(()=>renderAdmin()); } }
 }
-document.querySelectorAll('.nav-tab').forEach(tab=>tab.onclick=()=>{
- const target=tab.dataset.tab;
- if(target==='admin'){
-   if(isAdminNick(state.currentWeiboName)){
-     enteredByNick = true;
-     adminUnlocked = false;
-     switchTab('admin');
-     renderAdmin();
-     return;
+document.querySelectorAll('.nav-tab').forEach(tab=>{
+ if(tab.dataset.lockBound==='1') return;
+ tab.dataset.lockBound='1';
+ tab.onclick=()=>{
+   const target=tab.dataset.tab;
+   if(target==='admin'){
+     if(isAdminNick(state.currentWeiboName)){ enteredByNick=true; adminUnlocked=false; switchTab('admin'); renderAdmin(); return; }
+     if(!adminUnlocked){ openPwdModal(); return; }
    }
-   if(!adminUnlocked){ openPwdModal(); return; }
- }
- switchTab(target);
+   switchTab(target);
+ };
 });
 function openPwdModal(){ document.getElementById('pwdInput').value=''; document.getElementById('pwdModal').classList.add('show'); setTimeout(()=>document.getElementById('pwdInput').focus(),120); }
 async function verifyPwd(){
- const v=document.getElementById('pwdInput').value.trim();
- if(v===state.adminPwd){
-   adminUnlocked=true;
-   enteredByNick=false;
-   document.getElementById('pwdModal').classList.remove('show');
-   await loadUsers();
-   switchTab('admin');
-   await renderAdmin();
-   toast('管理员验证成功');
- } else {
-   document.getElementById('pwdCard').classList.remove('shake');
-   void document.getElementById('pwdCard').offsetWidth;
-   document.getElementById('pwdCard').classList.add('shake');
-   document.getElementById('pwdTip').textContent='❌ 密码错误';
- }
+ await withLock('verifyPwd', async()=>{
+   const v=document.getElementById('pwdInput').value.trim();
+   if(v===state.adminPwd){
+     adminUnlocked=true; enteredByNick=false;
+     document.getElementById('pwdModal').classList.remove('show');
+     await loadUsers(); switchTab('admin'); await renderAdmin(); toast('管理员验证成功');
+   }else{
+     document.getElementById('pwdCard').classList.remove('shake');
+     void document.getElementById('pwdCard').offsetWidth;
+     document.getElementById('pwdCard').classList.add('shake');
+     document.getElementById('pwdTip').textContent='❌ 密码错误';
+   }
+ });
 }
-document.getElementById('pwdConfirmBtn').onclick=verifyPwd;
-document.getElementById('pwdCancelBtn').onclick=()=>document.getElementById('pwdModal').classList.remove('show');
-document.getElementById('pwdInput').addEventListener('keydown',e=>{ if(e.key==='Enter') verifyPwd(); });
-document.getElementById('drawBtn').onclick=drawCard;
+const pwdConfirmBtn=document.getElementById('pwdConfirmBtn'); if(pwdConfirmBtn) bindLockedClick(pwdConfirmBtn,'pwdConfirm',verifyPwd);
+const pwdCancelBtn=document.getElementById('pwdCancelBtn'); if(pwdCancelBtn) bindLockedClick(pwdCancelBtn,'pwdCancel',()=>document.getElementById('pwdModal').classList.remove('show'));
+const pwdInput=document.getElementById('pwdInput'); if(pwdInput) pwdInput.addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); const b=document.getElementById('pwdConfirmBtn'); if(b) b.click(); } });
+
+const drawBtn=document.getElementById('drawBtn'); if(drawBtn) bindLockedClick(drawBtn,'drawBtnClick',drawCard);
 const plazaImgInput=document.getElementById('plazaImgInput'); if(plazaImgInput) plazaImgInput.onchange=e=>{ const f=e.target.files?.[0]; if(!f) return; toast('已选择图片，点击发送即可'); };
 
-document.getElementById('shipCancelBtn').onclick=()=>document.getElementById('shipModal').classList.remove('show');
+const shipCancelBtn=document.getElementById('shipCancelBtn'); if(shipCancelBtn) bindLockedClick(shipCancelBtn,'shipCancel',()=>document.getElementById('shipModal').classList.remove('show'));
 const shipPayFile=document.getElementById('shipPayFile');
 if(shipPayFile) shipPayFile.onchange=async e=>{
- const f=e.target.files?.[0]; if(!f) return;
- const url=await uploadImage(f,'card-images'); if(!url) return;
- const pv=document.getElementById('shipPayPreview'); pv.src=url; pv.style.display='block'; pv.dataset.url=url;
-};
-document.getElementById('shipSubmitBtn').onclick=async()=>{
- const name=(document.getElementById('shipName').value||'').trim();
- const phone=(document.getElementById('shipPhone').value||'').trim();
- const addr=(document.getElementById('shipAddress').value||'').trim();
- const payUrl=document.getElementById('shipPayPreview').dataset.url||'';
- if(!state.currentWeiboName){ toast('请先登录'); return; }
- if(!name||!phone||!addr){ toast('请填写姓名、电话、地址'); return; }
- if(!payUrl){ toast('请先上传支付截图'); return; }
-
- const picked=[];
- document.querySelectorAll('.ship-pick-chk:checked').forEach(chk=>{
-   const cardId=chk.dataset.cardId;
-   const cnt=Number(chk.dataset.cnt)||1;
-   const card=state.cards.find(c=>String(c.id)===String(cardId));
-   if(card) picked.push({card, cnt});
+ await withLock('shipPayUpload', async()=>{
+   const f=e.target.files?.[0]; if(!f) return;
+   const url=await uploadImage(f,'card-images'); if(!url) return;
+   const pv=document.getElementById('shipPayPreview'); pv.src=url; pv.style.display='block'; pv.dataset.url=url;
  });
- if(!picked.length){ toast('请勾选要发货的卡片'); return; }
-
- const totalCount=picked.reduce((s,x)=>s+x.cnt,0);
- const detailText=picked.map(x=>`${x.card.name}×${x.cnt}`).join('、');
- const first=picked[0].card;
-
- const row={
-   weibo_name:state.currentWeiboName,
-   card_id:first.id,
-   card_name:detailText,
-   cards_detail:detailText,
-   rarity:first.rarity,
-   img_url:first.img_url,
-   count:totalCount,
-   receiver_name:name,
-   phone,
-   address:addr,
-   pay_image:payUrl,
-   status:'pending'
- };
- const { error }=await sb.from('ship_orders').insert(row);
- if(error){ console.error(error); toast('提交失败: '+error.message); return; }
-
- document.getElementById('shipModal').classList.remove('show');
- document.getElementById('shipName').value='';
- document.getElementById('shipPhone').value='';
- document.getElementById('shipAddress').value='';
- document.getElementById('shipPayFile').value='';
- document.getElementById('shipPayPreview').style.display='none';
- document.getElementById('shipPayPreview').dataset.url='';
- toast('发货申请已提交，等待管理员处理');
 };
+const shipSubmitBtn=document.getElementById('shipSubmitBtn');
+if(shipSubmitBtn && shipSubmitBtn.dataset.lockBound!=='1'){
+  shipSubmitBtn.dataset.lockBound='1';
+  shipSubmitBtn.onclick=async()=>{
+    await withLock('shipSubmit', async()=>{
+      const name=(document.getElementById('shipName').value||'').trim();
+      const phone=(document.getElementById('shipPhone').value||'').trim();
+      const addr=(document.getElementById('shipAddress').value||'').trim();
+      const payUrl=document.getElementById('shipPayPreview').dataset.url||'';
+      if(!state.currentWeiboName){ toast('请先登录'); return; }
+      if(!name||!phone||!addr){ toast('请填写姓名、电话、地址'); return; }
+      if(!payUrl){ toast('请先上传支付截图'); return; }
+
+      const picked=[];
+      document.querySelectorAll('.ship-pick-chk:checked').forEach(chk=>{
+        const cardId=chk.dataset.cardId;
+        const cnt=Number(chk.dataset.cnt)||1;
+        const card=state.cards.find(c=>String(c.id)===String(cardId));
+        if(card) picked.push({card, cnt});
+      });
+      if(!picked.length){ toast('请勾选要发货的卡片'); return; }
+
+      const totalCount=picked.reduce((s,x)=>s+x.cnt,0);
+      const detailText=picked.map(x=>`${x.card.name}×${x.cnt}`).join('、');
+      const first=picked[0].card;
+      const row={ weibo_name:state.currentWeiboName, card_id:first.id, card_name:detailText, cards_detail:detailText, rarity:first.rarity, img_url:first.img_url, count:totalCount, receiver_name:name, phone, address:addr, pay_image:payUrl, status:'pending' };
+      const { error }=await sb.from('ship_orders').insert(row);
+      if(error){ console.error(error); toast('提交失败: '+error.message); return; }
+
+      document.getElementById('shipModal').classList.remove('show');
+      document.getElementById('shipName').value='';
+      document.getElementById('shipPhone').value='';
+      document.getElementById('shipAddress').value='';
+      document.getElementById('shipPayFile').value='';
+      document.getElementById('shipPayPreview').style.display='none';
+      document.getElementById('shipPayPreview').dataset.url='';
+      toast('发货申请已提交，等待管理员处理');
+      try{ renderMine(); }catch(e){}
+    }, shipSubmitBtn);
+  };
+}
 
 (async function init(){
- const timeout=(p,ms=2500)=>Promise.race([
-   Promise.resolve(p).catch(()=>{}),
-   new Promise(res=>setTimeout(res,ms))
- ]);
- await Promise.all([
-   timeout(loadSettings()),
-   timeout(loadPools()),
-   timeout(loadCards())
- ]);
+ const timeout=(p,ms=2500)=>Promise.race([ Promise.resolve(p).catch(()=>{}), new Promise(res=>setTimeout(res,ms)) ]);
+ await Promise.all([ timeout(loadSettings()), timeout(loadPools()), timeout(loadCards()) ]);
  renderAll();
  const safe=async(fn)=>{ try{ if(typeof fn==='function') await fn(); }catch(e){ console.error(e); } };
- safe(loadMessages);
- safe(loadAllWinRecords);
- safe(loadUsers);
+ safe(loadMessages); safe(loadAllWinRecords); safe(loadUsers);
  setTimeout(()=>{ try{ subscribeRealtime(); }catch(e){} }, 800);
 })();
 
 const closeNoticeModalBtn=document.getElementById('closeNoticeModalBtn');
-if(closeNoticeModalBtn) closeNoticeModalBtn.onclick=()=>document.getElementById('noticeModal').classList.remove('show');
+if(closeNoticeModalBtn) bindLockedClick(closeNoticeModalBtn,'closeNotice',()=>document.getElementById('noticeModal').classList.remove('show'));
 </script>
 </body>
 </html>
